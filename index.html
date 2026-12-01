@@ -65,7 +65,7 @@
 
     <div class="userinfo">
       <div class="userinfo-body">
-        <div class="userinfo-name">{Guerz}</div>
+        <h1 class="userinfo-name">{Guerz}</h1>
         <div class="userinfo-tags">
           <div class="userinfo-tag-row">
             <span class="userinfo-tag userinfo-tag--dark">full-stack developer in training</span>
@@ -82,18 +82,18 @@
   <!-- ===== the poem — peach, lavender border (its own box now) ===== -->
   <div class="card card--lavender card--bg-peach card--hero card--slim"> <!-- card--slim: shares the 900px centered column -->
     <!-- the poem, four lines; each <br> starts the next line -->
-    <div class="title-wrap title-wrap--center"><h2 class="card-title card-title--poem">both playbooks progress,
+    <div class="title-wrap title-wrap--center"><p class="card-title card-title--poem">both playbooks progress,
       <br>code. build. document.
       <br>steadfast and deliberate.
-      <br>less hazily ; more forward.</h2></div> <!-- card-title--poem: the smaller poem size lives in styles.css, so other pages' titles keep theirs; the old <p> inside the h2 became <br>s (a <p> can't live inside a heading) -->
+      <br>less hazily ; more forward.</p></div> <!-- card-title--poem sets the poem size without affecting other titles -->
   </div> <!-- end of the poem box -->
 
   <!-- ===== Full Sail + weekly info — lavender, peach border ===== -->
   <div class="card card--peach card--bg-lavender card--hero card--slim"> <!-- same 900px centered column -->
 
       <!-- the Full Sail bar: <br> puts "Month 3 of 27" on its own line; &nbsp; = a space that never breaks, so "Class 3" and "Month 3 of 27" each stay in one piece -->
-    <h3 class="dayone-head"><span class="fs-bar"><a href="https://www.fullsail.edu/" target="_blank" rel="noopener noreferrer">Full Sail University</a> 
-      <br><a href="https://www.fullsail.edu/degrees/web-development-bachelor" target="_blank" rel="noopener noreferrer">Web Development B.S.</a></span></h3> <!-- fixed: the broken "<brOnline" tag is gone, so the span and h3 close properly -->
+    <h2 class="dayone-head"><span class="fs-bar"><a href="https://www.fullsail.edu/" target="_blank" rel="noopener noreferrer">Full Sail University</a>
+      <br><a href="https://www.fullsail.edu/degrees/web-development-bachelor" target="_blank" rel="noopener noreferrer">Web Development B.S.</a></span></h2>
     <!-- update weekly -->
     <!-- the weekly subject; update it weekly along with the bar and dates; same degree-line look, no new CSS -->
     <!-- degree-line--compact: the smaller 1.7rem version (styles.css); plain .degree-line stays 2rem for updates.html -->
