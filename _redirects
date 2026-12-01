@@ -24,5 +24,13 @@
 /fcc-build-archive/magazine/index.html            https://builds.guerz.lol/legacy-rwd-v8/magazine/          301
 /fcc-build-archive/magazine/styles.css            https://builds.guerz.lol/legacy-rwd-v8/magazine/styles.css 301
 
+# Toolshed was renamed Projects (page + folder): the page, with and without .html, and the folder root
+/toolshed                                         /projects                                                 301
+/toolshed.html                                    /projects                                                 301
+/toolshed/                                        /projects/                                                301
+
 # catch-all, LAST and the only * rule: every other fCC build kept its folder name, so /fcc-build-archive/<build>/... maps straight across
 /fcc-build-archive/*                              https://builds.guerz.lol/:splat                           301
+
+# old tool URLs keep their path under the new folder: /toolshed/<tool>/... -> /projects/<tool>/... (does not overlap the catch-all above)
+/toolshed/*                                       /projects/:splat                                          301

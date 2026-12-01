@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Toolshed — working tools | guerz.lol</title>
+<title>Projects — working tools | guerz.lol</title>
 <meta name="description" content="Live, working tools built by Guerz — Discogs seller ops, migration plans, and other real-world builds you can open, download, or read the code for.">
-<link rel="canonical" href="https://guerz.lol/toolshed"> <!-- Use the clean URL that Cloudflare serves without a redirect. -->
-<meta property="og:title" content="Toolshed — working tools | guerz.lol">
+<link rel="canonical" href="https://guerz.lol/projects"> <!-- Use the clean URL that Cloudflare serves without a redirect. -->
+<meta property="og:title" content="Projects — working tools | guerz.lol">
 <meta property="og:description" content="Live, working tools built by Guerz — open them, download them, or read the code.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://guerz.lol/toolshed"> <!-- Keep the shared-link URL aligned with the canonical. -->
+<meta property="og:url" content="https://guerz.lol/projects"> <!-- Keep the shared-link URL aligned with the canonical. -->
 <meta property="og:image" content="https://guerz.lol/og-banner.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Toolshed — working tools | guerz.lol">
+<meta name="twitter:title" content="Projects — working tools | guerz.lol">
 <meta name="twitter:description" content="Live, working tools built by Guerz — open them, download them, or read the code.">
 <meta name="twitter:image" content="https://guerz.lol/og-banner.png">
 <link rel="icon" id="favicon" type="image/png" href="favicon-peach.png">
@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Eczar:wght@400;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
 </head>
-<!-- page-toolshed scopes this page's rules in styles.css (PAGE: toolshed.html) so they never touch other pages -->
-<body class="page-toolshed">
+<!-- page-projects scopes this page's rules in styles.css (PAGE: projects.html) so they never touch other pages -->
+<body class="page-projects">
 
 <a class="skip-link" href="#main">skip to main content</a>
 
@@ -44,7 +44,7 @@
     <a href="playbooks.html">{playbooks}</a> <!-- moved: playbooks now sits right after updates -->
     <a href="fcc-build-archive.html">{fcc build archive}</a>
     <a href="sandbox.html">{sandbox}</a>
-    <a href="toolshed.html" aria-current="page">{toolshed}</a>
+    <a href="projects.html" aria-current="page">{projects}</a>
     <a href="https://blogguerz.wordpress.com" target="_blank" rel="noopener noreferrer">{blogguerz}</a>
   </nav>
   <div class="marquee" aria-hidden="true">
@@ -56,23 +56,23 @@
   <!-- page title box: the same lavender title card as fcc-build-archive and playbooks (styles.css → SHARED: page title card) -->
   <div class="card card--lavender title-card">
     <!-- small label above the title -->
-    <div class="userinfo-role title-card-role">toolshed / working tools</div>
+    <div class="userinfo-role title-card-role">projects / working tools</div>
     <!-- the big page title (displays uppercase via .card-title) -->
-    <div class="title-wrap"><h1 class="card-title">the toolshed</h1></div>
+    <div class="title-wrap"><h1 class="card-title">projects</h1></div>
     <!-- the intro line under the title -->
     <div class="card-body">live builds, not exercises — open one, download it, or go read how it works.</div>
   </div>
 
-  <!-- AI CREDIT BLURB: tells every visitor up front how the Toolshed tools were made -->
+  <!-- AI CREDIT BLURB: tells every visitor up front how the projects on this page were made -->
   <section class="rm-credit" aria-labelledby="rm-credit-title"> <!-- labeled region so screen readers announce it by its heading -->
     <h2 class="rm-credit-title" id="rm-credit-title">How these tools were made</h2> <!-- section heading; its id is what aria-labelledby points to -->
-    <p>Every tool in the Toolshed was made with AI. I came up with the idea for each one, decided what it needed to do, and tested it until it worked the way I wanted. The code itself was written mostly by two AI assistants: Plexi (Perplexity) and Bonnie (Claude).</p> <!-- the plain statement: AI-built, my ideas -->
+    <p>Every project on this page was made with AI. I came up with the idea for each one, decided what it needed to do, and tested it until it worked the way I wanted. The code itself was written mostly by two AI assistants: Plexi (Perplexity) and Bonnie (Claude).</p> <!-- the plain statement: AI-built, my ideas -->
     <ul class="rm-credit-list"> <!-- who did what, one role per line -->
       <li><strong>Me (Guerz):</strong> the idea, the requirements, the testing, and the final call on what ships.</li> <!-- my part -->
       <li><strong>Plexi (Perplexity):</strong> research, first drafts, and most of the original builds.</li> <!-- Plexi's part -->
       <li><strong>Bonnie (Claude):</strong> fixes, revisions, quality checks, and fitting each tool into this site.</li> <!-- Claude's part -->
     </ul> <!-- end of the role list -->
-    <p>That makes the Toolshed different from the rest of guerz.lol. Everything in the FCC Build Archive and the Sandbox is coded by me, by hand, as part of my learning. The Toolshed holds tools I use for my own work, built by directing AI instead of writing every line myself.</p> <!-- draws the line between hand-coded and AI-built -->
+    <p>That makes this page different from the rest of guerz.lol. Everything in the FCC Build Archive and the Sandbox is coded by me, by hand, as part of my learning. This page holds tools I use for my own work, built by directing AI instead of writing every line myself.</p> <!-- draws the line between hand-coded and AI-built -->
     <p>Each tool also has a liner note on its own page with the details.</p> <!-- points to the per-tool notes -->
   </section> <!-- end of the AI credit blurb -->
 
@@ -82,7 +82,7 @@
          TOOL CARD TEMPLATE — copy this whole <article> to add a new tool.
          - .rm-thumb-link is the ONLY preview trigger (primary action).
            Point it at the tool's live/working entry file.
-         - img src = toolshed/roadmap-thumbs/<slug>.png. If it 404s, onerror
+         - img src = projects/roadmap-thumbs/<slug>.png. If it 404s, onerror
            swaps in the .rm-thumb-placeholder gradient — keep that handler.
          - .rm-btn-dl is a sibling of the thumb link, not nested inside it —
            direct file download.
@@ -93,7 +93,7 @@
     <article class="rm-card">
       <div class="rm-thumb-wrap">
         <a class="rm-thumb-link" href="TOOL_ENTRY_FILE" aria-label="Open TOOL_NAME — live preview">
-          <img src="toolshed/roadmap-thumbs/SLUG.png" alt="Screenshot preview of TOOL_NAME" loading="lazy"
+          <img src="projects/roadmap-thumbs/SLUG.png" alt="Screenshot preview of TOOL_NAME" loading="lazy"
                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
           <div class="rm-thumb-placeholder"><span>screenshot pending</span></div>
         </a>
@@ -112,8 +112,8 @@
 
     <article class="rm-card">
       <div class="rm-thumb-wrap">
-        <a class="rm-thumb-link" href="toolshed/productivity-dashboard/index.html" aria-label="Open Habit Dashboard — live preview">
-          <img src="toolshed/roadmap-thumbs/habit-dashboard.png" alt="Screenshot preview of the Habit Dashboard" loading="lazy"
+        <a class="rm-thumb-link" href="projects/productivity-dashboard/index.html" aria-label="Open Habit Dashboard — live preview">
+          <img src="projects/roadmap-thumbs/habit-dashboard.png" alt="Screenshot preview of the Habit Dashboard" loading="lazy"
                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
           <div class="rm-thumb-placeholder"><span>screenshot pending</span></div>
         </a>
@@ -123,8 +123,8 @@
         <p class="rm-card-desc">Daily habit tracker, PomoGuerzo focus timer, and a timestamped note log, with dark mode and one-click Obsidian export.</p>
         <span class="rm-tag">v1 · live</span>
         <div class="rm-actions">
-          <a class="rm-btn-dl" href="toolshed/productivity-dashboard/index.html" download aria-label="Download Habit Dashboard">↓</a>
-          <a class="rm-btn-code" href="https://github.com/gitguerz/guerz.lol-website/tree/main/toolshed/productivity-dashboard" target="_blank" rel="noopener noreferrer">code</a>
+          <a class="rm-btn-dl" href="projects/productivity-dashboard/index.html" download aria-label="Download Habit Dashboard">↓</a>
+          <a class="rm-btn-code" href="https://github.com/gitguerz/guerz.lol-website/tree/main/projects/productivity-dashboard" target="_blank" rel="noopener noreferrer">code</a>
         </div>
         <p class="rm-dl-note">html only — app.js &amp; style.css live alongside it in the folder</p>
       </div>
@@ -132,8 +132,8 @@
 
     <article class="rm-card">
       <div class="rm-thumb-wrap">
-        <a class="rm-thumb-link" href="toolshed/discogs-seller-operating-system-v2-6.html" aria-label="Open The Turntable Line — live preview">
-          <img src="toolshed/roadmap-thumbs/turntable-line.png" alt="Screenshot preview of The Turntable Line" loading="lazy"
+        <a class="rm-thumb-link" href="projects/discogs-seller-operating-system-v2-6.html" aria-label="Open The Turntable Line — live preview">
+          <img src="projects/roadmap-thumbs/turntable-line.png" alt="Screenshot preview of The Turntable Line" loading="lazy"
                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
           <div class="rm-thumb-placeholder"><span>screenshot pending</span></div>
         </a>
@@ -143,16 +143,16 @@
         <p class="rm-card-desc">Discogs seller OS — batch tally, grading card, packing checklist, fee calculator, phase tracker.</p>
         <span class="rm-tag">v2.6 · live</span>
         <div class="rm-actions">
-          <a class="rm-btn-dl" href="toolshed/discogs-seller-operating-system-v2-6.html" download aria-label="Download The Turntable Line">↓</a>
-          <a class="rm-btn-code" href="https://github.com/gitguerz/guerz.lol-website/blob/main/toolshed/discogs-seller-operating-system-v2-6.html" target="_blank" rel="noopener noreferrer">code</a>
+          <a class="rm-btn-dl" href="projects/discogs-seller-operating-system-v2-6.html" download aria-label="Download The Turntable Line">↓</a>
+          <a class="rm-btn-code" href="https://github.com/gitguerz/guerz.lol-website/blob/main/projects/discogs-seller-operating-system-v2-6.html" target="_blank" rel="noopener noreferrer">code</a>
         </div>
       </div>
     </article>
 
     <article class="rm-card">
       <div class="rm-thumb-wrap">
-        <a class="rm-thumb-link" href="toolshed/cloudflare-field-plan/index.html" aria-label="Open Cloudflare Field Plan — live preview">
-          <img src="toolshed/roadmap-thumbs/cloudflare-field-plan.png" alt="Screenshot preview of Cloudflare Field Plan" loading="lazy"
+        <a class="rm-thumb-link" href="projects/cloudflare-field-plan/index.html" aria-label="Open Cloudflare Field Plan — live preview">
+          <img src="projects/roadmap-thumbs/cloudflare-field-plan.png" alt="Screenshot preview of Cloudflare Field Plan" loading="lazy"
                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
           <div class="rm-thumb-placeholder"><span>screenshot pending</span></div>
         </a>
@@ -162,8 +162,8 @@
         <p class="rm-card-desc">Cautious, staged migration roadmap — GitHub Pages to a Cloudflare Worker, a hardened guestbook, rollback-first cutover, one bounded visual experiment.</p>
         <span class="rm-tag">v2 · live</span>
         <div class="rm-actions">
-          <a class="rm-btn-dl" href="toolshed/cloudflare-field-plan/index.html" download aria-label="Download Cloudflare Field Plan">↓</a>
-          <a class="rm-btn-code" href="https://github.com/gitguerz/guerz.lol-website/tree/main/toolshed/cloudflare-field-plan" target="_blank" rel="noopener noreferrer">code</a>
+          <a class="rm-btn-dl" href="projects/cloudflare-field-plan/index.html" download aria-label="Download Cloudflare Field Plan">↓</a>
+          <a class="rm-btn-code" href="https://github.com/gitguerz/guerz.lol-website/tree/main/projects/cloudflare-field-plan" target="_blank" rel="noopener noreferrer">code</a>
         </div>
         <p class="rm-dl-note">html only — app.js &amp; styles.css live alongside it in the folder</p>
       </div>
@@ -171,8 +171,8 @@
 
     <article class="rm-card">
       <div class="rm-thumb-wrap">
-        <a class="rm-thumb-link" href="toolshed/quality-control-desk/index.html" aria-label="Open Visibility &amp; Quality Control Desk — live preview">
-          <img src="toolshed/roadmap-thumbs/qc-desk.png" alt="Screenshot preview of the Visibility &amp; Quality Control Desk" loading="lazy"
+        <a class="rm-thumb-link" href="projects/quality-control-desk/index.html" aria-label="Open Visibility &amp; Quality Control Desk — live preview">
+          <img src="projects/roadmap-thumbs/qc-desk.png" alt="Screenshot preview of the Visibility &amp; Quality Control Desk" loading="lazy"
                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
           <div class="rm-thumb-placeholder"><span>screenshot pending</span></div>
         </a>
@@ -182,8 +182,8 @@
         <p class="rm-card-desc">Make the site say what it means, then prove it works — crawlability, Google &amp; Bing, titles and link previews, Lighthouse and accessibility, plus a repair trail future-me can follow. 28 checks across 5 lanes.</p>
         <span class="rm-tag">v2 · live</span>
         <div class="rm-actions">
-          <a class="rm-btn-dl" href="toolshed/quality-control-desk/index.html" download aria-label="Download Visibility &amp; Quality Control Desk">↓</a>
-          <a class="rm-btn-code" href="https://github.com/gitguerz/guerz.lol-website/tree/main/toolshed/quality-control-desk" target="_blank" rel="noopener noreferrer">code</a>
+          <a class="rm-btn-dl" href="projects/quality-control-desk/index.html" download aria-label="Download Visibility &amp; Quality Control Desk">↓</a>
+          <a class="rm-btn-code" href="https://github.com/gitguerz/guerz.lol-website/tree/main/projects/quality-control-desk" target="_blank" rel="noopener noreferrer">code</a>
         </div>
         <p class="rm-dl-note">html only — app.js &amp; styles.css live alongside it in the folder</p>
       </div>
@@ -191,8 +191,8 @@
 
     <article class="rm-card">
       <div class="rm-thumb-wrap">
-        <a class="rm-thumb-link" href="toolshed/blog-level-up/index.html" aria-label="Open Level Up Your Blog — live preview">
-          <img src="toolshed/roadmap-thumbs/blog-level-up.png" alt="Screenshot preview of Level Up Your Blog" loading="lazy"
+        <a class="rm-thumb-link" href="projects/blog-level-up/index.html" aria-label="Open Level Up Your Blog — live preview">
+          <img src="projects/roadmap-thumbs/blog-level-up.png" alt="Screenshot preview of Level Up Your Blog" loading="lazy"
                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
           <div class="rm-thumb-placeholder"><span>screenshot pending</span></div>
         </a>
@@ -202,8 +202,8 @@
         <p class="rm-card-desc">A free, self-paced path for anyone who wants to start a blog, publish real posts, and keep it going on any platform. 38 tasks across 6 levels, plus boss checks, four guard rails, XP, and an Obsidian-ready export.</p>
         <span class="rm-tag">v1 · live</span>
         <div class="rm-actions">
-          <a class="rm-btn-dl" href="toolshed/blog-level-up/index.html" download aria-label="Download Level Up Your Blog">↓</a>
-          <a class="rm-btn-code" href="https://github.com/gitguerz/guerz.lol-website/tree/main/toolshed/blog-level-up" target="_blank" rel="noopener noreferrer">code</a>
+          <a class="rm-btn-dl" href="projects/blog-level-up/index.html" download aria-label="Download Level Up Your Blog">↓</a>
+          <a class="rm-btn-code" href="https://github.com/gitguerz/guerz.lol-website/tree/main/projects/blog-level-up" target="_blank" rel="noopener noreferrer">code</a>
         </div>
         <p class="rm-dl-note">html only — app.js &amp; styles.css live alongside it in the folder</p>
       </div>
@@ -228,7 +228,7 @@
       <a href="playbooks.html">{playbooks}</a> <!-- moved: playbooks now sits right after updates -->
       <a href="fcc-build-archive.html">{fcc build archive}</a>
       <a href="sandbox.html">{sandbox}</a>
-      <a href="toolshed.html">{toolshed}</a>
+      <a href="projects.html">{projects}</a>
       <a href="https://blogguerz.wordpress.com" target="_blank" rel="noopener noreferrer">{blogguerz}</a>
     </nav>
     <div class="footer-note">best viewed at<br>any resolution</div>

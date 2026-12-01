@@ -17,19 +17,19 @@ My corner of the world wide web: part web dev portfolio, part brain dump, part p
 | `playbooks/fullsail-playbook.html` | The Full Sail Web Development B.S. playbook, month by month |
 | `fcc-build-archive.html` | Every fCC Responsive Web Design build, rebuilt and commented |
 | `sandbox.html` | HTML & CSS fundamentals + The Odin Project builds, in a tabbed code / preview format |
-| `toolshed.html` | Tools gallery (see below) |
+| `projects.html` | Tools gallery (see below) |
 
-## Toolshed
+## Projects
 
 | Folder / file | Tool |
 |---|---|
-| `toolshed/discogs-seller-operating-system-v2-6.html` | The Turntable Line: Discogs seller operating system |
-| `toolshed/cloudflare-field-plan/` | Cloudflare Field Plan: GitHub Pages → Cloudflare Workers roadmap |
-| `toolshed/quality-control-desk/` | Visibility & Quality Control Desk: search visibility + site review checklist |
-| `toolshed/blog-level-up/` | Level Up Your Blog: a generic, platform-flexible path to start and keep a blog |
-| `toolshed/productivity-dashboard/` | Habit Dashboard: habit tracker with streaks, PomoGuerzo timer, quick notes, dark mode, and Obsidian export |
-| `toolshed/wp-workshop/` | (retired from the gallery) WordPress 101 / The Blog Archive Engine, kept on disk |
-| `toolshed/roadmap-thumbs/` | Preview thumbnails for the toolshed cards |
+| `projects/discogs-seller-operating-system-v2-6.html` | The Turntable Line: Discogs seller operating system |
+| `projects/cloudflare-field-plan/` | Cloudflare Field Plan: GitHub Pages → Cloudflare Workers roadmap |
+| `projects/quality-control-desk/` | Visibility & Quality Control Desk: search visibility + site review checklist |
+| `projects/blog-level-up/` | Level Up Your Blog: a generic, platform-flexible path to start and keep a blog |
+| `projects/productivity-dashboard/` | Habit Dashboard: habit tracker with streaks, PomoGuerzo timer, quick notes, dark mode, and Obsidian export |
+| `projects/wp-workshop/` | (retired from the gallery) WordPress 101 / The Blog Archive Engine, kept on disk |
+| `projects/roadmap-thumbs/` | Preview thumbnails for the projects cards |
 
 ## Folders
 
@@ -38,7 +38,7 @@ My corner of the world wide web: part web dev portfolio, part brain dump, part p
 | `playbooks/` | Both playbook pages, plus `thumbs/` for their preview cards |
 | *(fCC builds)* | Moved to their own repo, [freecodecamp-responsive-web-design](https://github.com/gitguerz/freecodecamp-responsive-web-design), live at [builds.guerz.lol](https://builds.guerz.lol). `fcc-build-archive.html` still shows the code + live previews |
 | `sandbox/` | One folder per sandbox experiment |
-| `toolshed/` | The tools listed above |
+| `projects/` | The tools listed above |
 
 ## Shared files
 

@@ -70,7 +70,7 @@ a { color: var(--tomato); text-decoration-thickness: 2px; text-underline-offset:
 .masthead-row { display: flex; min-height: 70px; align-items: center; justify-content: space-between; gap: var(--s4); } /* brand left, toggle right */
 .brand { display: flex; align-items: center; gap: var(--s3); color: var(--ink); font: 700 var(--sm)/1 var(--body); letter-spacing: .02em; text-decoration: none; text-transform: uppercase; } /* logo link */
 .brand-block { display: grid; width: 37px; height: 37px; place-items: center; background: var(--ink); color: var(--paper2); font: 700 .95rem/1 var(--mono); } /* square LV badge */
-.back-link { margin-left: auto; margin-right: var(--s4); color: var(--ink); font: 700 var(--sm)/1 var(--body); text-transform: uppercase; } /* small link back to the toolshed, pushed next to the theme button */
+.back-link { margin-left: auto; margin-right: var(--s4); color: var(--ink); font: 700 var(--sm)/1 var(--body); text-transform: uppercase; } /* small link back to the projects page, pushed next to the theme button */
 .theme-toggle { width: 44px; height: 44px; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper2); color: var(--ink); } /* round theme button, 44px for easy tapping */
 
 /* ---------- 4. HERO ---------- */

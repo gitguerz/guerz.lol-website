@@ -68,7 +68,7 @@ body {                                               /* the page */
 
 .top-title { display: flex; flex-direction: column; gap: 4px; } /* back link / eyebrow / h1 stacked */
 
-.back-link {                                         /* ← Toolshed */
+.back-link {                                         /* ← Projects */
   font-size: 13px;                                   /* small */
   font-weight: 700;                                  /* bold so it reads as a control */
   color: var(--link);                                /* site link color */
