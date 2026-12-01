@@ -80,6 +80,7 @@
 
     <!-- ============================================================
          TOOL CARD TEMPLATE — copy this whole <article> to add a new tool.
+         NEW CARDS GO FIRST: paste the finished card directly above the first <article class="rm-card"> (newest on top).
          - .rm-thumb-link is the ONLY preview trigger (primary action).
            Point it at the tool's live/working entry file.
          - img src = projects/roadmap-thumbs/<slug>.png. If it 404s, onerror
@@ -109,6 +110,26 @@
       </div>
     </article>
     -->
+
+    <article class="rm-card">
+      <div class="rm-thumb-wrap">
+        <a class="rm-thumb-link" href="projects/reaction-game/index.html" aria-label="Open Reaction Game — live preview">
+          <img src="projects/roadmap-thumbs/reaction-game.png" alt="Screenshot preview of the Reaction Game" loading="lazy"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="rm-thumb-placeholder"><span>screenshot pending</span></div>
+        </a>
+      </div>
+      <div class="rm-card-body">
+        <h3 class="rm-card-name">Reaction Game</h3>
+        <p class="rm-card-desc">Hand-coded by me. Click or hit Space the moment the hexagon turns green. Tracks your best and average times, saves your personal best in the browser, and has an endless mode and a 5-round challenge.</p>
+        <span class="rm-tag">v1 · live</span>
+        <div class="rm-actions">
+          <a class="rm-btn-dl" href="projects/reaction-game/index.html" download aria-label="Download Reaction Game">↓</a>
+          <a class="rm-btn-code" href="https://github.com/gitguerz/guerz.lol-website/tree/main/projects/reaction-game" target="_blank" rel="noopener noreferrer">code</a>
+        </div>
+        <p class="rm-dl-note">html only — script.js &amp; styles.css live alongside it in the folder</p>
+      </div>
+    </article>
 
     <article class="rm-card">
       <div class="rm-thumb-wrap">
@@ -206,26 +227,6 @@
           <a class="rm-btn-code" href="https://github.com/gitguerz/guerz.lol-website/tree/main/projects/blog-level-up" target="_blank" rel="noopener noreferrer">code</a>
         </div>
         <p class="rm-dl-note">html only — app.js &amp; styles.css live alongside it in the folder</p>
-      </div>
-    </article>
-
-    <article class="rm-card">
-      <div class="rm-thumb-wrap">
-        <a class="rm-thumb-link" href="projects/reaction-game/index.html" aria-label="Open Reaction Game — live preview">
-          <img src="projects/roadmap-thumbs/reaction-game.png" alt="Screenshot preview of the Reaction Game" loading="lazy"
-               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="rm-thumb-placeholder"><span>screenshot pending</span></div>
-        </a>
-      </div>
-      <div class="rm-card-body">
-        <h3 class="rm-card-name">Reaction Game</h3>
-        <p class="rm-card-desc">Hand-coded by me. Click or hit Space the moment the hexagon turns green. Tracks your best and average times, saves your personal best in the browser, and has an endless mode and a 5-round challenge.</p>
-        <span class="rm-tag">v1 · live</span>
-        <div class="rm-actions">
-          <a class="rm-btn-dl" href="projects/reaction-game/index.html" download aria-label="Download Reaction Game">↓</a>
-          <a class="rm-btn-code" href="https://github.com/gitguerz/guerz.lol-website/tree/main/projects/reaction-game" target="_blank" rel="noopener noreferrer">code</a>
-        </div>
-        <p class="rm-dl-note">html only — script.js &amp; styles.css live alongside it in the folder</p>
       </div>
     </article>
 
