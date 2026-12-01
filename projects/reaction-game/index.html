@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Test your reaction time with this simple game. Click or press Space when the hexagon turns green. Track your best and average scores, and challenge yourself in endless mode!">
+  <link rel="icon" type="image/png" href="favicon-peach-hex2.png">
+  <link rel="canonical" href="https://guerz.lol/projects/reaction-game/"> <!-- clean folder URL with trailing slash, same as Level Up Your Blog -->
+  <title>Reaction Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div id="particles" aria-hidden="true"></div>
+  <h1>Reaction Game</h1>
+
+  <main class="hex-wrapper">
+    <div id="game" class="idle">Click or press Space</div>
+  </main>
+
+  <section class="stats">
+    <div>Best: <span id="best-score">--</span></div>
+    <div>Average: <span id="avg-score">--</span></div>
+    <div>Tries: <span id="tries">0</span></div>
+    <button id="mode-btn" type="button">Mode: Endless</button>
+    <button id="reset-btn" type="button">Reset</button>
+    <button id="mute-btn" type="button">Sound: On</button>
+  </section>
+
+  <footer>
+    Created by <a href="https://guerz.lol" target="_blank" rel="noopener noreferrer">Guerz</a>
+    <span class="footer-sep" aria-hidden="true">·</span> <!-- decorative divider, hidden from screen readers -->
+    <a href="../../projects.html">← Projects</a> <!-- way back to the Projects gallery -->
+  </footer>
+</body>
+</html>

@@ -10,4 +10,5 @@
   <url><loc>https://guerz.lol/sandbox</loc></url> <!-- List the final clean URL; preserve any lastmod date. -->
   <url><loc>https://guerz.lol/projects</loc></url> <!-- List the final clean URL; preserve any lastmod date. -->
   <url><loc>https://guerz.lol/projects/blog-level-up/</loc></url>
+  <url><loc>https://guerz.lol/projects/reaction-game/</loc></url>
 </urlset>

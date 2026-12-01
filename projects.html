@@ -56,23 +56,23 @@
   <!-- page title box: the same lavender title card as fcc-build-archive and playbooks (styles.css → SHARED: page title card) -->
   <div class="card card--lavender title-card">
     <!-- small label above the title -->
-    <div class="userinfo-role title-card-role">projects / working tools</div>
+    <div class="userinfo-role title-card-role">projects / hand-coded &amp; AI-built</div>
     <!-- the big page title (displays uppercase via .card-title) -->
     <div class="title-wrap"><h1 class="card-title">projects</h1></div>
     <!-- the intro line under the title -->
     <div class="card-body">live builds, not exercises — open one, download it, or go read how it works.</div>
   </div>
 
-  <!-- AI CREDIT BLURB: tells every visitor up front how the projects on this page were made -->
+  <!-- CREDIT BLURB: tells every visitor up front how the projects on this page were made (mix of AI-assisted and hand-coded) -->
   <section class="rm-credit" aria-labelledby="rm-credit-title"> <!-- labeled region so screen readers announce it by its heading -->
-    <h2 class="rm-credit-title" id="rm-credit-title">How these tools were made</h2> <!-- section heading; its id is what aria-labelledby points to -->
-    <p>Every project on this page was made with AI. I came up with the idea for each one, decided what it needed to do, and tested it until it worked the way I wanted. The code itself was written mostly by two AI assistants: Plexi (Perplexity) and Bonnie (Claude).</p> <!-- the plain statement: AI-built, my ideas -->
+    <h2 class="rm-credit-title" id="rm-credit-title">How these projects were made</h2> <!-- section heading; its id is what aria-labelledby points to -->
+    <p>This page is a mix. Most of the projects here are AI-assisted: I came up with the idea for each one, decided what it needed to do, and tested it until it worked the way I wanted, while two AI assistants, Plexi (Perplexity) and Bonnie (Claude), wrote most of the code. The rest are hand-coded by me, and their cards say so.</p> <!-- the plain statement: a mix of AI-assisted and hand-coded -->
     <ul class="rm-credit-list"> <!-- who did what, one role per line -->
-      <li><strong>Me (Guerz):</strong> the idea, the requirements, the testing, and the final call on what ships.</li> <!-- my part -->
+      <li><strong>Me (Guerz):</strong> the idea, the requirements, the testing, the final call on what ships, and every line of code in the hand-coded projects.</li> <!-- my part -->
       <li><strong>Plexi (Perplexity):</strong> research, first drafts, and most of the original builds.</li> <!-- Plexi's part -->
       <li><strong>Bonnie (Claude):</strong> fixes, revisions, quality checks, and fitting each tool into this site.</li> <!-- Claude's part -->
     </ul> <!-- end of the role list -->
-    <p>That makes this page different from the rest of guerz.lol. Everything in the FCC Build Archive and the Sandbox is coded by me, by hand, as part of my learning. This page holds tools I use for my own work, built by directing AI instead of writing every line myself.</p> <!-- draws the line between hand-coded and AI-built -->
+    <p>That makes this page different from the rest of guerz.lol. Everything in the FCC Build Archive and the Sandbox is coded by me, by hand, as part of my learning. This page holds tools I use for my own work, mostly built by directing AI, plus projects where I wrote every line myself.</p> <!-- draws the line between hand-coded and AI-assisted -->
     <p>Each tool also has a liner note on its own page with the details.</p> <!-- points to the per-tool notes -->
   </section> <!-- end of the AI credit blurb -->
 
@@ -206,6 +206,26 @@
           <a class="rm-btn-code" href="https://github.com/gitguerz/guerz.lol-website/tree/main/projects/blog-level-up" target="_blank" rel="noopener noreferrer">code</a>
         </div>
         <p class="rm-dl-note">html only — app.js &amp; styles.css live alongside it in the folder</p>
+      </div>
+    </article>
+
+    <article class="rm-card">
+      <div class="rm-thumb-wrap">
+        <a class="rm-thumb-link" href="projects/reaction-game/index.html" aria-label="Open Reaction Game — live preview">
+          <img src="projects/roadmap-thumbs/reaction-game.png" alt="Screenshot preview of the Reaction Game" loading="lazy"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="rm-thumb-placeholder"><span>screenshot pending</span></div>
+        </a>
+      </div>
+      <div class="rm-card-body">
+        <h3 class="rm-card-name">Reaction Game</h3>
+        <p class="rm-card-desc">Hand-coded by me. Click or hit Space the moment the hexagon turns green. Tracks your best and average times, saves your personal best in the browser, and has an endless mode and a 5-round challenge.</p>
+        <span class="rm-tag">v1 · live</span>
+        <div class="rm-actions">
+          <a class="rm-btn-dl" href="projects/reaction-game/index.html" download aria-label="Download Reaction Game">↓</a>
+          <a class="rm-btn-code" href="https://github.com/gitguerz/guerz.lol-website/tree/main/projects/reaction-game" target="_blank" rel="noopener noreferrer">code</a>
+        </div>
+        <p class="rm-dl-note">html only — script.js &amp; styles.css live alongside it in the folder</p>
       </div>
     </article>
 
