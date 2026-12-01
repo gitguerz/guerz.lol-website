@@ -36,10 +36,10 @@
   function renderEntry(entry) {
     var wrap = document.createElement('div');
     wrap.className = 'guestbook-entry';
-    wrap.style.marginTop = '10px';
+    wrap.classList.add('guestbook-entry--spaced'); // spacing now comes from styles.css, not inline
     wrap.innerHTML =
       '<div class="guestbook-user">' + escapeHTML(entry.name) +
-        (entry.when ? ' · <span style="font-weight:400">' + escapeHTML(entry.when) + '</span>' : '') +
+        (entry.when ? ' · <span class="guestbook-when">' + escapeHTML(entry.when) + '</span>' : '') +
       '</div>' +
       '<div class="guestbook-text">' + escapeHTML(entry.message) + '</div>';
     return wrap;
@@ -49,9 +49,7 @@
     list.innerHTML = '';
     if (!entries.length) {
       var empty = document.createElement('div');
-      empty.className = 'guestbook-text';
-      empty.style.marginTop = '10px';
-      empty.style.opacity = '.7';
+      empty.className = 'guestbook-text guestbook-empty'; // empty-state spacing and fade now live in styles.css
       empty.textContent = 'no marks on the wall yet — be the first ^_^';
       list.appendChild(empty);
       return;

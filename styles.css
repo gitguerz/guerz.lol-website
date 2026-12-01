@@ -2,7 +2,7 @@
    LiveJournal-inspired system: peach (#F4AD7D) + lavender (#b3a8cc)
    Fonts: Recursive (display/titles/eyebrows), Space Grotesk (body), IBM Plex Mono (labels/mono) */
 
-@import url('https://fonts.googleapis.com/css2?family=Recursive:wght@300..1000&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;700&family=Space+Mono:wght@400;700&family=Platypi:ital,wght@0,300..800;1,300..800&family=Orelega+One&family=Special+Gothic&family=Special+Gothic+Expanded+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Recursive:wght@300..1000&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;700&family=Platypi:ital,wght@0,300..800;1,300..800&family=Big+Shoulders+Display:wght@800&family=Eczar:wght@400..800&display=swap'); /* only families the CSS uses; Big Shoulders Display + Eczar were used but never loaded */
 
 :root {
   --peach: #F4AD7D;
@@ -29,6 +29,8 @@
   --link-visited: #5b1a7a;       /* visited: plum */
   --link-hover: #78003f;         /* hover + keyboard focus: dark berry */
   --link-active: #7a0f00;        /* active (the moment it's clicked): dark rust */
+  --ok: #477547;                 /* form success text: 4.81:1 on --paper2 */
+  --err: #ba422b;                /* form error text + invalid-field outline: 4.81:1 on --paper2 */
 }
 
 html[data-theme="night"] {
@@ -43,6 +45,8 @@ html[data-theme="night"] {
   --wine-ink: #f6e9dd;
   --wine-quiet: #cfc6e0;
   --focus-ring: #e8b48f;
+  --ok: #719771;         /* night success text: 4.85:1 or better on the night paper tones */
+  --err: #d17563;        /* night error text + outline: 4.9:1 or better on the night paper tones */
   --grid-line: rgba(179, 168, 204, .09); /* site-wide background grid lines at night: lavender, very faint */
   /* link colors (night, dark surfaces): all 4.5:1+ on #17131f, #221d2d, #241f30 and both wines */
   --link: #ffe14d;               /* unvisited: warm yellow */
@@ -349,6 +353,9 @@ img { max-width: 100%; display: block; }
 .guestbook-entry { display: flex; flex-direction: column; gap: 4px; }
 .guestbook-user { font: 700 12.5px 'IBM Plex Mono', monospace; color: var(--ink); }
 .guestbook-text { font: 17px/1.5 'Space Grotesk', sans-serif; }
+.guestbook-entry--spaced { margin-top: 10px; }                    /* gap above each entry (was inline in guerzbook.js) */
+.guestbook-when { font-weight: 400; }                             /* lighter weight for the timestamp span (was inline) */
+.guestbook-empty { margin-top: 10px; opacity: .7; }               /* faded empty-state line (was inline in paint()) */
 .guestbook-reply {
   margin-left: 18px; border-left: 2px solid var(--peach); padding-left: 10px; margin-top: 4px;
 }
@@ -408,8 +415,8 @@ img { max-width: 100%; display: block; }
 
 /* ---------- form status ---------- */
 .form-status { font: 700 12.5px 'IBM Plex Mono', monospace; }
-.form-status--ok { color: #4a7a4a; }
-.form-status--err { color: #c2452d; }
+.form-status--ok { color: var(--ok); }   /* was #4a7a4a */
+.form-status--err { color: var(--err); } /* was #c2452d */
 
 /* ---------- roadmap-specific ---------- */
 .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
@@ -714,7 +721,7 @@ main:focus { outline: none; }
   letter-spacing: .06em; color: inherit;
 }
 .field .input { flex: none; width: 100%; }
-.input[aria-invalid="true"] { outline: 2px solid #c2452d; outline-offset: 0; }
+.input[aria-invalid="true"] { outline: 2px solid var(--err); outline-offset: 0; } /* was #c2452d */
 .sr-only {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
   overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
