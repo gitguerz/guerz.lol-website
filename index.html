@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://guerz.lol/og-banner.png">
 <link rel="icon" id="favicon" type="image/png" href="favicon-peach.png">
 <script src="theme-init.js"></script> <!-- runs before first paint so night visitors never see a day flash -->
-<link rel="stylesheet" href="styles.css?v=12"> <!-- v=12: cache-bust for the guestbook classes, --ok/--err tokens and font import fix -->
+<link rel="stylesheet" href="styles.css?v=13"> <!-- v=13: cache-bust for the shop card classes (.shop-grid, .shop-tile*); v=12 was the guestbook classes, --ok/--err tokens and font import fix -->
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Nicholas Guerzon","alternateName":"Guerz","url":"https://guerz.lol","jobTitle":"Full-Stack Web Developer (in training)","sameAs":["https://github.com/gitguerz","https://blog.guerz.lol","https://www.instagram.com/guerz/","https://bsky.app/profile/guerz.bsky.social","https://kolektiva.social/@guerz","https://techhub.social/@Guerz","https://djs.social/@guerz"]}
@@ -50,6 +50,7 @@
     <a href="sandbox.html">{sandbox}</a>
     <a href="projects.html">{projects}</a>
     <a href="https://blogguerz.wordpress.com" target="_blank" rel="noopener noreferrer">{blogguerz}</a>
+    <a href="https://shop.guerz.lol" target="_blank" rel="noopener noreferrer">{shop}</a> <!-- new: the Printify pop-up shop; external, so new tab like {blogguerz} -->
   </nav>
   <div class="marquee" aria-hidden="true">
     <span>☀ welcome to guerz.lol ☾ learning full-stack in public ☀ soft launch era; hard study mode ☾ playbooks, build archive, sandbox, projects ☀ progress, not perfection ☾ view source is a love language ☀</span>
@@ -83,6 +84,32 @@
   <section class="card card--peach card--bg-lavender card--slim">
     <h2 class="card-eyebrow card-eyebrow--ink">latest build</h2>
     <p><a href="https://frontendmentor.guerz.lol/blog-preview-card/">Blog preview card →</a> My latest Frontend Mentor challenge, built with HTML and CSS.</p>
+  </section>
+
+  <!-- ===== latest drop: the Printify pop-up shop (sits under "latest build"; same slim column + same lavender look) ===== -->
+  <section class="card card--peach card--bg-lavender card--slim" aria-labelledby="latest-drop-title"> <!-- section + aria-labelledby: screen readers can jump to it as a named region; classes match the "latest build" card above -->
+    <h2 class="card-eyebrow card-eyebrow--ink" id="latest-drop-title">latest drop</h2> <!-- the label; the id is what aria-labelledby points at -->
+    <p><a href="https://shop.guerz.lol" target="_blank" rel="noopener noreferrer">Guerz Shop →</a> Merch for music heads and late-night coders, shipped across the US. New pieces just landed.</p> <!-- same "link → one-line blurb" pattern as latest build; opens in a new tab since it leaves the site -->
+    <ul class="shop-grid"> <!-- a real list of three products (screen readers announce "list, 3 items"); CSS lays it out as a row on wide screens and stacks it on phones -->
+      <li> <!-- product 1 -->
+        <a class="shop-tile" href="https://shop.guerz.lol/product/35298205" target="_blank" rel="noopener noreferrer"> <!-- the whole tile is one link straight to the product page -->
+          <img src="assets/shop/jeepney-sun-floral-tee.jpg" width="600" height="600" alt="" decoding="async"> <!-- alt is empty on purpose: the name below says what it is, so the link isn't read twice; width/height reserve the space so nothing jumps while it loads -->
+          <span class="shop-tile-name">Jeepney Sun Floral Collage <span class="shop-nowrap">T-Shirt</span></span> <!-- visible product name, copied from the shop; the inner span stops "T-Shirt" breaking at its hyphen on narrow screens -->
+        </a>
+      </li>
+      <li> <!-- product 2 -->
+        <a class="shop-tile" href="https://shop.guerz.lol/product/35415247" target="_blank" rel="noopener noreferrer">
+          <img src="assets/shop/jeffran-coding-penguin-crewneck.jpg" width="600" height="600" alt="" decoding="async">
+          <span class="shop-tile-name">Jeffran the Coding Penguin Crewneck Sweatshirt</span>
+        </a>
+      </li>
+      <li> <!-- product 3 -->
+        <a class="shop-tile" href="https://shop.guerz.lol/product/35304248" target="_blank" rel="noopener noreferrer">
+          <img src="assets/shop/sector-g-00-lavender-tee.jpg" width="600" height="600" alt="" decoding="async">
+          <span class="shop-tile-name">Sector G 00 Lavender Graphic <span class="shop-nowrap">T-Shirt</span></span> <!-- same hyphen guard -->
+        </a>
+      </li>
+    </ul>
   </section>
 
   <!-- ===== the poem — peach, lavender border (its own box now) ===== -->
@@ -460,6 +487,7 @@
       <a href="sandbox.html">{sandbox}</a>
       <a href="projects.html">{projects}</a>
       <a href="https://blogguerz.wordpress.com" target="_blank" rel="noopener noreferrer">{blogguerz}</a>
+      <a href="https://shop.guerz.lol" target="_blank" rel="noopener noreferrer">{shop}</a> <!-- new: matches the header nav -->
     </nav>
     <div class="footer-note">best viewed at<br>any resolution</div>
   </div>

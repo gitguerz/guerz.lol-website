@@ -1103,3 +1103,56 @@ html[data-theme="night"] .card--timeline {         /* night mode re-tints the sa
   .tl-item { grid-template-columns: 1fr; gap: 2px; } /* one column */
   .tl-month { font-size: 9px; }                    /* month labels shrink so they don't collide */
 }
+
+/* ===== HOMEPAGE: latest drop card (index.html only — .shop-grid and .shop-tile* exist nowhere else) ===== */
+.shop-grid {                                       /* the list of three products */
+  list-style: none;                                /* no bullets */
+  margin: 6px 0 0;                                 /* a little air under the blurb, none elsewhere */
+  padding: 0;                                      /* lists come with left padding; drop it */
+  display: grid;                                   /* grid lays the tiles in a row */
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* three equal columns; minmax(0,...) lets long names wrap instead of stretching the column */
+  gap: 14px;                                       /* space between tiles */
+}
+.shop-tile {                                       /* one product: the whole thing is a link */
+  display: flex;                                   /* stack picture over name */
+  flex-direction: column;                          /* picture on top, name below */
+  gap: 8px;                                        /* space between picture and name */
+  height: 100%;                                    /* every tile stretches to the tallest, so the row lines up */
+  padding: 8px;                                    /* white mat around the picture */
+  background: #ffffff;                             /* the mockups are shot on white, so a white mat makes them look framed (and stops a white square floating on the lavender at night) */
+  border: 2px solid var(--ink);                    /* the site's 2px brutalist border */
+  box-shadow: 3px 3px 0 var(--ink);                /* small hard offset shadow, same family as the cards' 5px one */
+  color: var(--ink);                               /* name text stays ink in day and night (the white mat never changes) */
+  text-decoration: none;                           /* no underline at rest; hover adds it below */
+  transition: transform .12s ease, box-shadow .12s ease; /* the "press" motion below; the reduced-motion rule further up shortens it to nothing */
+  scroll-margin-top: 205px;                        /* when keyboard focus scrolls a tile into view, leave room for the sticky header (same 205px #guerzbook uses) so the header never covers the focus ring */
+}
+.shop-tile img {                                   /* the product picture */
+  display: block;                                  /* removes the small gap images leave under themselves */
+  width: 100%;                                     /* fill the tile */
+  height: auto;                                    /* keep the shape */
+  aspect-ratio: 1 / 1;                             /* square, matching the 600x600 files, even before they load */
+}
+.shop-tile-name {                                  /* the product name under the picture */
+  font: 700 14px/1.3 'Space Grotesk', sans-serif;  /* small, bold, tight lines */
+}
+.shop-nowrap { white-space: nowrap; }              /* keeps "T-Shirt" whole: browsers love to break after a hyphen, leaving "T-" alone on a line */
+.shop-tile:hover,                                  /* mouse over... */
+.shop-tile:focus-visible {                         /* ...or keyboard focus */
+  transform: translate(-2px, -2px);                /* tile lifts up and left... */
+  box-shadow: 5px 5px 0 var(--ink);                /* ...and its shadow grows, like a button being offered */
+}
+.shop-tile:hover .shop-tile-name,                  /* mouse over... */
+.shop-tile:focus-visible .shop-tile-name {         /* ...or keyboard focus */
+  text-decoration: underline;                      /* underline the name */
+  text-decoration-thickness: 3px;                  /* thick, same state cue the nav links use */
+}
+.shop-tile:active {                                /* the instant it's clicked */
+  transform: translate(2px, 2px);                  /* tile presses down into the page... */
+  box-shadow: 1px 1px 0 var(--ink);                /* ...and the shadow nearly disappears */
+}
+@media (max-width: 560px) {                        /* phones: three narrow columns would crush the names, so stack the tiles */
+  .shop-grid { grid-template-columns: 1fr; }       /* one column */
+  .shop-tile { flex-direction: row; align-items: center; } /* picture left, name right: a compact row instead of a huge square */
+  .shop-tile img { width: 88px; flex: none; }      /* small fixed picture; flex:none stops it shrinking */
+}
