@@ -1,0 +1,216 @@
+<!DOCTYPE html> <!-- tells the browser this is a modern HTML5 page -->
+<html lang="en"> <!-- the page is in English, which helps screen readers pick a voice -->
+<head> <!-- the invisible setup part of the page -->
+  <meta charset="UTF-8"> <!-- lets the page show characters like emoji and the arrow in the back link -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- makes the page fit phone screens instead of shrinking -->
+  <meta name="description" content="A step-by-step roadmap for stovetop chili-style beef over rice. Tick off ingredients, open one step at a time, and watch the progress bar fill. About 45 minutes."> <!-- the sentence Google shows under the page title -->
+  <link rel="icon" type="image/png" href="../../favicon-peach.png"> <!-- the tab icon, shared with the rest of guerz.lol -->
+  <link rel="canonical" href="https://guerz.lol/projects/chili-beef-over-rice/"> <!-- the one official address of this page, same style as the other projects -->
+  <title>Chili-Style Beef Over Rice · Tonight's Roadmap</title> <!-- the text on the browser tab -->
+  <link rel="stylesheet" href="styles.css"> <!-- loads this page's own styles from the file next to it -->
+  <script src="script.js" defer></script> <!-- loads the page's behavior; defer waits until the HTML is ready, so the script never runs too early -->
+</head>
+<body> <!-- everything you can see goes in here -->
+<main class="wrap"> <!-- the main content area; one per page, and it is the centered column -->
+
+  <a class="back-link" href="../../projects.html">← Back to Projects</a> <!-- a way back to the Projects page, since this page has no site menu -->
+
+  <!-- HEADER -->
+  <header class="header"> <!-- the title block at the top of the page -->
+    <span class="emoji" aria-hidden="true">🌶️</span> <!-- decoration only, so screen readers skip it -->
+    <h1>Chili‑Style Beef Over Rice</h1> <!-- the one main heading of the page -->
+    <p>Stovetop only · No oven needed · About 45 minutes total</p> <!-- a one-line summary -->
+    <div class="badge-row"> <!-- a row of small labels -->
+      <span class="badge">🍚 Serve over rice</span> <!-- label 1 -->
+      <span class="badge">🔥 Stovetop only</span> <!-- label 2 -->
+      <span class="badge">👥 Serves 3–4</span> <!-- label 3 -->
+      <span class="badge">⏱️ ~45 minutes</span> <!-- label 4 -->
+    </div> <!-- end of the label row -->
+  </header> <!-- end of the title block -->
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap"> <!-- the box around the progress bar -->
+    <div class="progress-label"> <!-- the line of text above the bar -->
+      <span>Your progress</span> <!-- left side label -->
+      <span id="prog-text" aria-live="polite">0 of 7 steps done</span> <!-- the script rewrites this text; aria-live makes screen readers announce the change -->
+    </div> <!-- end of the label line -->
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-fill"></div></div> <!-- the grey track and the colored fill; the script widens the fill -->
+  </div> <!-- end of the progress box -->
+
+  <!-- INGREDIENTS -->
+  <div class="card"> <!-- a rounded dark box -->
+    <h2>🛒 Ingredients Checklist</h2> <!-- the box's heading -->
+    <div class="ing-grid" id="ing-list"> <!-- the grid that lays the ingredients out in two columns -->
+      <button type="button" class="ing-item" aria-pressed="false" onclick="toggleIng(this)"><span class="ing-check">✓</span><span>Ground chuck (~1 lb, thawed)</span></button> <!-- a button, so keyboard users can tab to it and press Enter or Space; click runs toggleIng -->
+      <button type="button" class="ing-item" aria-pressed="false" onclick="toggleIng(this)"><span class="ing-check">✓</span><span>White rice</span></button> <!-- same pattern for every ingredient below -->
+      <button type="button" class="ing-item" aria-pressed="false" onclick="toggleIng(this)"><span class="ing-check">✓</span><span>1 small onion (or onion powder)</span></button> <!-- ingredient -->
+      <button type="button" class="ing-item" aria-pressed="false" onclick="toggleIng(this)"><span class="ing-check">✓</span><span>3 cloves garlic (or garlic powder)</span></button> <!-- ingredient -->
+      <button type="button" class="ing-item" aria-pressed="false" onclick="toggleIng(this)"><span class="ing-check">✓</span><span>1 can diced tomatoes or sauce</span></button> <!-- ingredient -->
+      <button type="button" class="ing-item" aria-pressed="false" onclick="toggleIng(this)"><span class="ing-check">✓</span><span>1 can beans (kidney/black/any)</span></button> <!-- ingredient -->
+      <button type="button" class="ing-item" aria-pressed="false" onclick="toggleIng(this)"><span class="ing-check">✓</span><span>1–1.5 cups water or broth</span></button> <!-- ingredient -->
+      <button type="button" class="ing-item" aria-pressed="false" onclick="toggleIng(this)"><span class="ing-check">✓</span><span>Oil · Salt · Black pepper</span></button> <!-- ingredient -->
+    </div> <!-- end of the ingredient grid -->
+  </div> <!-- end of the ingredients box -->
+
+  <!-- SPICES -->
+  <div class="card"> <!-- a second dark box -->
+    <h2>🌶️ Your Chili Spice Mix</h2> <!-- heading -->
+    <div class="spice-grid"> <!-- a row of wrapping pills -->
+      <div class="spice-pill">2 tbsp Chili Powder</div> <!-- spice 1 -->
+      <div class="spice-pill">1 tsp Cumin</div> <!-- spice 2 -->
+      <div class="spice-pill">1 tsp Paprika</div> <!-- spice 3 -->
+      <div class="spice-pill">½ tsp Garlic Powder</div> <!-- spice 4 -->
+      <div class="spice-pill">Salt &amp; Pepper</div> <!-- spice 5; &amp; is how HTML writes an ampersand -->
+      <div class="spice-pill">Pinch Cayenne (optional)</div> <!-- spice 6 -->
+    </div> <!-- end of the pills -->
+    <p class="spice-note"> <!-- the small note under the pills; its look lives in styles.css now, not in the HTML -->
+      Keep it mild for Mom — you can always add heat to just your own bowl at the end. <!-- the note text -->
+    </p> <!-- end of the note -->
+  </div> <!-- end of the spice box -->
+
+  <!-- STEPS -->
+  <div id="steps-wrap"> <!-- holds all seven steps -->
+
+    <div class="step open" data-step="0"> <!-- step 1; "open" means its body starts expanded -->
+      <button type="button" class="step-header" aria-expanded="true" onclick="toggleStep(this)"> <!-- the clickable bar; a button so the keyboard works; aria-expanded tells screen readers if the step is open -->
+        <span class="step-num">1</span> <!-- the numbered circle -->
+        <span class="step-meta"><span class="step-title">Start the Rice</span><span class="step-sub">Get the base going first</span></span> <!-- the title and a small subtitle -->
+        <span class="step-time">≈ 2 min</span> <!-- how long this step takes -->
+        <span class="step-chevron" aria-hidden="true">▼</span> <!-- the little arrow that flips when open; decoration only -->
+      </button> <!-- end of the clickable bar -->
+      <div class="step-body"><div class="step-inner"> <!-- the part that expands; step-body animates its height -->
+        <ul> <!-- the list of actions -->
+          <li>Measure rice and water into your pot or rice cooker.</li> <!-- action -->
+          <li>Start cooking and set a 20‑minute timer.</li> <!-- action -->
+          <li>Fluff and keep warm when done — don't worry about timing it perfectly.</li> <!-- action -->
+        </ul> <!-- end of the list -->
+        <div class="step-tip">💡 Rice cooks itself. You do everything else while it's going.</div> <!-- the highlighted tip -->
+        <button class="step-done-btn" onclick="markDone(this)">✓ Mark Done</button> <!-- marks this step finished -->
+      </div></div> <!-- end of the expanding part -->
+    </div> <!-- end of step 1; steps 2 to 7 below use exactly the same structure -->
+
+    <div class="step" data-step="1"> <!-- step 2 -->
+      <button type="button" class="step-header" aria-expanded="false" onclick="toggleStep(this)"> <!-- clickable bar, starts closed -->
+        <span class="step-num">2</span> <!-- number -->
+        <span class="step-meta"><span class="step-title">Brown the Beef</span><span class="step-sub">Build the base flavor</span></span> <!-- title and subtitle -->
+        <span class="step-time">≈ 8 min</span> <!-- time -->
+        <span class="step-chevron" aria-hidden="true">▼</span> <!-- arrow -->
+      </button> <!-- end of bar -->
+      <div class="step-body"><div class="step-inner"> <!-- expanding part -->
+        <ul> <!-- actions -->
+          <li>Heat 1 tablespoon of oil in a wide pot or deep pan over medium‑high.</li> <!-- action -->
+          <li>Add ground beef, breaking it up with a spoon or spatula.</li> <!-- action -->
+          <li>Cook until no pink remains, stirring occasionally.</li> <!-- action -->
+          <li>Spoon out most of the excess grease if there's a lot, leaving a little for flavor.</li> <!-- action -->
+        </ul> <!-- end of list -->
+        <div class="step-tip">💡 Don't rush — let the meat get a little brown, not just gray. That's where the flavor comes from.</div> <!-- tip -->
+        <button class="step-done-btn" onclick="markDone(this)">✓ Mark Done</button> <!-- done button -->
+      </div></div> <!-- end of expanding part -->
+    </div> <!-- end of step 2 -->
+
+    <div class="step" data-step="2"> <!-- step 3 -->
+      <button type="button" class="step-header" aria-expanded="false" onclick="toggleStep(this)"> <!-- clickable bar -->
+        <span class="step-num">3</span> <!-- number -->
+        <span class="step-meta"><span class="step-title">Add Onion, Garlic &amp; Spices</span><span class="step-sub">This is where it becomes chili</span></span> <!-- title and subtitle -->
+        <span class="step-time">≈ 4 min</span> <!-- time -->
+        <span class="step-chevron" aria-hidden="true">▼</span> <!-- arrow -->
+      </button> <!-- end of bar -->
+      <div class="step-body"><div class="step-inner"> <!-- expanding part -->
+        <ul> <!-- actions -->
+          <li>Add chopped onion to the pan with the beef; stir for 2–3 minutes until softened.</li> <!-- action -->
+          <li>Add garlic; stir constantly for about 30 seconds so it doesn't burn.</li> <!-- action -->
+          <li>Sprinkle in chili powder, cumin, paprika, salt, and pepper.</li> <!-- action -->
+          <li>Stir everything together for 1 minute so the spices toast in the fat.</li> <!-- action -->
+        </ul> <!-- end of list -->
+        <div class="step-tip">💡 Your kitchen is about to smell incredible. That's the spices waking up.</div> <!-- tip -->
+        <button class="step-done-btn" onclick="markDone(this)">✓ Mark Done</button> <!-- done button -->
+      </div></div> <!-- end of expanding part -->
+    </div> <!-- end of step 3 -->
+
+    <div class="step" data-step="3"> <!-- step 4 -->
+      <button type="button" class="step-header" aria-expanded="false" onclick="toggleStep(this)"> <!-- clickable bar -->
+        <span class="step-num">4</span> <!-- number -->
+        <span class="step-meta"><span class="step-title">Add Tomatoes, Beans &amp; Liquid</span><span class="step-sub">Bring it all together</span></span> <!-- title and subtitle -->
+        <span class="step-time">≈ 3 min</span> <!-- time -->
+        <span class="step-chevron" aria-hidden="true">▼</span> <!-- arrow -->
+      </button> <!-- end of bar -->
+      <div class="step-body"><div class="step-inner"> <!-- expanding part -->
+        <ul> <!-- actions -->
+          <li>Pour in the can of tomatoes or tomato sauce.</li> <!-- action -->
+          <li>Add the can of beans (with their liquid) if using.</li> <!-- action -->
+          <li>Pour in 1 to 1.5 cups water or broth — enough to look like a loose stew.</li> <!-- action -->
+          <li>Stir, then taste the liquid and adjust salt or chili powder.</li> <!-- action -->
+        </ul> <!-- end of list -->
+        <div class="step-tip">💡 Keep it gentle for Mom at this stage — you can always spice up your own bowl later.</div> <!-- tip -->
+        <button class="step-done-btn" onclick="markDone(this)">✓ Mark Done</button> <!-- done button -->
+      </div></div> <!-- end of expanding part -->
+    </div> <!-- end of step 4 -->
+
+    <div class="step" data-step="4"> <!-- step 5 -->
+      <button type="button" class="step-header" aria-expanded="false" onclick="toggleStep(this)"> <!-- clickable bar -->
+        <span class="step-num">5</span> <!-- number -->
+        <span class="step-meta"><span class="step-title">Simmer Until Cozy</span><span class="step-sub">Let the flavors do the work</span></span> <!-- title and subtitle -->
+        <span class="step-time">≈ 20–25 min</span> <!-- time -->
+        <span class="step-chevron" aria-hidden="true">▼</span> <!-- arrow -->
+      </button> <!-- end of bar -->
+      <div class="step-body"><div class="step-inner"> <!-- expanding part -->
+        <ul> <!-- actions -->
+          <li>Bring to a simmer, then turn heat down to medium‑low.</li> <!-- action -->
+          <li>Simmer 20–25 minutes, stirring occasionally.</li> <!-- action -->
+          <li>If too thick, splash in a bit more water.</li> <!-- action -->
+          <li>If too thin after 25 min, simmer uncovered a few more minutes.</li> <!-- action -->
+        </ul> <!-- end of list -->
+        <div class="step-tip">💡 This is the chill part — put the lid on slightly ajar and take a breather.</div> <!-- tip -->
+        <button class="step-done-btn" onclick="markDone(this)">✓ Mark Done</button> <!-- done button -->
+      </div></div> <!-- end of expanding part -->
+    </div> <!-- end of step 5 -->
+
+    <div class="step" data-step="5"> <!-- step 6 -->
+      <button type="button" class="step-header" aria-expanded="false" onclick="toggleStep(this)"> <!-- clickable bar -->
+        <span class="step-num">6</span> <!-- number -->
+        <span class="step-meta"><span class="step-title">Taste &amp; Adjust</span><span class="step-sub">Make it yours</span></span> <!-- title and subtitle -->
+        <span class="step-time">≈ 2 min</span> <!-- time -->
+        <span class="step-chevron" aria-hidden="true">▼</span> <!-- arrow -->
+      </button> <!-- end of bar -->
+      <div class="step-body"><div class="step-inner"> <!-- expanding part -->
+        <ul> <!-- actions -->
+          <li>Taste the chili — does it need more salt? Add a pinch.</li> <!-- action -->
+          <li>Too sharp or acidic? Add a pinch of sugar to balance.</li> <!-- action -->
+          <li>Want more heat for your bowl? Add hot sauce or cayenne now.</li> <!-- action -->
+          <li>Beef is safely done at 160°F — fully browned + simmered long = safe.</li> <!-- action -->
+        </ul> <!-- end of list -->
+        <div class="step-tip">💡 Tasting and adjusting is what makes a good cook. Don't skip it.</div> <!-- tip -->
+        <button class="step-done-btn" onclick="markDone(this)">✓ Mark Done</button> <!-- done button -->
+      </div></div> <!-- end of expanding part -->
+    </div> <!-- end of step 6 -->
+
+    <div class="step" data-step="6"> <!-- step 7 -->
+      <button type="button" class="step-header" aria-expanded="false" onclick="toggleStep(this)"> <!-- clickable bar -->
+        <span class="step-num">7</span> <!-- number -->
+        <span class="step-meta"><span class="step-title">Plate &amp; Serve</span><span class="step-sub">The moment you've earned</span></span> <!-- title and subtitle -->
+        <span class="step-time">≈ 5 min</span> <!-- time -->
+        <span class="step-chevron" aria-hidden="true">▼</span> <!-- arrow -->
+      </button> <!-- end of bar -->
+      <div class="step-body"><div class="step-inner"> <!-- expanding part -->
+        <ul> <!-- actions -->
+          <li>Spoon hot rice into bowls — nice and generous.</li> <!-- action -->
+          <li>Ladle chili on top so the sauce soaks into the rice.</li> <!-- action -->
+          <li>Optional toppings: shredded cheese, sour cream, green onion, fried egg, or hot sauce.</li> <!-- action -->
+          <li>Bring Mom's bowl to her first. Then fix yours.</li> <!-- action -->
+        </ul> <!-- end of list -->
+        <div class="step-tip">💡 Bringing her bowl first is the whole point. That's the real recipe.</div> <!-- tip -->
+        <button class="step-done-btn" onclick="markDone(this)">✓ Mark Done</button> <!-- done button -->
+      </div></div> <!-- end of expanding part -->
+    </div> <!-- end of step 7 -->
+
+  </div> <!-- end of the steps -->
+
+  <!-- WIN CARD (hidden by CSS until all steps are done) -->
+  <div class="win-card" id="win-card" role="status"> <!-- hidden by styles.css, shown by script.js; role="status" lets screen readers announce it -->
+    <span class="win-icon" aria-hidden="true">🏆</span> <!-- decoration -->
+    <h3>All 7 Steps Complete!</h3> <!-- the win message -->
+    <p>You made a full chili‑style beef dinner from scratch, on the stovetop, for your mom. That's a real win.</p> <!-- the closing line -->
+  </div> <!-- end of the win card -->
+</main> <!-- end of the main content -->
+</body> <!-- end of everything visible -->
+</html> <!-- end of the page -->
