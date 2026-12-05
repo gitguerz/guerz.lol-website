@@ -778,6 +778,11 @@ main:focus { outline: none; }
   align-self: center;       /* .container is a flex column, so this centers the box */
 }                           /* end slim column */
 
+/* ---------- tight card: a slim card that hugs its short lines ---------- */
+.card--tight {                /* modifier for the foundations card; used with card--slim */
+  max-width: 480px;           /* narrower than the 900px slim column; the longest line ("SHIP WHAT COUNTS | projects with purpose.") fits on one row at desktop sizes */
+}                             /* align-self: center from .card--slim keeps it centered, and width: 100% still lets it shrink on phones */
+
 /* ---------- utilities ---------- */
 .center-text { text-align: center; } /* center any block's text */
 
@@ -1155,4 +1160,9 @@ html[data-theme="night"] .card--timeline {         /* night mode re-tints the sa
   .shop-grid { grid-template-columns: 1fr; }       /* one column */
   .shop-tile { flex-direction: row; align-items: center; } /* picture left, name right: a compact row instead of a huge square */
   .shop-tile img { width: 88px; flex: none; }      /* small fixed picture; flex:none stops it shrinking */
+}
+
+/* card--tight: narrows a card to 480px, used on the Foundations card */
+.card--tight {
+  max-width: 480px; /* the width cap you asked for */
 }

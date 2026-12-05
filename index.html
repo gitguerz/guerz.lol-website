@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://guerz.lol/og-banner.png">
 <link rel="icon" id="favicon" type="image/png" href="favicon-peach.png">
 <script src="theme-init.js"></script> <!-- runs before first paint so night visitors never see a day flash -->
-<link rel="stylesheet" href="styles.css?v=13"> <!-- v=13: cache-bust for the shop card classes (.shop-grid, .shop-tile*); v=12 was the guestbook classes, --ok/--err tokens and font import fix -->
+<link rel="stylesheet" href="styles.css?v=15"> <!-- v=14: card--tight (narrow foundations card); v=13: cache-bust for the shop card classes (.shop-grid, .shop-tile*); v=12 was the guestbook classes, --ok/--err tokens and font import fix -->
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Nicholas Guerzon","alternateName":"Guerz","url":"https://guerz.lol","jobTitle":"Full-Stack Web Developer (in training)","sameAs":["https://github.com/gitguerz","https://blog.guerz.lol","https://www.instagram.com/guerz/","https://bsky.app/profile/guerz.bsky.social","https://kolektiva.social/@guerz","https://techhub.social/@Guerz","https://djs.social/@guerz"]}
@@ -81,13 +81,13 @@
     </div>
   </div>
 
-  <section class="card card--peach card--bg-lavender card--slim">
+  <section class="card card--lavender card--bg-peach card--slim"> <!-- peach box, lavender shadow: keeps the peach/lavender alternation going down the page -->
     <h2 class="card-eyebrow card-eyebrow--ink">latest build</h2>
     <p><a href="https://frontendmentor.guerz.lol/blog-preview-card/">Blog preview card →</a> My latest Frontend Mentor challenge, built with HTML and CSS.</p>
   </section>
 
   <!-- ===== latest drop: the Printify pop-up shop (sits under "latest build"; same slim column + same lavender look) ===== -->
-  <section class="card card--peach card--bg-lavender card--slim" aria-labelledby="latest-drop-title"> <!-- section + aria-labelledby: screen readers can jump to it as a named region; classes match the "latest build" card above -->
+  <section class="card card--peach card--bg-lavender card--slim" aria-labelledby="latest-drop-title"> <!-- section + aria-labelledby: screen readers can jump to it as a named region; lavender box under the peach "latest build" card, so the colors alternate -->
     <h2 class="card-eyebrow card-eyebrow--ink" id="latest-drop-title">latest drop</h2> <!-- the label; the id is what aria-labelledby points at -->
     <p><a href="https://shop.guerz.lol" target="_blank" rel="noopener noreferrer">Guerz Shop →</a> Merch for music heads and late-night coders, shipped across the US. New pieces just landed.</p> <!-- same "link → one-line blurb" pattern as latest build; opens in a new tab since it leaves the site -->
     <ul class="shop-grid"> <!-- a real list of three products (screen readers announce "list, 3 items"); CSS lays it out as a row on wide screens and stacks it on phones -->
@@ -426,7 +426,7 @@
 
   <!-- foundations: now a single slim card (the vibes box was cut) -->
   <!-- card--foundations: lets its line list stretch to fill the card; card--slim: shares the 900px centered column -->
-  <div class="card card--lavender card--bg-peach card--foundations card--hero card--slim"> <!-- card--hero: the existing "center every line in this card" class (text-align: center), so the title and all three lines center with no new CSS -->
+  <div class="card card--lavender card--bg-peach card--foundations card--hero card--slim card--tight"> <!-- card--hero: the existing "center every line in this card" class (text-align: center), so the title and all three lines center with no new CSS -->
     <h2 class="card-eyebrow card-eyebrow--ink">foundations</h2>
     <div class="foundations-list">
       <p><b>STAY THE COURSE</b> | believe what you put forth.</p>
