@@ -1213,25 +1213,25 @@ html[data-theme="night"] .card--timeline {         /* night mode re-tints the sa
   border-radius: var(--radius-sm);                 /* rounded like the other small things... */
   corner-shape: squircle;                          /* ...as a squircle */
   padding: 5px 12px;                               /* room around the text so it reads as a button */
-  box-shadow: 4px 4px 0 var(--ink);                /* hard offset shadow, same size as the shop tiles at rest */
+  box-shadow: 4px 4px 0 var(--lavender);           /* hard offset shadow in the same lavender as the boxes shadows; same size as the shop tiles at rest */
   text-decoration: none;                           /* a button doesn't need the link underline */
   transition: transform .12s ease, box-shadow .12s ease; /* the "raise" motion below; the reduced-motion rule further up shortens it to nothing */
 }
 .nav a:hover,                                      /* mouse over... */
 .nav a:focus-visible {                             /* ...or keyboard focus */
   transform: translate(-2px, -2px);                /* button lifts up and left... */
-  box-shadow: 6px 6px 0 var(--ink);                /* ...and its shadow grows, so it looks raised off the page */
+  box-shadow: 6px 6px 0 var(--lavender);                /* ...and its shadow grows, so it looks raised off the page */
 }
 .nav a:active {                                    /* the instant it's clicked */
   transform: translate(2px, 2px);                  /* button presses down into the page... */
-  box-shadow: 2px 2px 0 var(--ink);                /* ...and the shadow nearly disappears */
+  box-shadow: 2px 2px 0 var(--lavender);                /* ...and the shadow nearly disappears */
 }
 
 @media (max-width: 600px) {                        /* phones and small tablets: the header is sticky, so the buttons have to stay compact */
   .nav { gap: 7px 9px; padding: 8px 12px; }        /* tighter gaps and bar padding */
-  .nav a { padding: 2px 8px; font-size: 11px; min-height: 24px; box-shadow: 3px 3px 0 var(--ink); } /* smaller buttons with a 3px shadow */
-  .nav a:hover, .nav a:focus-visible { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); } /* a smaller raise to match */
-  .nav a:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); } /* a smaller press to match */
+  .nav a { padding: 2px 8px; font-size: 11px; min-height: 24px; box-shadow: 3px 3px 0 var(--lavender); } /* smaller buttons with a 3px shadow */
+  .nav a:hover, .nav a:focus-visible { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--lavender); } /* a smaller raise to match */
+  .nav a:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--lavender); } /* a smaller press to match */
 }
 
 
