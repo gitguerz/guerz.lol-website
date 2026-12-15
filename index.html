@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://guerz.lol/og-banner.png">
 <link rel="icon" id="favicon" type="image/png" href="favicon-peach.png">
 <script src="theme-init.js"></script> <!-- runs before first paint so night visitors never see a day flash -->
-<link rel="stylesheet" href="styles.css?v=15"> <!-- v=14: card--tight (narrow foundations card); v=13: cache-bust for the shop card classes (.shop-grid, .shop-tile*); v=12 was the guestbook classes, --ok/--err tokens and font import fix -->
+<link rel="stylesheet" href="styles.css?v=16"> <!-- v=16: card--snug, link-button (Full Sail orange buttons), centered nav; v=15: squircle corners + raised nav buttons; v=14: card--tight (narrow foundations card); v=13: cache-bust for the shop card classes (.shop-grid, .shop-tile*); v=12 was the guestbook classes, --ok/--err tokens and font import fix -->
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Nicholas Guerzon","alternateName":"Guerz","url":"https://guerz.lol","jobTitle":"Full-Stack Web Developer (in training)","sameAs":["https://github.com/gitguerz","https://blog.guerz.lol","https://www.instagram.com/guerz/","https://bsky.app/profile/guerz.bsky.social","https://kolektiva.social/@guerz","https://techhub.social/@Guerz","https://djs.social/@guerz"]}
@@ -113,7 +113,7 @@
   </section>
 
   <!-- ===== the poem — peach, lavender border (its own box now) ===== -->
-  <div class="card card--lavender card--bg-peach card--hero card--slim"> <!-- card--slim: shares the 900px centered column -->
+  <div class="card card--lavender card--bg-peach card--hero card--slim card--snug"> <!-- card--slim: shares the 900px centered column; card--snug: shrinks the box to hug the poem -->
     <!-- the poem, four lines; each <br> starts the next line -->
     <div class="title-wrap title-wrap--center"><p class="card-title card-title--poem">both playbooks progress,
       <br>code. build. document.
@@ -122,11 +122,12 @@
   </div> <!-- end of the poem box -->
 
   <!-- ===== Full Sail + weekly info — lavender, peach border ===== -->
-  <div class="card card--peach card--bg-lavender card--hero card--slim"> <!-- same 900px centered column -->
+  <div class="card card--peach card--bg-lavender card--hero card--slim card--snug"> <!-- same 900px centered column; card--snug: shrinks the box to hug its lines -->
 
       <!-- the Full Sail bar: <br> puts "Month 3 of 27" on its own line; &nbsp; = a space that never breaks, so "Class 3" and "Month 3 of 27" each stay in one piece -->
-    <h2 class="dayone-head"><span class="fs-bar"><a href="https://www.fullsail.edu/" target="_blank" rel="noopener noreferrer">Full Sail University</a>
-      <br><a href="https://www.fullsail.edu/degrees/web-development-bachelor" target="_blank" rel="noopener noreferrer">Web Development B.S.</a></span></h2>
+    <!-- the two Full Sail links are raised buttons now: link-button = the button look, link-button--fs = the Full Sail burnt orange (styles.css); the old .fs-bar wrapper is gone because each button carries the orange itself -->
+    <h2 class="dayone-head"><a class="link-button link-button--fs" href="https://www.fullsail.edu/" target="_blank" rel="noopener noreferrer">Full Sail University</a>
+      <br><a class="link-button link-button--fs" href="https://www.fullsail.edu/degrees/web-development-bachelor" target="_blank" rel="noopener noreferrer">Web Development B.S.</a></h2>
     <!-- update weekly -->
     <!-- the weekly subject; update it weekly along with the bar and dates; same degree-line look, no new CSS -->
     <!-- degree-line--compact: the smaller 1.7rem version (styles.css); plain .degree-line stays 2rem for updates.html -->

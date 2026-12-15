@@ -1233,3 +1233,47 @@ html[data-theme="night"] .card--timeline {         /* night mode re-tints the sa
   .nav a:hover, .nav a:focus-visible { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); } /* a smaller raise to match */
   .nav a:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); } /* a smaller press to match */
 }
+
+
+/* ===== snug boxes, a button-style link, centered nav buttons (Dec 2026) ===== */
+.card--snug {                                      /* modifier: the box shrinks to hug its text, like the slimmer foundations box */
+  width: fit-content;                              /* as wide as the widest line needs, no wider */
+  max-width: 100%;                                 /* but never wider than the page column, so phones still wrap normally */
+}                                                  /* align-self: center from .card--slim keeps it centered */
+.nav { justify-content: center; }                  /* the top nav buttons sit in the middle of the bar instead of the left edge */
+.link-button,                                      /* a link dressed as a raised button: unvisited... */
+.link-button:visited {                             /* ...and visited look the same */
+  display: inline-block;                           /* so padding, border and the lift all work on a link inside a line of text */
+  margin: 2px 6px 6px 0;                           /* a little room around it; the right gap keeps the comma after the link from hiding behind the shadow */
+  padding: 4px 12px;                               /* room around the text so it reads as a button */
+  background: var(--lavender);                     /* lavender face, since this one sits on a peach card */
+  color: var(--ink);                               /* ink text in day and night, like the nav buttons */
+  font-weight: 800;                                /* bold, like the nav buttons */
+  text-decoration: none;                           /* a button doesn't need the link underline */
+  border: 2px solid var(--ink);                    /* the site's 2px brutalist border */
+  border-radius: var(--radius-sm);                 /* same small squircle as the nav buttons... */
+  corner-shape: squircle;                          /* ...with the squircle shape */
+  box-shadow: 4px 4px 0 var(--ink);                /* hard shadow, same size as the nav buttons at rest */
+  transition: transform .12s ease, box-shadow .12s ease; /* the "raise" motion; the reduced-motion rule further up shortens it to nothing */
+}
+.link-button:hover,                                /* mouse over... */
+.link-button:focus-visible {                       /* ...or keyboard focus */
+  color: var(--ink);                                /* stays ink: the hover link color is for text links, not buttons */
+  transform: translate(-2px, -2px);                /* lifts up and left... */
+  box-shadow: 6px 6px 0 var(--ink);                /* ...and the shadow grows, like the nav buttons */
+}
+.link-button:active {                              /* the instant it's clicked */
+  transform: translate(2px, 2px);                  /* presses down into the page... */
+  box-shadow: 2px 2px 0 var(--ink);                /* ...and the shadow nearly disappears */
+}
+
+.link-button--fs,                                  /* the Full Sail version of the button: burnt orange face... */
+.link-button--fs:visited,                          /* ...also once the link has been visited... */
+.link-button--fs:hover,                            /* ...on mouse over... */
+.link-button--fs:focus-visible {                   /* ...and on keyboard focus: the text never changes color */
+  background: #CC4B00;                             /* the same burnt orange the old .fs-bar used */
+  color: #F1F1F1;                                  /* the same light text; 4:1 contrast, fine for big bold text */
+  font: inherit;                                   /* takes the big mono heading font from the h2 around it */
+  padding: .15em .5em;                             /* room scaled to the big text, in em so it grows with the font */
+  margin: .12em 0 .3em;                            /* a sliver above, more below so the stacked buttons' shadows don't touch */
+}
