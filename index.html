@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://guerz.lol/og-banner.png">
 <link rel="icon" id="favicon" type="image/png" href="favicon-peach.png">
 <script src="theme-init.js"></script> <!-- runs before first paint so night visitors never see a day flash -->
-<link rel="stylesheet" href="styles.css?v=19"> <!-- v=19: peach {Guerz} card + lavender tags; v=18: link-button--peach for the hire-me box; v=17: lavender nav shadows; v=16: card--snug, link-button (Full Sail orange buttons), centered nav; v=15: squircle corners + raised nav buttons; v=14: card--tight (narrow foundations card); v=13: cache-bust for the shop card classes (.shop-grid, .shop-tile*); v=12 was the guestbook classes, --ok/--err tokens and font import fix -->
+<link rel="stylesheet" href="styles.css?v=20"> <!-- v=20: {hire} chip in the top bar; v=19: peach {Guerz} card + lavender tags; v=18: link-button--peach for the hire-me box; v=17: lavender nav shadows; v=16: card--snug, link-button (Full Sail orange buttons), centered nav; v=15: squircle corners + raised nav buttons; v=14: card--tight (narrow foundations card); v=13: cache-bust for the shop card classes (.shop-grid, .shop-tile*); v=12 was the guestbook classes, --ok/--err tokens and font import fix -->
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Nicholas Guerzon","alternateName":"Guerz","url":"https://guerz.lol","jobTitle":"Full-Stack Web Developer (in training)","sameAs":["https://github.com/gitguerz","https://blog.guerz.lol","https://www.instagram.com/guerz/","https://bsky.app/profile/guerz.bsky.social","https://kolektiva.social/@guerz","https://techhub.social/@Guerz","https://djs.social/@guerz"]}
@@ -36,6 +36,7 @@
       <a class="brand" href="index.html">{guerz.lol}</a>
     </div>
     <div class="topbar-right">
+      <a class="hire-chip" href="websites.html">{hire}</a> <!-- hire-chip: peach button on the lavender bar, left of DAY/NIGHT; goes to the Websites by Guerz page -->
       <div class="toggle" role="group" aria-label="color theme">
         <button type="button" data-theme-btn="day" class="is-active">☼ DAY</button>
         <button type="button" data-theme-btn="night">☾ NIGHT</button>
@@ -122,11 +123,9 @@
 
   <!-- ===== the poem — peach, lavender border (its own box now) ===== -->
   <div class="card card--lavender card--bg-peach card--hero card--slim card--snug"> <!-- card--slim: shares the 900px centered column; card--snug: shrinks the box to hug the poem -->
-    <!-- the poem, four lines; each <br> starts the next line -->
-    <div class="title-wrap title-wrap--center"><p class="card-title card-title--poem">both playbooks progress,
-      <br>code. build. document.
-      <br>steadfast and deliberate.
-      <br>less hazily ; more forward.</p></div> <!-- card-title--poem sets the poem size without affecting other titles -->
+    <!-- the poem, two lines; the <br> starts the second line -->
+    <div class="title-wrap title-wrap--center"><p class="card-title card-title--poem">soft launch era;
+      <br>hard study mode</p></div> <!-- card-title--poem sets the poem size without affecting other titles -->
   </div> <!-- end of the poem box -->
 
   <!-- ===== Full Sail + weekly info — lavender, peach border ===== -->

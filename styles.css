@@ -1180,7 +1180,7 @@ html[data-theme="night"] .card--timeline {         /* night mode re-tints the sa
   border-radius: var(--radius);                    /* round the corners... */
   corner-shape: squircle;                          /* ...as a squircle, and the border + hard shadow follow that shape */
 }
-.button, .tag, .badge, .view-tabs, .code-copy, .toggle, /* the small things: buttons, tags, tabs, the theme toggle... */
+.button, .tag, .badge, .view-tabs, .code-copy, .toggle, .hire-chip, /* the small things: buttons, tags, tabs, the theme toggle... */
 .pb-btn, .rm-btn-code, .rm-btn-dl,                       /* ...the card buttons on playbooks + projects... */
 .pb-tag, .pb-facts li, .rm-tag,                          /* ...the little tag chips on those cards... */
 .input, .update-badge, .fs-bar {                         /* ...the text fields, the NEW label and the Week bar */
@@ -1333,3 +1333,17 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
 :where(.page-websites) .ws-addons { margin: 0; padding-left: 1.2em; } /* the two add-ons as a list */
 :where(.page-websites) .ws-addons li { margin: 0 0 6px; line-height: 1.5; } /* small gap between them */
 :where(.page-websites) .ws-fineprint { margin: 6px 0 0; font: 12px/1.5 'IBM Plex Mono', monospace; color: var(--muted); } /* Booksy's own fee, in small print */
+
+/* ===== {hire} chip: top bar, left of the DAY/NIGHT toggle ===== */
+.hire-chip,                                        /* the {hire} link: unvisited... */
+.hire-chip:visited {                               /* ...and visited look the same */
+  display: inline-flex; align-items: center;       /* centers the text in the chip, like the toggle buttons */
+  min-height: 24px; padding: 6px 10px;             /* same size as a toggle button, so the two line up */
+  background: var(--peach); color: var(--ink);     /* peach chip so it pops on the lavender bar */
+  font: 700 11px 'IBM Plex Mono', monospace;       /* same type as DAY / NIGHT */
+  text-decoration: none;                           /* reads as a button, not a link */
+}
+.hire-chip:hover,                                  /* mouse over... */
+.hire-chip:focus-visible {                         /* ...or keyboard focus */
+  background: var(--ink); color: var(--peach);     /* flips to the same look as the pressed toggle button */
+}
