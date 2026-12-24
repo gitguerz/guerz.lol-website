@@ -1277,3 +1277,44 @@ html[data-theme="night"] .card--timeline {         /* night mode re-tints the sa
   padding: .15em .5em;                             /* room scaled to the big text, in em so it grows with the font */
   margin: .12em 0 .3em;                            /* a sliver above, more below so the stacked buttons' shadows don't touch */
 }
+
+/* ===== PAGE: websites.html — Websites by Guerz; every rule is scoped to body.page-websites ===== */
+.page-websites {                                  /* page tokens, this page only (same palette as projects) */
+  --peach: #F4AD7D; --lavender: #b3a8cc; --ink: #3a2b22;                       /* brand colors; ink never flips */
+  --card: #fdf0e4; --text: #3a2b22; --muted: #6a5d94;                          /* day card surface, text, muted purple */
+  font-family: 'Eczar', serif;                    /* body font for the page */
+}
+html[data-theme="night"] .page-websites {         /* night-mode tokens, still this page only */
+  --card: #241f30; --text: #eee6f5; --muted: #b3a8cc;                          /* dark card, light text, lavender muted */
+}
+:where(.page-websites) .ws-main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 48px; } /* centered page column */
+:where(.page-websites) .title-card { margin: 0 0 28px; } /* gap under the title box, like playbooks and projects */
+
+/* pricing box */
+:where(.page-websites) .ws-price { background: var(--card); color: var(--text); border: 2px solid var(--muted); box-shadow: 6px 6px 0 var(--lavender); border-radius: var(--radius); corner-shape: squircle; padding: 22px; margin: 0 0 28px; } /* the cream pricing card */
+:where(.page-websites) .ws-price-title { margin: 0 0 16px; font: 800 26px 'Big Shoulders Display', sans-serif; text-transform: uppercase; } /* "What it costs" */
+:where(.page-websites) .ws-price-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; } /* two price boxes, stacking on phones */
+:where(.page-websites) .ws-price-box { background: var(--peach); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--radius-sm); corner-shape: squircle; padding: 16px 18px; } /* peach box for the build price */
+:where(.page-websites) .ws-price-box--alt { background: var(--lavender); } /* lavender box for the upkeep price */
+:where(.page-websites) .ws-price-box p { margin: 0; line-height: 1.5; } /* tidy paragraph spacing inside the boxes */
+:where(.page-websites) .ws-price-num { font: 800 56px/1 'Big Shoulders Display', sans-serif; } /* the big price number */
+:where(.page-websites) .ws-price-box .ws-price-label { font: 700 12px 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .05em; margin: 4px 0 10px; } /* small label under the number (two classes so it beats the box's p margin) */
+:where(.page-websites) .ws-terms { margin: 16px 0 0; padding-left: 1.2em; } /* the payment points */
+:where(.page-websites) .ws-terms li { margin: 0 0 4px; } /* small gap between points */
+:where(.page-websites) .ws-contact { margin: 12px 0 0; font-weight: 700; } /* the email line */
+
+/* honest note */
+:where(.page-websites) .ws-note { margin: 0 0 28px; font: 13px/1.5 'IBM Plex Mono', monospace; color: var(--muted); max-width: 70ch; } /* small mono note under the pricing */
+
+/* groups of site cards */
+:where(.page-websites) .ws-group { margin: 0 0 32px; } /* space between groups */
+:where(.page-websites) .ws-group-title { margin: 0 0 14px; font: 800 24px 'Big Shoulders Display', sans-serif; text-transform: uppercase; } /* group heading */
+:where(.page-websites) .ws-count { font: 700 14px 'IBM Plex Mono', monospace; color: var(--muted); } /* the (10) after the heading */
+:where(.page-websites) .ws-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 16px; } /* card grid, no list bullets */
+:where(.page-websites) .ws-card { background: var(--card); color: var(--text); border: 2px solid var(--muted); box-shadow: 4px 4px 0 var(--lavender); border-radius: var(--radius); corner-shape: squircle; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; } /* one site card */
+:where(.page-websites) .ws-card:has(a:hover), :where(.page-websites) .ws-card:has(a:focus-visible) { box-shadow: 6px 6px 0 var(--peach); } /* shadow turns peach when its link is hovered or focused */
+:where(.page-websites) .ws-card-name { margin: 0; font: 800 19px/1.15 'Big Shoulders Display', sans-serif; text-transform: uppercase; } /* business name */
+:where(.page-websites) .ws-card-name a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; } /* name is the link, underlined so it reads as one */
+:where(.page-websites) .ws-card-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 14.5px; } /* kind of business and town */
+:where(.page-websites) .ws-card-meta span + span { color: var(--muted); } /* the town in the softer color */
+:where(.page-websites) .ws-card-url { margin: auto 0 0; font: 500 11px 'IBM Plex Mono', monospace; color: var(--muted); } /* the subdomain, pinned to the bottom */
