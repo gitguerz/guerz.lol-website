@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://guerz.lol/og-banner.png"> <!-- shared-link picture -->
 <meta name="twitter:card" content="summary_large_image"> <!-- big picture preview on X/Bluesky -->
 <link rel="icon" id="favicon" type="image/png" href="favicon-peach.png"> <!-- tab icon; theme.js swaps it at night -->
-<link rel="stylesheet" href="styles.css"> <!-- the one shared stylesheet -->
+<link rel="stylesheet" href="styles.css?v=19"> <!-- the one shared stylesheet; ?v=19 matches the homepage so browsers load the newest CSS -->
 <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- open the font connection early -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- same, for the font files -->
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Eczar:wght@400;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet"> <!-- the site's three fonts -->
@@ -75,6 +75,14 @@
         <p>Hosting, domain renewal, site checks, and small updates to hours, prices or photos. Starts the month after launch. Cancel anytime.</p> <!-- what you get -->
       </div>
     </div>
+    <h3 class="ws-addons-title">Add-ons</h3> <!-- extras from the pricing sheet -->
+    <ul class="ws-addons">
+      <!-- one add-on per line: name, price, what it is -->
+      <li><strong>Google Business Profile setup:</strong> free with a website, $25 on its own. Your listing on Google Search and Maps, set up or cleaned up with your hours, photos, phone and website link.</li> <!-- GBP -->
+      <li><strong>Booksy online booking setup:</strong> $35 one time. Services, prices, staff, hours and a Book Now button. Already on Booksy? I'll link it at no extra charge.</li> <!-- Booksy -->
+    </ul>
+    <p class="ws-fineprint">Booksy bills you directly: new U.S. accounts are $34.99 a month, plus $20 a month for each additional staff member, plus tax. See <a href="https://biz.booksy.com/pricing" target="_blank" rel="noopener noreferrer">biz.booksy.com/pricing</a>.</p> <!-- Booksy's own fee, so nobody is surprised -->
+    <h3 class="ws-addons-title">How payment works</h3> <!-- heading so these points don't read as Booksy terms -->
     <ul class="ws-terms">
       <!-- how payment works, one point per line -->
       <li>The $100 is due when we start.</li> <!-- when you pay -->

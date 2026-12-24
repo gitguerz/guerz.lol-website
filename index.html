@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://guerz.lol/og-banner.png">
 <link rel="icon" id="favicon" type="image/png" href="favicon-peach.png">
 <script src="theme-init.js"></script> <!-- runs before first paint so night visitors never see a day flash -->
-<link rel="stylesheet" href="styles.css?v=17"> <!-- v=17: lavender nav shadows; v=16: card--snug, link-button (Full Sail orange buttons), centered nav; v=15: squircle corners + raised nav buttons; v=14: card--tight (narrow foundations card); v=13: cache-bust for the shop card classes (.shop-grid, .shop-tile*); v=12 was the guestbook classes, --ok/--err tokens and font import fix -->
+<link rel="stylesheet" href="styles.css?v=19"> <!-- v=19: peach {Guerz} card + lavender tags; v=18: link-button--peach for the hire-me box; v=17: lavender nav shadows; v=16: card--snug, link-button (Full Sail orange buttons), centered nav; v=15: squircle corners + raised nav buttons; v=14: card--tight (narrow foundations card); v=13: cache-bust for the shop card classes (.shop-grid, .shop-tile*); v=12 was the guestbook classes, --ok/--err tokens and font import fix -->
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Nicholas Guerzon","alternateName":"Guerz","url":"https://guerz.lol","jobTitle":"Full-Stack Web Developer (in training)","sameAs":["https://github.com/gitguerz","https://blog.guerz.lol","https://www.instagram.com/guerz/","https://bsky.app/profile/guerz.bsky.social","https://kolektiva.social/@guerz","https://techhub.social/@Guerz","https://djs.social/@guerz"]}
@@ -65,7 +65,7 @@
     <!-- avatar-frame::after paints the sheen; theme.js swaps the img between the peach and lavender hex -->
     <span class="avatar-frame"><img class="avatar" id="avatar-img" src="favicon-peach.png" alt="guerz avatar"></span>
 
-    <div class="userinfo">
+    <div class="userinfo userinfo--peach"> <!-- userinfo--peach: homepage only, peach card with a lavender shadow (about page keeps the lavender one) -->
       <div class="userinfo-body">
         <h1 class="userinfo-name">{Guerz}</h1>
         <div class="userinfo-tags">
@@ -73,13 +73,21 @@
             <span class="userinfo-tag userinfo-tag--dark">full-stack developer in training</span>
           </div>
           <div class="userinfo-tag-row">
-            <span class="userinfo-tag userinfo-tag--peach">y2k-web vibes</span>
-            <span class="userinfo-tag userinfo-tag--peach">livejournal-layout</span>
+            <span class="userinfo-tag userinfo-tag--lavender">y2k-web vibes</span>
+            <span class="userinfo-tag userinfo-tag--lavender">livejournal-layout</span>
           </div>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- ===== hire me: local-business websites (right under the {Guerz} card, so shop owners see it first) ===== -->
+  <section class="card card--peach card--bg-lavender card--slim" aria-labelledby="hire-title"> <!-- lavender box, peach shadow: starts the lavender/peach alternation the cards below continue -->
+    <h2 class="card-eyebrow card-eyebrow--ink" id="hire-title">local business? need a website?</h2> <!-- the label; the id is what aria-labelledby points at -->
+    <p>Simple, fast websites for Newburgh and New Windsor shops. $100, one time, and you approve it before it goes live.</p> <!-- the pitch in one line -->
+    <p>Call or text <a href="tel:+19295256695">(929) 525-6695</a> or email <a href="mailto:nick@guerz.lol">nick@guerz.lol</a>.</p> <!-- Google Voice number (taps to call on a phone) and email -->
+    <p><a class="link-button link-button--peach" href="websites.html">See 25 examples →</a></p> <!-- raised button to the full Websites page; --peach gives it a peach face so it shows up on the lavender box -->
+  </section>
 
   <section class="card card--lavender card--bg-peach card--slim"> <!-- peach box, lavender shadow: keeps the peach/lavender alternation going down the page -->
     <h2 class="card-eyebrow card-eyebrow--ink">latest build</h2>

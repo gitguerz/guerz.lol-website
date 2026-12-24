@@ -1318,3 +1318,18 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
 :where(.page-websites) .ws-card-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 14.5px; } /* kind of business and town */
 :where(.page-websites) .ws-card-meta span + span { color: var(--muted); } /* the town in the softer color */
 :where(.page-websites) .ws-card-url { margin: auto 0 0; font: 500 11px 'IBM Plex Mono', monospace; color: var(--muted); } /* the subdomain, pinned to the bottom */
+
+/* ===== HOMEPAGE: hire-me box (index.html only) ===== */
+.link-button--peach,                               /* the raised link button with a peach face: unvisited... */
+.link-button--peach:visited {                      /* ...and visited look the same */
+  background: var(--peach);                        /* peach face so it stands out on a lavender box (the plain .link-button is lavender) */
+}
+.userinfo--peach {                                 /* homepage {Guerz} card, peach version */
+  background: var(--peach);                        /* peach face instead of lavender */
+  box-shadow: 6px 6px 0 var(--lavender);           /* lavender shadow instead of peach */
+}
+.userinfo-tag--lavender { background: var(--lavender); color: var(--ink); font-size: 15px; } /* lavender tag chip, same size as the peach one, so it shows on a peach card */
+:where(.page-websites) .ws-addons-title { margin: 20px 0 8px; font: 800 20px 'Big Shoulders Display', sans-serif; text-transform: uppercase; } /* "Add-ons" heading inside the pricing card */
+:where(.page-websites) .ws-addons { margin: 0; padding-left: 1.2em; } /* the two add-ons as a list */
+:where(.page-websites) .ws-addons li { margin: 0 0 6px; line-height: 1.5; } /* small gap between them */
+:where(.page-websites) .ws-fineprint { margin: 6px 0 0; font: 12px/1.5 'IBM Plex Mono', monospace; color: var(--muted); } /* Booksy's own fee, in small print */
