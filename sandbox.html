@@ -16,7 +16,7 @@
 <meta name="twitter:description" content="HTML &amp; CSS fundamentals, raw technique experiments, and The Odin Project builds.">
 <meta name="twitter:image" content="https://guerz.lol/og-banner.png">
 <link rel="icon" id="favicon" type="image/png" href="favicon-peach.png">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=21"> <!-- v=21: Experiments section (corner nav A/B) -->
 <!-- Breadcrumb page URLs use the same clean addresses as the canonical and sitemap. -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://guerz.lol/"},{"@type":"ListItem","position":2,"name":"Sandbox","item":"https://guerz.lol/sandbox"}]}
@@ -2763,6 +2763,57 @@ footer {
           <iframe class="preview-frame" data-src="sandbox/landing-page/index.html" title="Landing Page preview" loading="lazy"></iframe>
         </div>
         <div class="project-links"><a href="sandbox/landing-page/index.html" target="_blank" rel="noopener noreferrer">↗ open in new tab</a><a href="https://github.com/gitguerz/guerz.lol-website/tree/main/sandbox/landing-page" target="_blank" rel="noopener noreferrer">↗ github</a></div>
+      </div>
+    </details>
+    </div>
+  </details>
+
+  <!-- ===== Experiments: ideas for guerz.lol itself, tried here before they touch a real page ===== -->
+  <details class="section section--lav" open> <!-- section--lav: lavender shadow + lavender header bar -->
+    <summary>
+      <span class="section-caret">▸</span> <!-- the arrow that turns when the section opens -->
+      <span class="section-title">Experiments</span> <!-- section name -->
+      <span class="section-count">site ideas · A/B before they ship</span> <!-- small label on the right -->
+    </summary>
+    <div class="section-body">
+    <details class="project-box" open> <!-- one experiment, open by default so it's visible -->
+      <summary>
+        <span class="project-caret">▸</span> <!-- arrow -->
+        <span class="badge badge--lavender">CSS</span> <!-- what it's built with -->
+        <span class="project-name">Corner nav: underline A/B</span> <!-- experiment name -->
+      </summary>
+      <div class="project-inner">
+        <div class="card-body">nav links as a plain stack in the bottom-left corner, no buttons, inspired by ilithya.rocks. two mini screens: <b>A</b> underlines every link so it reads as clickable right away, <b>B</b> stays clean and only underlines on hover. the ☼ / ☾ in the top corner is the icons-only version of the theme toggle.</div>
+        <div class="xp-pair"> <!-- the two mini screens, side by side (stacked on phones) -->
+          <figure class="xp-screen xp-screen--a"> <!-- screen A: underlined links -->
+            <div class="xp-toggle" aria-hidden="true"><span class="is-on">☼</span><span>☾</span></div> <!-- fake theme toggle, icons only; decoration, so screen readers skip it -->
+            <nav class="xp-corner" aria-label="Version A sample nav"> <!-- the bottom-left link stack -->
+              <a href="#xp-a">{about}</a> <!-- sample link; #xp-a goes nowhere on purpose -->
+              <a href="#xp-a">{updates}</a> <!-- sample link -->
+              <a href="#xp-a">{playbooks}</a> <!-- sample link -->
+              <a href="#xp-a">{fcc build archive}</a> <!-- sample link -->
+              <a href="#xp-a">{sandbox}</a> <!-- sample link -->
+              <a href="#xp-a">{projects}</a> <!-- sample link -->
+              <a href="#xp-a">{blogguerz}</a> <!-- sample link -->
+              <a href="#xp-a">{shop}</a> <!-- sample link -->
+            </nav>
+            <figcaption class="xp-label">A · underlined</figcaption> <!-- names the version, top-left -->
+          </figure>
+          <figure class="xp-screen xp-screen--b"> <!-- screen B: clean links, underline on hover -->
+            <div class="xp-toggle" aria-hidden="true"><span class="is-on">☼</span><span>☾</span></div> <!-- same fake toggle -->
+            <nav class="xp-corner" aria-label="Version B sample nav"> <!-- same link stack -->
+              <a href="#xp-b">{about}</a> <!-- sample link -->
+              <a href="#xp-b">{updates}</a> <!-- sample link -->
+              <a href="#xp-b">{playbooks}</a> <!-- sample link -->
+              <a href="#xp-b">{fcc build archive}</a> <!-- sample link -->
+              <a href="#xp-b">{sandbox}</a> <!-- sample link -->
+              <a href="#xp-b">{projects}</a> <!-- sample link -->
+              <a href="#xp-b">{blogguerz}</a> <!-- sample link -->
+              <a href="#xp-b">{shop}</a> <!-- sample link -->
+            </nav>
+            <figcaption class="xp-label">B · clean, underline on hover</figcaption> <!-- names the version -->
+          </figure>
+        </div>
       </div>
     </details>
     </div>

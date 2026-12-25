@@ -1347,3 +1347,43 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
 .hire-chip:focus-visible {                         /* ...or keyboard focus */
   background: var(--ink); color: var(--peach);     /* flips to the same look as the pressed toggle button */
 }
+
+/* ===== SANDBOX → Experiments: corner nav A/B (xp- = experiment) ===== */
+.xp-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 16px; } /* two mini screens side by side */
+@media (max-width: 720px) { .xp-pair { grid-template-columns: minmax(0, 1fr); } } /* stacked on phones */
+.xp-screen {                                       /* one mini screen */
+  position: relative;                              /* lets the toggle, label and nav pin to its corners */
+  margin: 0;                                       /* figures come with a default margin; drop it */
+  aspect-ratio: 4 / 3;                             /* screen-ish shape */
+  min-height: 300px;                               /* tall enough for all 8 links */
+  background: var(--lavender);                     /* stand-in for the page background */
+  box-shadow: 6px 6px 0 var(--peach);              /* matches the site's offset shadows */
+}
+.xp-label {                                        /* "A · underlined" tag */
+  position: absolute; top: 12px; left: 14px;       /* top-left corner */
+  font: 700 11px 'IBM Plex Mono', monospace; color: var(--ink); /* small mono label */
+}
+.xp-toggle {                                       /* icons-only theme toggle */
+  position: absolute; top: 10px; right: 12px;      /* top-right, where the real one lives */
+  display: flex; background: #fdf5ee;              /* cream pill, same as the real toggle */
+  font: 700 13px 'IBM Plex Mono', monospace;       /* same type */
+}
+.xp-toggle span { padding: 4px 9px; color: var(--ink); } /* each icon gets breathing room */
+.xp-toggle .is-on { background: var(--ink); color: var(--peach); } /* the selected icon, like the pressed toggle */
+.xp-corner {                                       /* the bottom-left link stack */
+  position: absolute; left: 14px; bottom: 14px;    /* pinned bottom-left */
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; /* one link per line, left-aligned */
+  font: 700 12px 'IBM Plex Mono', monospace;       /* small mono, like ilithya's */
+}
+.xp-corner a { color: var(--ink); }                /* ink links, no blue */
+.xp-screen--a .xp-corner a {                       /* version A: always underlined */
+  text-decoration: underline;                      /* the underline is the "this is a link" cue */
+  text-decoration-thickness: 2px;                  /* a little chunkier than the default */
+  text-underline-offset: 3px;                      /* drops it below the letters so braces don't collide */
+}
+.xp-screen--b .xp-corner a { text-decoration: none; } /* version B: clean at rest */
+.xp-corner a:hover, .xp-corner a:focus-visible {   /* both versions, on hover or keyboard focus */
+  text-decoration: underline;                      /* underline shows */
+  text-decoration-thickness: 3px;                  /* thicker than A's resting line, so A still reacts */
+  text-underline-offset: 3px;                      /* same position */
+}
