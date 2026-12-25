@@ -1451,3 +1451,11 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
     text-underline-offset: 3px;                    /* drops it below the braces */
   }
 }
+
+/* ===== {GUERZ.LOL} logo: plain text at rest, underline on hover (same rule as the corner nav) ===== */
+.brand { text-decoration: none; }                  /* clean at rest */
+.brand:hover, .brand:focus-visible {               /* on hover or keyboard focus... */
+  text-decoration: underline;                      /* ...the underline shows */
+  text-decoration-thickness: 3px;                  /* chunky, matches the corner nav */
+  text-underline-offset: 4px;                      /* drops it below the braces; a hair lower since the logo is bigger */
+}
