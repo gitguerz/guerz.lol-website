@@ -450,6 +450,7 @@ img { max-width: 100%; display: block; }
 /* ---------- collapsible sections + project boxes ---------- */
 .section { border: none; background: var(--paper); box-shadow: 6px 6px 0 var(--peach); }
 .section--lav { box-shadow: 6px 6px 0 var(--lavender); }
+.section--lav-shadow { box-shadow: 6px 6px 0 var(--lavender); } /* lavender shadow, keeps the default header bar (sandbox sections) */
 .section > summary {
   list-style: none; cursor: pointer; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px;
   padding: 12px 16px; background: var(--peach); border-bottom: none;
@@ -1343,9 +1344,19 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
   font: 700 11px 'IBM Plex Mono', monospace;       /* same type as DAY / NIGHT */
   text-decoration: none;                           /* reads as a button, not a link */
 }
+.hire-chip {                                       /* the raised-button look */
+  border: 2px solid var(--ink);                    /* dark ink border, the site's "black" */
+  box-shadow: 3px 3px 0 var(--ink);                /* hard ink shadow at rest */
+  transition: transform .12s ease, box-shadow .12s ease; /* the raise motion; the reduced-motion rule shortens it to nothing */
+}
 .hire-chip:hover,                                  /* mouse over... */
 .hire-chip:focus-visible {                         /* ...or keyboard focus */
-  background: var(--ink); color: var(--peach);     /* flips to the same look as the pressed toggle button */
+  transform: translate(-2px, -2px);                /* button lifts up and left... */
+  box-shadow: 5px 5px 0 var(--ink);                /* ...and its shadow grows, so it looks raised */
+}
+.hire-chip:active {                                /* the instant it's clicked */
+  transform: translate(2px, 2px);                  /* presses down into the bar... */
+  box-shadow: 1px 1px 0 var(--ink);                /* ...and the shadow nearly disappears */
 }
 
 /* ===== SANDBOX → Experiments: corner nav A/B (xp- = experiment) ===== */
@@ -1356,8 +1367,9 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
   margin: 0;                                       /* figures come with a default margin; drop it */
   aspect-ratio: 4 / 3;                             /* screen-ish shape */
   min-height: 300px;                               /* tall enough for all 8 links */
-  background: var(--lavender);                     /* stand-in for the page background */
+  background: var(--paper2);                       /* cream, a stand-in for the page background */
   box-shadow: 6px 6px 0 var(--peach);              /* matches the site's offset shadows */
+  border: 2px solid var(--ink);                    /* outlines the mini screen so the cream reads as a screen */
 }
 .xp-label {                                        /* "A · underlined" tag */
   position: absolute; top: 12px; left: 14px;       /* top-left corner */
@@ -1386,4 +1398,12 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
   text-decoration: underline;                      /* underline shows */
   text-decoration-thickness: 3px;                  /* thicker than A's resting line, so A still reacts */
   text-underline-offset: 3px;                      /* same position */
+}
+.xp-screen--b .xp-corner {                         /* version B: links in a thin lavender box, lower right */
+  left: auto; right: 14px;                         /* moves the stack from the left corner to the right */
+  align-items: flex-end;                           /* right-aligns the links, like ilithya's */
+  padding: 8px 12px;                               /* thin box: just enough room around the links */
+  background: var(--lavender);                     /* lavender face */
+  border: 2px solid var(--ink);                    /* the site's 2px border */
+  box-shadow: 4px 4px 0 var(--peach);              /* peach offset shadow */
 }

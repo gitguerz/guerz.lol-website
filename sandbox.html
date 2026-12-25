@@ -16,7 +16,7 @@
 <meta name="twitter:description" content="HTML &amp; CSS fundamentals, raw technique experiments, and The Odin Project builds.">
 <meta name="twitter:image" content="https://guerz.lol/og-banner.png">
 <link rel="icon" id="favicon" type="image/png" href="favicon-peach.png">
-<link rel="stylesheet" href="styles.css?v=21"> <!-- v=21: Experiments section (corner nav A/B) -->
+<link rel="stylesheet" href="styles.css?v=23"> <!-- v=23: version B in a lavender box, lower right; v=22: inline styles moved to classes; v=21: Experiments section (corner nav A/B) -->
 <!-- Breadcrumb page URLs use the same clean addresses as the canonical and sitemap. -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://guerz.lol/"},{"@type":"ListItem","position":2,"name":"Sandbox","item":"https://guerz.lol/sandbox"}]}
@@ -54,12 +54,12 @@
 
 <main class="container container--wide" id="main" tabindex="-1">
 
-  <div class="card card--lavender" style="background:var(--lavender);color:var(--ink);box-shadow:6px 6px 0 var(--peach)">
+  <div class="card card--peach card--bg-lavender"> <!-- lavender intro card with a peach shadow (was inline styles) -->
     <div class="title-wrap"><h1 class="card-title">Sandbox</h1></div>
     <div class="card-body">Sandbox is where i throw shit at the wall. not to see what sticks — to see what i like. no aesthetic obligation, no “does this fit the site” — just me testing technique for technique's sake. my HTML &amp; CSS fundamentals live here too, unguided and untouched by the syllabus — and under them, my builds from The Odin Project. take it as the raw, unfiltered version of how i actually learn.</div>
   </div>
 
-  <details class="section" style="box-shadow:6px 6px 0 var(--lavender)" open>
+  <details class="section section--lav-shadow" open> <!-- section--lav-shadow: lavender shadow only (was an inline style) -->
     <summary>
       <span class="section-caret">▸</span>
       <span class="section-title">HTML &amp; CSS Fundamentals</span>
@@ -2457,7 +2457,7 @@ h2 {
     </div>
   </details>
 
-  <details class="section" style="box-shadow:6px 6px 0 var(--lavender)" open>
+  <details class="section section--lav-shadow" open> <!-- section--lav-shadow: lavender shadow only (was an inline style) -->
     <summary>
       <span class="section-caret">▸</span>
       <span class="section-title">The Odin Project</span>
@@ -2783,7 +2783,7 @@ footer {
         <span class="project-name">Corner nav: underline A/B</span> <!-- experiment name -->
       </summary>
       <div class="project-inner">
-        <div class="card-body">nav links as a plain stack in the bottom-left corner, no buttons, inspired by ilithya.rocks. two mini screens: <b>A</b> underlines every link so it reads as clickable right away, <b>B</b> stays clean and only underlines on hover. the ☼ / ☾ in the top corner is the icons-only version of the theme toggle.</div>
+        <div class="card-body">nav links as a plain stack in the bottom-left corner, no buttons, inspired by ilithya.rocks. two mini screens: <b>A</b> underlines every link so it reads as clickable right away, <b>B</b> sits in a thin lavender box in the lower right and only underlines on hover. the ☼ / ☾ in the top corner is the icons-only version of the theme toggle.</div>
         <div class="xp-pair"> <!-- the two mini screens, side by side (stacked on phones) -->
           <figure class="xp-screen xp-screen--a"> <!-- screen A: underlined links -->
             <div class="xp-toggle" aria-hidden="true"><span class="is-on">☼</span><span>☾</span></div> <!-- fake theme toggle, icons only; decoration, so screen readers skip it -->
@@ -2811,7 +2811,7 @@ footer {
               <a href="#xp-b">{blogguerz}</a> <!-- sample link -->
               <a href="#xp-b">{shop}</a> <!-- sample link -->
             </nav>
-            <figcaption class="xp-label">B · clean, underline on hover</figcaption> <!-- names the version -->
+            <figcaption class="xp-label">B · lavender box, lower right, underline on hover</figcaption> <!-- names the version -->
           </figure>
         </div>
       </div>
