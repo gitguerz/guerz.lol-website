@@ -1318,7 +1318,10 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
 :where(.page-websites) .ws-card-name a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; } /* name is the link, underlined so it reads as one */
 :where(.page-websites) .ws-card-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 14.5px; } /* kind of business and town */
 :where(.page-websites) .ws-card-meta span + span { color: var(--muted); } /* the town in the softer color */
-:where(.page-websites) .ws-card-url { margin: auto 0 0; font: 500 11px 'IBM Plex Mono', monospace; color: var(--muted); } /* the subdomain, pinned to the bottom */
+:where(.page-websites) .ws-card-url { margin: auto 0 0; font: 500 11px 'IBM Plex Mono', monospace; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; } /* the subdomain, pinned to the bottom, underlined because the whole card is a link */
+:where(.page-websites) .ws-card { position: relative; cursor: pointer; } /* lets the name's link stretch over the whole card */
+:where(.page-websites) .ws-card-name a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; } /* invisible layer: clicking anywhere on the card opens the site, still one link for keyboards and screen readers */
+:where(.page-websites) .ws-card:has(a:hover) .ws-card-url { color: var(--text); } /* the URL darkens with the hover, so it reads as part of the link */
 
 /* ===== HOMEPAGE: hire-me box (index.html only) ===== */
 .link-button--peach,                               /* the raised link button with a peach face: unvisited... */
