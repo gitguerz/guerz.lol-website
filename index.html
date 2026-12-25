@@ -25,49 +25,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"guerz.lol","url":"https://guerz.lol"}
 </script>
-<style>
-/* Homepage only: a left-hand link rail with a compact fallback. */
-#home-nav-dock {
-  position: fixed;
-  inset-inline-start: max(.75rem, env(safe-area-inset-left));
-  inset-block-end: max(.75rem, env(safe-area-inset-bottom));
-  z-index: 30;
-}
-#home-nav-dock .nav {
-  display: grid;
-  justify-content: stretch;
-  gap: .4rem;
-  max-height: min(65vh, 25rem);
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: .65rem .85rem .85rem .65rem;
-  border: 2px solid var(--ink);
-  border-radius: var(--radius-sm);
-}
-#home-nav-dock .nav a { justify-content: start; }
-#home-nav-dock .home-nav-wide { display: none; }
-#home-nav-dock summary {
-  width: max-content;
-  padding: .45rem .7rem;
-  cursor: pointer;
-  color: var(--ink);
-  background: var(--peach);
-  border: 2px solid var(--ink);
-  border-radius: var(--radius-sm);
-  box-shadow: 3px 3px 0 var(--lavender);
-  font: 800 13px 'Recursive', sans-serif;
-}
-#home-nav-dock summary:focus-visible { outline: 2px solid #0b27b5; outline-offset: -5px; }
-#home-nav-dock details { position: relative; }
-#home-nav-dock details .nav { position: absolute; inset-block-end: calc(100% + .5rem); inset-inline-start: 0; width: max-content; max-width: calc(100vw - 2rem); }
-@media (min-width: 1480px) and (min-height: 620px) {
-  #home-nav-dock .home-nav-wide { display: grid; max-inline-size: 11rem; }
-  #home-nav-dock details { display: none; }
-}
-@media (max-width: 1479px), (max-height: 619px) {
-  body { padding-block-end: calc(3.5rem + env(safe-area-inset-bottom)); }
-}
-</style>
+<link rel="stylesheet" href="home-nav.css">
 </head>
 <body>
 
