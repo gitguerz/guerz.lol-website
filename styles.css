@@ -1459,3 +1459,70 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
   text-decoration-thickness: 3px;                  /* chunky, matches the corner nav */
   text-underline-offset: 4px;                      /* drops it below the braces; a hair lower since the logo is bigger */
 }
+
+/* ===== SANDBOX → Experiments: floating shapes hero (fs- = floating shapes) =====
+   Every shape uses the same drift animation; its own custom properties (set by fs-shape--1 to --14)
+   give it a different spot, size, color, distance, spin, speed and start point, so it never reads as one loop. */
+.fs-stage {                                        /* the mini hero */
+  position: relative;                              /* shapes, grain and content all pin inside it */
+  overflow: hidden;                                /* shapes that drift past the edge get cut off, like a window */
+  isolation: isolate;                              /* keeps the grain's blend mode inside this box */
+  min-height: 460px;                               /* tall enough to feel like a hero */
+  margin-top: 16px;                                /* space under the description */
+  background: var(--bg-day);                       /* the same warm cream as the homepage */
+  border: 2px solid var(--ink);                    /* the site's 2px border */
+  box-shadow: 6px 6px 0 var(--lavender);           /* lavender offset shadow */
+}
+.fs-shapes { position: absolute; inset: 0; z-index: 0; } /* the shape layer fills the stage, at the back */
+.fs-shape {                                        /* one floating shape */
+  position: absolute;                              /* placed by its own --x and --y */
+  left: var(--x); top: var(--y);                   /* its spot, as a percent of the stage */
+  width: var(--s); height: var(--s);               /* its size */
+  background: var(--c);                            /* its color */
+  opacity: .85;                                    /* a touch see-through, so overlaps look layered */
+  animation: fs-drift var(--dur) ease-in-out var(--delay) infinite; /* the slow float; a negative delay starts it mid-drift */
+}
+.fs-shape--hex { clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%); } /* cuts the square into a hexagon */
+.fs-shape--squircle { border-radius: 28%; corner-shape: squircle; } /* rounded square, squircle where the browser supports it */
+.fs-shape--brace {                                 /* the { and } shapes are text, not boxes */
+  width: auto; height: auto;                       /* text sizes itself */
+  background: none;                                /* no box behind the character */
+  color: var(--c);                                 /* the color goes on the character instead */
+  font: 900 var(--s)/1 'Recursive', sans-serif;    /* --s is the font size here */
+}
+@keyframes fs-drift {                              /* there and back again */
+  0%, 100% { transform: translate(0, 0) rotate(0deg); } /* starts and ends where it was placed */
+  50% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); } /* halfway: drifted and turned */
+}
+/* each shape's settings: spot (--x, --y), size (--s), color (--c), drift (--dx, --dy), spin (--rot), speed (--dur), start point (--delay) */
+.fs-shape--1  { --x: 6%;  --y: 10%; --s: 120px; --c: var(--lavender); --dx: 40px;  --dy: 30px;  --rot: 12deg;  --dur: 18s; --delay: -3s; }
+.fs-shape--2  { --x: 78%; --y: 8%;  --s: 70px;  --c: var(--peach);    --dx: -30px; --dy: 40px;  --rot: 60deg;  --dur: 22s; --delay: -8s; }
+.fs-shape--3  { --x: 20%; --y: 70%; --s: 60px;  --c: var(--peach);    --dx: 50px;  --dy: -20px; --rot: -40deg; --dur: 16s; --delay: -1s; }
+.fs-shape--4  { --x: 85%; --y: 62%; --s: 140px; --c: var(--peach);    --dx: -40px; --dy: -30px; --rot: -10deg; --dur: 24s; --delay: -12s; }
+.fs-shape--5  { --x: 42%; --y: 4%;  --s: 44px;  --c: var(--lavender); --dx: 30px;  --dy: 50px;  --rot: 90deg;  --dur: 20s; --delay: -5s; }
+.fs-shape--6  { --x: 64%; --y: 78%; --s: 50px;  --c: var(--lavender); --dx: -50px; --dy: -30px; --rot: 45deg;  --dur: 19s; --delay: -9s; }
+.fs-shape--7  { --x: 92%; --y: 30%; --s: 64px;  --c: var(--lavender); --dx: -30px; --dy: 30px;  --rot: 20deg;  --dur: 17s; --delay: -6s; }
+.fs-shape--8  { --x: 4%;  --y: 46%; --s: 56px;  --c: var(--peach);    --dx: 40px;  --dy: 40px;  --rot: -70deg; --dur: 21s; --delay: -2s; }
+.fs-shape--9  { --x: 30%; --y: 24%; --s: 34px;  --c: var(--lavender); --dx: -20px; --dy: 40px;  --rot: 80deg;  --dur: 15s; --delay: -7s; }
+.fs-shape--10 { --x: 10%; --y: 82%; --s: 90px;  --c: var(--lavender); --dx: 30px;  --dy: -40px; --rot: -15deg; --dur: 23s; --delay: -14s; }
+.fs-shape--11 { --x: 70%; --y: 36%; --s: 38px;  --c: var(--peach);    --dx: 40px;  --dy: 20px;  --rot: -90deg; --dur: 18s; --delay: -4s; }
+.fs-shape--12 { --x: 52%; --y: 88%; --s: 30px;  --c: var(--peach);    --dx: -30px; --dy: -40px; --rot: 60deg;  --dur: 14s; --delay: -10s; }
+.fs-shape--13 { --x: 58%; --y: 14%; --s: 80px;  --c: var(--peach);    --dx: 30px;  --dy: 30px;  --rot: 18deg;  --dur: 20s; --delay: -11s; }
+.fs-shape--14 { --x: 36%; --y: 60%; --s: 26px;  --c: var(--lavender); --dx: 40px;  --dy: -30px; --rot: 70deg;  --dur: 13s; --delay: -6s; }
+.fs-grain {                                        /* the grain layer */
+  position: absolute; inset: 0; z-index: 1;        /* covers the shapes, under the content */
+  pointer-events: none;                            /* clicks pass straight through it */
+  opacity: .35;                                    /* subtle */
+  mix-blend-mode: multiply;                        /* darkens what's under it, like ink on paper */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); /* an SVG noise tile, built in, no image file */
+}
+.fs-content {                                      /* the real content, on top */
+  position: relative; z-index: 2;                  /* above the shapes and the grain */
+  min-height: 460px;                               /* fills the stage */
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; /* centered stack */
+  text-align: center;                              /* centered text */
+}
+.fs-hex { width: 120px; height: auto; display: block; } /* the peach hex */
+.fs-name { margin: 0; font: 800 clamp(48px, 8vw, 88px)/1 'Platypi', serif; color: var(--ink); } /* big {Guerz} */
+.fs-tag { margin: 0; padding: 6px 14px; background: var(--soft-black); color: var(--paper2); font: 500 16px 'Space Grotesk', sans-serif; } /* dark chip, like the homepage tag */
+@media (prefers-reduced-motion: reduce) { .fs-shape { animation: none; } } /* motion off: every shape holds still */

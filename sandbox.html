@@ -16,7 +16,7 @@
 <meta name="twitter:description" content="HTML &amp; CSS fundamentals, raw technique experiments, and The Odin Project builds.">
 <meta name="twitter:image" content="https://guerz.lol/og-banner.png">
 <link rel="icon" id="favicon" type="image/png" href="favicon-peach.png">
-<link rel="stylesheet" href="styles.css?v=25"> <!-- v=25 matches the homepage, so browsers load the newest CSS (logo hover, corner nav, {HIRE}) -->
+<link rel="stylesheet" href="styles.css?v=26"> <!-- v=26: floating shapes experiment (sandbox only); v=25: logo hover, corner nav, {HIRE} -->
 <!-- Breadcrumb page URLs use the same clean addresses as the canonical and sitemap. -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://guerz.lol/"},{"@type":"ListItem","position":2,"name":"Sandbox","item":"https://guerz.lol/sandbox"}]}
@@ -2777,6 +2777,40 @@ footer {
       <span class="section-count">site ideas · A/B before they ship</span> <!-- small label on the right -->
     </summary>
     <div class="section-body">
+    <details class="project-box" open> <!-- newest experiment, open by default -->
+      <summary>
+        <span class="project-caret">▸</span> <!-- arrow -->
+        <span class="badge badge--lavender">CSS</span> <!-- what it's built with -->
+        <span class="project-name">Floating shapes hero</span> <!-- experiment name -->
+      </summary>
+      <div class="project-inner">
+        <div class="card-body">braces, hexes and squircles drifting behind the hero, with a grain layer on top, inspired by ilithya.rocks. no javascript and no shaders: just <b>@keyframes</b>, <b>transform</b>, <b>clip-path</b> and custom properties. each shape gets its own spot, size, speed and drift, so it never looks like one loop. turn on reduced motion in your system settings and it all holds still.</div>
+        <div class="fs-stage"> <!-- the mini hero: shapes behind, grain on top, content in the middle -->
+          <div class="fs-shapes" aria-hidden="true"> <!-- decoration only, so screen readers skip it -->
+            <span class="fs-shape fs-shape--brace fs-shape--1">{</span> <!-- shape 1: a curly brace; class fs-shape--1 sets its spot, size, color and drift -->
+            <span class="fs-shape fs-shape--hex fs-shape--2"></span> <!-- shape 2: a small hexagon; class fs-shape--2 sets its spot, size, color and drift -->
+            <span class="fs-shape fs-shape--squircle fs-shape--3"></span> <!-- shape 3: a rounded square; class fs-shape--3 sets its spot, size, color and drift -->
+            <span class="fs-shape fs-shape--brace fs-shape--4">}</span> <!-- shape 4: a curly brace; class fs-shape--4 sets its spot, size, color and drift -->
+            <span class="fs-shape fs-shape--hex fs-shape--5"></span> <!-- shape 5: a small hexagon; class fs-shape--5 sets its spot, size, color and drift -->
+            <span class="fs-shape fs-shape--squircle fs-shape--6"></span> <!-- shape 6: a rounded square; class fs-shape--6 sets its spot, size, color and drift -->
+            <span class="fs-shape fs-shape--brace fs-shape--7">{</span> <!-- shape 7: a curly brace; class fs-shape--7 sets its spot, size, color and drift -->
+            <span class="fs-shape fs-shape--hex fs-shape--8"></span> <!-- shape 8: a small hexagon; class fs-shape--8 sets its spot, size, color and drift -->
+            <span class="fs-shape fs-shape--squircle fs-shape--9"></span> <!-- shape 9: a rounded square; class fs-shape--9 sets its spot, size, color and drift -->
+            <span class="fs-shape fs-shape--brace fs-shape--10">}</span> <!-- shape 10: a curly brace; class fs-shape--10 sets its spot, size, color and drift -->
+            <span class="fs-shape fs-shape--hex fs-shape--11"></span> <!-- shape 11: a small hexagon; class fs-shape--11 sets its spot, size, color and drift -->
+            <span class="fs-shape fs-shape--squircle fs-shape--12"></span> <!-- shape 12: a rounded square; class fs-shape--12 sets its spot, size, color and drift -->
+            <span class="fs-shape fs-shape--brace fs-shape--13">{</span> <!-- shape 13: a curly brace; class fs-shape--13 sets its spot, size, color and drift -->
+            <span class="fs-shape fs-shape--squircle fs-shape--14"></span> <!-- shape 14: a rounded square; class fs-shape--14 sets its spot, size, color and drift -->
+          </div>
+          <div class="fs-grain" aria-hidden="true"></div> <!-- the grain texture, laid over the shapes -->
+          <div class="fs-content"> <!-- the real content, on top of everything -->
+            <img class="fs-hex" src="favicon-peach.png" alt="guerz avatar"> <!-- the peach hex -->
+            <p class="fs-name">{Guerz}</p> <!-- the name -->
+            <p class="fs-tag">full-stack developer in training</p> <!-- the tagline chip -->
+          </div>
+        </div>
+      </div>
+    </details>
     <details class="project-box" open> <!-- one experiment, open by default so it's visible -->
       <summary>
         <span class="project-caret">▸</span> <!-- arrow -->
