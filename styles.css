@@ -1407,3 +1407,47 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
   border: 2px solid var(--ink);                    /* the site's 2px border */
   box-shadow: 4px 4px 0 var(--peach);              /* peach offset shadow */
 }
+
+/* ===== CORNER NAV (desktop): the top nav becomes a sticky lavender box in the bottom-right =====
+   Same <nav class="nav"> markup on every page, restyled here, so no page needed new HTML.
+   Under 1200px none of this applies: phones, tablets and small laptops keep the peach button row up top. */
+@media (min-width: 1200px) {
+  .container, .container--wide,                    /* the page column (regular and wide pages)... */
+  .footer-inner, .footer-inner--wide {             /* ...and the footer row */
+    max-width: min(var(--col-max, 1080px), calc(100vw - 400px)); /* never wider than the screen minus 200px a side, so the corner box always sits in empty margin */
+  }
+  .container--wide, .footer-inner--wide { --col-max: 1160px; } /* wide pages keep their 1160px when the screen has room */
+  .nav {                                           /* the whole nav, now a box */
+    position: fixed;                               /* stays put while the page scrolls (sticky to the screen) */
+    right: 20px; bottom: 20px;                     /* bottom-right corner, 20px in from the edges */
+    z-index: 30;                                   /* sits above the cards it floats over */
+    flex-direction: column;                        /* one link per line */
+    flex-wrap: nowrap;                             /* never wrap into a second column */
+    align-items: flex-end;                         /* right-aligns the links, like ilithya's */
+    justify-content: flex-start;                   /* undoes the centered top-bar layout */
+    gap: 4px;                                      /* small space between links */
+    padding: 10px 14px;                            /* thin box: just enough room around the links */
+    background: var(--lavender);                   /* lavender face (stays lavender at night too) */
+    border: 2px solid var(--ink);                  /* the site's 2px border */
+    box-shadow: 4px 4px 0 var(--peach);            /* peach offset shadow */
+    font: 700 12px 'IBM Plex Mono', monospace;     /* small mono, like the sandbox version B */
+    text-transform: none;                          /* lowercase, as written in the HTML */
+    letter-spacing: 0;                             /* drops the top bar's wide letter spacing */
+  }
+  .nav a,                                          /* each link at rest... */
+  .nav a:hover, .nav a:focus-visible, .nav a:active { /* ...and in every state */
+    background: none;                              /* no peach button face */
+    border: none;                                  /* no button border */
+    box-shadow: none;                              /* no button shadow */
+    border-radius: 0;                              /* no rounded corners */
+    padding: 0;                                    /* plain text, no button padding */
+    min-height: 0;                                 /* drops the button's minimum height */
+    transform: none;                               /* no raise or press */
+  }
+  .nav a { text-decoration: none; }                /* version B: clean at rest */
+  .nav a:hover, .nav a:focus-visible {             /* on hover or keyboard focus... */
+    text-decoration: underline;                    /* ...the underline shows */
+    text-decoration-thickness: 3px;                /* chunky, so the state is obvious */
+    text-underline-offset: 3px;                    /* drops it below the braces */
+  }
+}
