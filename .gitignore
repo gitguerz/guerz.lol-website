@@ -3,3 +3,7 @@
 
 # Cowork drops Claude screenshots/files here; keep them out of the public site
 Claude outputs/
+
+# Local concept-site repos stored here for organization (each is its own Git repo)
+websites/
+.serena/

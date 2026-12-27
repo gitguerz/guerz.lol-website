@@ -15,7 +15,7 @@ My corner of the world wide web: part web dev portfolio, part brain dump, part p
 | `playbooks.html` | Landing page for both playbooks |
 | `playbooks/web-dev-playbook.html` | The Web Dev Playbook: six freeCodeCamp certs, one per module |
 | `playbooks/fullsail-playbook.html` | The Full Sail Web Development B.S. playbook, month by month |
-| `fcc-build-archive.html` | Every fCC Responsive Web Design build, rebuilt and commented |
+| `fcc-archive.html` | Every fCC Responsive Web Design build, rebuilt and commented |
 | `sandbox.html` | HTML & CSS fundamentals + The Odin Project builds, in a tabbed code / preview format |
 | `projects.html` | Tools gallery (see below) |
 
@@ -36,7 +36,7 @@ My corner of the world wide web: part web dev portfolio, part brain dump, part p
 | Folder | What lives there |
 |---|---|
 | `playbooks/` | Both playbook pages, plus `thumbs/` for their preview cards |
-| *(fCC builds)* | Moved to their own repo, [freecodecamp-responsive-web-design](https://github.com/gitguerz/freecodecamp-responsive-web-design), live at [builds.guerz.lol](https://builds.guerz.lol). `fcc-build-archive.html` still shows the code + live previews |
+| *(fCC builds)* | Moved to their own repo, [freecodecamp-responsive-web-design](https://github.com/gitguerz/freecodecamp-responsive-web-design), live at [builds.guerz.lol](https://builds.guerz.lol). `fcc-archive.html` still shows the code + live previews |
 | `sandbox/` | One folder per sandbox experiment |
 | `projects/` | The tools listed above |
 

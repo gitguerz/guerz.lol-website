@@ -2,10 +2,11 @@
 # Format per rule: <old path>  <new path or full URL>  <status code>. 301 = "moved for good" (search engines pass the SEO credit along).
 # GOTCHA (learned live): rules WITHOUT a * ("static") must all sit ABOVE the first rule WITH a * ("dynamic").
 # On the live site, specific * rules lost to the catch-all, so every special case below is spelled out file by file, no * at all.
-# The gallery page itself (/fcc-build-archive and /fcc-build-archive.html) is never matched below, so it keeps working.
-
-# someone typing the gallery address with a trailing slash goes to the gallery, not to builds.guerz.lol
-/fcc-build-archive/                               /fcc-build-archive                                        301
+# The gallery page was shortened from /fcc-build-archive to /fcc-archive; redirect old URLs cleanly.
+/fcc-build-archive                                /fcc-archive                                              301
+/fcc-build-archive.html                           /fcc-archive                                              301
+/fcc-build-archive/                               /fcc-archive                                              301
+/fcc-archive/                                     /fcc-archive                                              301
 
 # The Odin Project recipe build moved into Sandbox: folder (no slash), folder (slash), and its one file
 /fcc-build-archive/recipe                         /sandbox/recipe/                                          301

@@ -954,8 +954,11 @@ html[data-theme="night"] .page-playbooks { --card: #241f30; }          /* night-
 :where(.page-playbooks) .pb-btn--ghost { background: var(--paper); color: var(--text); border-color: var(--muted); } /* outlined "source" button */
 :where(.page-playbooks) .pb-btn--ghost:hover { background: var(--peach); color: var(--ink); border-color: var(--ink); } /* outlined button hover */
 
-/* ===== PAGE: fcc-build-archive.html — replaces the page's 3 old inline style="" attributes; scoped to body.page-fcc-archive ===== */
+/* ===== PAGE: fcc-archive.html — replaces the page's 3 old inline style="" attributes; scoped to body.page-fcc-archive ===== */
 /* :where(.page-fcc-archive) scopes each rule to this page but adds ZERO specificity; the rules sit at the end of the file, so they still beat the .card / .section defaults they override */
+:where(.page-fcc-archive) .title-card .card-title { /* keeps the 12-letter "FREECODECAMP" word from overflowing narrow 320px phones */
+  font-size: clamp(26px, 6.8vw, 72px);
+}
 :where(.page-fcc-archive) .fcc-archive-section { /* the big "RWD v9" + "Legacy V8" details sections */
   box-shadow: 6px 6px 0 var(--peach);            /* peach drop shadow, to match the title card */
 }
@@ -1411,29 +1414,31 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
   box-shadow: 4px 4px 0 var(--peach);              /* peach offset shadow */
 }
 
-/* ===== CORNER NAV (desktop): the top nav becomes a sticky lavender box in the bottom-right =====
+/* ===== CORNER NAV (desktop): the top nav becomes a sticky lavender box in the bottom-left =====
    Same <nav class="nav"> markup on every page, restyled here, so no page needed new HTML.
    Under 1200px none of this applies: phones, tablets and small laptops keep the peach button row up top. */
 @media (min-width: 1200px) {
   .container, .container--wide,                    /* the page column (regular and wide pages)... */
-  .footer-inner, .footer-inner--wide {             /* ...and the footer row */
-    max-width: min(var(--col-max, 1080px), calc(100vw - 400px)); /* never wider than the screen minus 200px a side, so the corner box always sits in empty margin */
+  .footer-inner, .footer-inner--wide,              /* ...the footer row... */
+  .ws-main, .pb-main, .rm-main {                   /* ...and the websites/playbooks/projects columns */
+    max-width: min(var(--col-max, 1080px), calc(100vw - 440px)); /* leaves >=220px a side so the larger bottom-left nav sits in empty margin */
   }
   .container--wide, .footer-inner--wide { --col-max: 1160px; } /* wide pages keep their 1160px when the screen has room */
   .nav {                                           /* the whole nav, now a box */
     position: fixed;                               /* stays put while the page scrolls (sticky to the screen) */
-    right: 20px; bottom: 20px;                     /* bottom-right corner, 20px in from the edges */
-    z-index: 30;                                   /* sits above the cards it floats over */
+    left: 20px; right: auto; bottom: 20px;         /* bottom-left corner, 20px in from the edges */
+    z-index: 30;                                   /* sits above the cards if anything ever approaches it */
     flex-direction: column;                        /* one link per line */
     flex-wrap: nowrap;                             /* never wrap into a second column */
-    align-items: flex-end;                         /* right-aligns the links, like ilithya's */
+    align-items: flex-start;                       /* left-aligns the links */
     justify-content: flex-start;                   /* undoes the centered top-bar layout */
-    gap: 4px;                                      /* small space between links */
-    padding: 10px 14px;                            /* thin box: just enough room around the links */
+    text-align: left;
+    gap: 8px;                                      /* comfortable space between larger links */
+    padding: 14px 18px;                            /* breathing room around the larger type */
     background: var(--lavender);                   /* lavender face (stays lavender at night too) */
     border: 2px solid var(--ink);                  /* the site's 2px border */
-    box-shadow: 4px 4px 0 var(--peach);            /* peach offset shadow */
-    font: 700 12px 'IBM Plex Mono', monospace;     /* small mono, like the sandbox version B */
+    box-shadow: 5px 5px 0 var(--peach);            /* peach offset shadow */
+    font: 700 16px/1.35 'IBM Plex Mono', monospace; /* substantially larger mono so it reads immediately as site nav */
     text-transform: none;                          /* lowercase, as written in the HTML */
     letter-spacing: 0;                             /* drops the top bar's wide letter spacing */
   }
@@ -1443,15 +1448,16 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
     border: none;                                  /* no button border */
     box-shadow: none;                              /* no button shadow */
     border-radius: 0;                              /* no rounded corners */
-    padding: 0;                                    /* plain text, no button padding */
-    min-height: 0;                                 /* drops the button's minimum height */
+    padding: 2px 0;                                /* clean vertical breathing room, no button padding */
+    min-height: 28px;                              /* clears WCAG 2.5.8 target size comfortably */
     transform: none;                               /* no raise or press */
   }
-  .nav a { text-decoration: none; }                /* version B: clean at rest */
-  .nav a:hover, .nav a:focus-visible {             /* on hover or keyboard focus... */
+  .nav a { text-decoration: none; }                /* clean at rest */
+  .nav a:hover, .nav a:focus-visible,
+  .nav a[aria-current="page"] {                    /* current page, hover, or keyboard focus... */
     text-decoration: underline;                    /* ...the underline shows */
     text-decoration-thickness: 3px;                /* chunky, so the state is obvious */
-    text-underline-offset: 3px;                    /* drops it below the braces */
+    text-underline-offset: 4px;                    /* drops it cleanly below the braces at 16px */
   }
 }
 

@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://guerz.lol/og-banner.png">
 <link rel="icon" id="favicon" type="image/png" href="favicon-peach.png">
 <script src="theme-init.js"></script> <!-- runs before first paint so night visitors never see a day flash -->
-<link rel="stylesheet" href="styles.css?v=26"> <!-- v=25: logo hover underline; v=24: desktop nav becomes the sticky corner box; v=23: {HIRE} gets an ink border, shadow and raise; v=20: {hire} chip in the top bar; v=19: peach {Guerz} card + lavender tags; v=18: link-button--peach for the hire-me box; v=17: lavender nav shadows; v=16: card--snug, link-button (Full Sail orange buttons), centered nav; v=15: squircle corners + raised nav buttons; v=14: card--tight (narrow foundations card); v=13: cache-bust for the shop card classes (.shop-grid, .shop-tile*); v=12 was the guestbook classes, --ok/--err tokens and font import fix -->
+<link rel="stylesheet" href="styles.css?v=27"> <!-- v=25: logo hover underline; v=24: desktop nav becomes the sticky corner box; v=23: {HIRE} gets an ink border, shadow and raise; v=20: {hire} chip in the top bar; v=19: peach {Guerz} card + lavender tags; v=18: link-button--peach for the hire-me box; v=17: lavender nav shadows; v=16: card--snug, link-button (Full Sail orange buttons), centered nav; v=15: squircle corners + raised nav buttons; v=14: card--tight (narrow foundations card); v=13: cache-bust for the shop card classes (.shop-grid, .shop-tile*); v=12 was the guestbook classes, --ok/--err tokens and font import fix -->
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Nicholas Guerzon","alternateName":"Guerz","url":"https://guerz.lol","jobTitle":"Full-Stack Web Developer (in training)","sameAs":["https://github.com/gitguerz","https://blog.guerz.lol","https://www.instagram.com/guerz/","https://bsky.app/profile/guerz.bsky.social","https://kolektiva.social/@guerz","https://techhub.social/@Guerz","https://djs.social/@guerz"]}
@@ -44,14 +44,15 @@
     </div>
   </div>
   <nav class="nav" aria-label="primary">
+    <a href="index.html" aria-current="page">{home}</a>
+    <a href="websites.html">{websites}</a>
     <a href="about.html">{about}</a>
     <a href="updates.html">{updates}</a>
-    <a href="playbooks.html">{playbooks}</a> <!-- moved: playbooks now sits right after updates -->
-    <a href="fcc-build-archive.html">{fcc build archive}</a>
+    <a href="playbooks.html">{playbooks}</a>
+    <a href="fcc-archive.html">{fcc archive}</a>
     <a href="sandbox.html">{sandbox}</a>
     <a href="projects.html">{projects}</a>
     <a href="https://blogguerz.wordpress.com" target="_blank" rel="noopener noreferrer">{blogguerz}</a>
-    <a href="https://shop.guerz.lol" target="_blank" rel="noopener noreferrer">{shop}</a> <!-- new: the Printify pop-up shop; external, so new tab like {blogguerz} -->
   </nav>
   <div class="marquee" aria-hidden="true">
     <span>☀ welcome to guerz.lol ☾ learning full-stack in public ☀ soft launch era; hard study mode ☾ playbooks, build archive, sandbox, projects ☀ progress, not perfection ☾ view source is a love language ☀</span>
@@ -162,7 +163,7 @@
       <hr>
       <p>what you see throughout this site is mostly representative of what i have accomplished as well as where i am at in my studies and adjacent endeavors.</p>
       
-      <p>all webpages self-constructed with some assistance by Bonnabelle (name i call Claude), especially to get the <a href="#guerzbook">GuerzBook</a> operable and adding in the builds to <a href="fcc-build-archive.html">FCC Build Archive</a>, <a href="sandbox.html">Sandbox</a>, & <a href="projects.html">Projects</a>, and also to run WCAG and a11y checks site-wide.</p>
+      <p>all webpages self-constructed with some assistance by Bonnabelle (name i call Claude), especially to get the <a href="#guerzbook">GuerzBook</a> operable and adding in the builds to <a href="fcc-archive.html">FCC Build Archive</a>, <a href="sandbox.html">Sandbox</a>, & <a href="projects.html">Projects</a>, and also to run WCAG and a11y checks site-wide.</p>
     </div>
 
     <div class="row row--lanes"> <!-- one lane now; the row keeps its spacing under the paragraphs -->
@@ -421,8 +422,8 @@
     <li class="tl-item"><time datetime="2026-09-29">2026-09-29</time><span>Accepted to the GitHub Developers Program.</span></li>
     <li class="tl-item"><time datetime="2026-10-25">2026-10-25</time><span>Received a 99.71 in my first Full Sail class, Creative Presentation.</span></li>
     <li class="tl-item tl-item--cert"><time datetime="2026-10-28">2026-10-28</time><span>Passed the freeCodeCamp Responsive Web Design v9 certification exam with a 96%. <a href="https://www.freecodecamp.org/certification/freecodeguerz/responsive-web-design-v9" target="_blank" rel="noopener noreferrer">verify</a></span></li>
-    <li class="tl-item"><time datetime="2026-10-30">2026-10-30</time><span>Finished all 20 <a href="fcc-build-archive.html#legacy-rwd-v8">Legacy V8 builds</a> in the fCC Build Archive.</span></li>
-    <li class="tl-item"><time datetime="2026-11-04">2026-11-04</time><span>Finished all 68 <a href="fcc-build-archive.html#rwd-archive">Responsive Web Design v9 builds</a> in the fCC Build Archive.</span></li>
+    <li class="tl-item"><time datetime="2026-10-30">2026-10-30</time><span>Finished all 20 <a href="fcc-archive.html#legacy-rwd-v8">Legacy V8 builds</a> in the fCC Build Archive.</span></li>
+    <li class="tl-item"><time datetime="2026-11-04">2026-11-04</time><span>Finished all 68 <a href="fcc-archive.html#rwd-archive">Responsive Web Design v9 builds</a> in the fCC Build Archive.</span></li>
     <li class="tl-item tl-item--cert"><time datetime="2026-11-15">2026-11-15</time><span>Received OpenAI certificates for completing “AI Foundations” and “AI for College Students.”</span></li>
     <li class="tl-item"><time datetime="2026-11-23">2026-11-23</time><span>Started Physical Science (PHY) at Full Sail, my third class.</span></li>
     <li class="tl-item"><time datetime="2026-11-28">2026-11-28</time><span>Completed my first <a href="https://frontendmentor.guerz.lol/">Frontend Mentor build</a>.</span></li>
@@ -487,14 +488,14 @@
     </div>
     <nav class="footer-nav" aria-label="footer">
       <a href="index.html">{home}</a>
+      <a href="websites.html">{websites}</a>
       <a href="about.html">{about}</a>
       <a href="updates.html">{updates}</a>
-      <a href="playbooks.html">{playbooks}</a> <!-- moved: playbooks now sits right after updates -->
-      <a href="fcc-build-archive.html">{fcc build archive}</a>
+      <a href="playbooks.html">{playbooks}</a>
+      <a href="fcc-archive.html">{fcc archive}</a>
       <a href="sandbox.html">{sandbox}</a>
       <a href="projects.html">{projects}</a>
       <a href="https://blogguerz.wordpress.com" target="_blank" rel="noopener noreferrer">{blogguerz}</a>
-      <a href="https://shop.guerz.lol" target="_blank" rel="noopener noreferrer">{shop}</a> <!-- new: matches the header nav -->
     </nav>
     <div class="footer-note">best viewed at<br>any resolution</div>
   </div>

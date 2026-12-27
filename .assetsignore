@@ -18,3 +18,6 @@ wrangler.toml
 .wrangler
 # Cowork scratch folder (already gitignored; listed here as a second lock)
 Claude outputs
+# Local concept-site repos (kept out of Cloudflare Workers assets & clean /websites URL)
+websites
+.serena
