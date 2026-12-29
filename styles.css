@@ -1297,9 +1297,10 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
 /* pricing box */
 :where(.page-websites) .ws-price { background: var(--card); color: var(--text); border: 2px solid var(--muted); box-shadow: 6px 6px 0 var(--lavender); border-radius: var(--radius); corner-shape: squircle; padding: 22px; margin: 0 0 28px; } /* the cream pricing card */
 :where(.page-websites) .ws-price-title { margin: 0 0 16px; font: 800 26px 'Big Shoulders Display', sans-serif; text-transform: uppercase; } /* "What it costs" */
-:where(.page-websites) .ws-price-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; } /* two price boxes, stacking on phones */
+:where(.page-websites) .ws-price-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 16px; } /* three price boxes, stacking on phones */
 :where(.page-websites) .ws-price-box { background: var(--peach); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--radius-sm); corner-shape: squircle; padding: 16px 18px; } /* peach box for the build price */
-:where(.page-websites) .ws-price-box--alt { background: var(--lavender); } /* lavender box for the upkeep price */
+:where(.page-websites) .ws-price-box--alt { background: #b7d8c9; } /* soft sage box for the upkeep price */
+:where(.page-websites) .ws-price-box--quiet { background: var(--lavender); color: var(--ink); border-color: var(--ink); } /* lavender box for one-time updates */
 :where(.page-websites) .ws-price-box p { margin: 0; line-height: 1.5; } /* tidy paragraph spacing inside the boxes */
 :where(.page-websites) .ws-price-num { font: 800 56px/1 'Big Shoulders Display', sans-serif; } /* the big price number */
 :where(.page-websites) .ws-price-box .ws-price-label { font: 700 12px 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .05em; margin: 4px 0 10px; } /* small label under the number (two classes so it beats the box's p margin) */
