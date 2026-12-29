@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guerz — Build Archive &amp; Dev Log | guerz.lol</title>
-<meta name="description" content="Learning full-stack web development in public. Build archives, coursework, experiments, and notes from Guerz.">
+<title>Guerz — Websites for Local Shops in Newburgh &amp; New Windsor | guerz.lol</title>
+<meta name="description" content="I build simple, fast websites for local shops and small businesses in the Hudson Valley. $250 one time, and you approve it before it goes live.">
 <link rel="canonical" href="https://guerz.lol/">
-<meta property="og:title" content="Guerz — Build Archive &amp; Dev Log | guerz.lol">
-<meta property="og:description" content="Learning full-stack web development in public. Build archives, coursework, experiments, and notes from Guerz.">
+<meta property="og:title" content="Guerz — Websites for Local Shops in Newburgh &amp; New Windsor | guerz.lol">
+<meta property="og:description" content="I build simple, fast websites for local shops and small businesses in the Hudson Valley. $250 one time, and you approve it before it goes live.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://guerz.lol/">
 <meta property="og:image" content="https://guerz.lol/og-banner.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Guerz — Build Archive &amp; Dev Log | guerz.lol">
-<meta name="twitter:description" content="Learning full-stack web development in public. Build archives, coursework, experiments, and notes from Guerz.">
+<meta name="twitter:title" content="Guerz — Websites for Local Shops in Newburgh &amp; New Windsor | guerz.lol">
+<meta name="twitter:description" content="I build simple, fast websites for local shops and small businesses in the Hudson Valley. $250 one time, and you approve it before it goes live.">
 <meta name="twitter:image" content="https://guerz.lol/og-banner.png">
 <link rel="icon" id="favicon" type="image/png" href="favicon-peach.png">
 <script src="theme-init.js"></script> <!-- runs before first paint so night visitors never see a day flash -->
-<link rel="stylesheet" href="styles.css?v=27"> <!-- v=25: logo hover underline; v=24: desktop nav becomes the sticky corner box; v=23: {HIRE} gets an ink border, shadow and raise; v=20: {hire} chip in the top bar; v=19: peach {Guerz} card + lavender tags; v=18: link-button--peach for the hire-me box; v=17: lavender nav shadows; v=16: card--snug, link-button (Full Sail orange buttons), centered nav; v=15: squircle corners + raised nav buttons; v=14: card--tight (narrow foundations card); v=13: cache-bust for the shop card classes (.shop-grid, .shop-tile*); v=12 was the guestbook classes, --ok/--err tokens and font import fix -->
+<link rel="stylesheet" href="styles.css?v=33"> <!-- v=25: logo hover underline; v=24: desktop nav becomes the sticky corner box; v=23: {HIRE} gets an ink border, shadow and raise; v=20: {hire} chip in the top bar; v=19: peach {Guerz} card + lavender tags; v=18: link-button--peach for the hire-me box; v=17: lavender nav shadows; v=16: card--snug, link-button (Full Sail orange buttons), centered nav; v=15: squircle corners + raised nav buttons; v=14: card--tight (narrow foundations card); v=13: cache-bust for the shop card classes (.shop-grid, .shop-tile*); v=12 was the guestbook classes, --ok/--err tokens and font import fix -->
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Nicholas Guerzon","alternateName":"Guerz","url":"https://guerz.lol","jobTitle":"Full-Stack Web Developer (in training)","sameAs":["https://github.com/gitguerz","https://blog.guerz.lol","https://www.instagram.com/guerz/","https://bsky.app/profile/guerz.bsky.social","https://kolektiva.social/@guerz","https://techhub.social/@Guerz","https://djs.social/@guerz"]}
+{"@context":"https://schema.org","@type":"Person","name":"Nicholas Guerzon","alternateName":"Guerz","url":"https://guerz.lol","jobTitle":"Web Developer","sameAs":["https://github.com/gitguerz","https://blog.guerz.lol","https://www.instagram.com/guerz/","https://bsky.app/profile/guerz.bsky.social","https://kolektiva.social/@guerz","https://techhub.social/@Guerz","https://djs.social/@guerz"]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"guerz.lol","url":"https://guerz.lol"}
@@ -47,11 +47,16 @@
     <a href="index.html" aria-current="page">{home}</a>
     <a href="websites.html">{websites}</a>
     <a href="about.html">{about}</a>
-    <a href="updates.html">{updates}</a>
-    <a href="playbooks.html">{playbooks}</a>
-    <a href="fcc-archive.html">{fcc archive}</a>
-    <a href="sandbox.html">{sandbox}</a>
-    <a href="projects.html">{projects}</a>
+    <details class="nav-lab"> <!-- {lab}: the learning pages, tucked into one menu; data-here marks it when you're on one of them -->
+      <summary>{lab}</summary> <!-- the button that opens and closes the menu (works by keyboard with no JavaScript) -->
+      <div class="nav-lab-menu"> <!-- the links inside the menu -->
+        <a href="updates.html">{updates}</a>
+        <a href="playbooks.html">{playbooks}</a>
+        <a href="fcc-archive.html">{fcc archive}</a>
+        <a href="sandbox.html">{sandbox}</a>
+        <a href="projects.html">{projects}</a>
+      </div>
+    </details>
     <a href="https://blogguerz.wordpress.com" target="_blank" rel="noopener noreferrer">{blogguerz}</a>
   </nav>
   <div class="marquee" aria-hidden="true">
@@ -72,23 +77,51 @@
         <h1 class="userinfo-name">{Guerz}</h1>
         <div class="userinfo-tags">
           <div class="userinfo-tag-row">
-            <span class="userinfo-tag userinfo-tag--dark">full-stack developer in training</span>
-          </div>
-          <div class="userinfo-tag-row">
-            <span class="userinfo-tag userinfo-tag--lavender">y2k-web vibes</span>
-            <span class="userinfo-tag userinfo-tag--lavender">livejournal-layout</span>
+            <span class="userinfo-tag userinfo-tag--dark">I build websites for local shops</span> <!-- what I do, in one line -->
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ===== hire me: local-business websites (right under the {Guerz} card, so shop owners see it first) ===== -->
-  <section class="card card--peach card--bg-lavender card--slim" aria-labelledby="hire-title"> <!-- lavender box, peach shadow: starts the lavender/peach alternation the cards below continue -->
-    <h2 class="card-eyebrow card-eyebrow--ink" id="hire-title">local business? need a website?</h2> <!-- the label; the id is what aria-labelledby points at -->
-    <p>Simple, fast websites for Newburgh and New Windsor shops. $250, one time, and you approve it before it goes live. Optional $25/mo upkeep if you want me to handle updates.</p> <!-- the pitch in one line -->
+  <!-- ===== builder: a visitor types a shop name, picks a trade, and a mini website snaps together (builder.js) ===== -->
+  <section class="card card--peach card--bg-lavender card--slim builder" aria-labelledby="builder-title"> <!-- lavender box, peach shadow, right under the {Guerz} card so shop owners see it first -->
+    <h2 class="card-eyebrow card-eyebrow--ink" id="builder-title">your shop, online in 10 seconds</h2> <!-- the label; aria-labelledby points here -->
+    <form class="builder-form" id="builder-form"> <!-- the two choices and the button; builder.js stops it from reloading the page -->
+      <label class="builder-field"> <!-- label wraps the box, so clicking the words focuses it -->
+        <span>Your business name</span> <!-- visible label -->
+        <input type="text" id="builder-name" name="name" maxlength="40" autocomplete="organization" placeholder="Rosa's Bakery"> <!-- capped at 40 letters so the preview never overflows -->
+      </label>
+      <label class="builder-field"> <!-- the trade picker -->
+        <span>What kind of shop?</span> <!-- visible label -->
+        <select id="builder-trade" name="trade"> <!-- each choice gives the preview its own colors, fonts and lines -->
+          <option value="bakery">Bakery</option>
+          <option value="restaurant">Restaurant</option>
+          <option value="barber">Barber shop</option>
+          <option value="salon">Hair or nail salon</option>
+          <option value="auto">Auto repair</option>
+          <option value="tattoo">Tattoo studio</option>
+        </select>
+      </label>
+      <button type="submit" class="link-button link-button--peach builder-go">Build it</button> <!-- raised peach button -->
+    </form>
+    <div class="mini-site" id="mini-site" data-trade="bakery" aria-hidden="true"> <!-- the pretend website; hidden from screen readers because the status line below says what it built -->
+      <div class="mini-bar"><span></span><span></span><span></span><b class="mini-url" id="mini-url">rosasbakery.com</b></div> <!-- a browser bar: three dots and the address -->
+      <div class="mini-body"> <!-- the page inside the browser -->
+        <p class="mini-part mini-name" id="mini-name">Rosa's Bakery</p> <!-- the business name, big -->
+        <p class="mini-part mini-tag" id="mini-tag">Fresh out of the oven, every morning.</p> <!-- a line that fits the trade -->
+        <div class="mini-row"> <!-- hours and map side by side -->
+          <p class="mini-part mini-hours"><b>Open today</b><span id="mini-hours">7 AM – 6 PM</span></p> <!-- sample hours -->
+          <p class="mini-part mini-map"><b>Find us</b><span class="mini-pin"></span></p> <!-- a little map with a pin -->
+        </div>
+        <p class="mini-part mini-reviews"><b>&#9733;&#9733;&#9733;&#9733;&#9733;</b> Your Google reviews, right here</p> <!-- where real reviews would go -->
+        <p class="mini-part mini-call">Call now</p> <!-- the tap-to-call button every shop needs -->
+      </div>
+    </div>
+    <p class="builder-status" id="builder-status" role="status"></p> <!-- tells screen readers what got built, once each time -->
+    <p>That's the idea. The real one is built by hand for your shop: $250, one time, and you approve it before it goes live. Optional $25/mo upkeep if you want me to handle updates.</p> <!-- the pitch -->
     <p>Call or text <a href="tel:+19295256695">(929) 525-6695</a> or email <a href="mailto:nick@guerz.lol">nick@guerz.lol</a>.</p> <!-- Google Voice number (taps to call on a phone) and email -->
-    <p><a class="link-button link-button--peach" href="websites.html">See 30 examples →</a></p> <!-- raised button to the full Websites page; --peach gives it a peach face so it shows up on the lavender box -->
+    <p><a class="link-button link-button--peach" href="websites.html">See 29 real examples →</a></p> <!-- raised button to the full Websites page -->
   </section>
 
   <section class="card card--lavender card--bg-peach card--slim"> <!-- peach box, lavender shadow: keeps the peach/lavender alternation going down the page -->
@@ -513,7 +546,8 @@
   </div>
 </footer>
 
-<script src="theme.js"></script>
+<script src="theme.js?v=20261229a"></script>
+<script src="builder.js?v=20261229a"></script> <!-- the "your shop, online in 10 seconds" preview -->
 <script src="guerzbook.js"></script>
 </body>
 </html>

@@ -16,7 +16,7 @@
 <meta name="twitter:description" content="Live, working tools built by Guerz — open them, download them, or read the code.">
 <meta name="twitter:image" content="https://guerz.lol/og-banner.png">
 <link rel="icon" id="favicon" type="image/png" href="favicon-peach.png">
-<link rel="stylesheet" href="styles.css?v=27"> <!-- v=25 matches the homepage, so browsers load the newest CSS (logo hover, corner nav, {HIRE}) -->
+<link rel="stylesheet" href="styles.css?v=33"> <!-- v=25 matches the homepage, so browsers load the newest CSS (logo hover, corner nav, {HIRE}) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Eczar:wght@400;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -43,11 +43,16 @@
     <a href="index.html">{home}</a>
     <a href="websites.html">{websites}</a>
     <a href="about.html">{about}</a>
-    <a href="updates.html">{updates}</a>
-    <a href="playbooks.html">{playbooks}</a>
-    <a href="fcc-archive.html">{fcc archive}</a>
-    <a href="sandbox.html">{sandbox}</a>
-    <a href="projects.html" aria-current="page">{projects}</a>
+    <details class="nav-lab" data-here> <!-- {lab}: the learning pages, tucked into one menu; data-here marks it when you're on one of them -->
+      <summary>{lab}</summary> <!-- the button that opens and closes the menu (works by keyboard with no JavaScript) -->
+      <div class="nav-lab-menu"> <!-- the links inside the menu -->
+        <a href="updates.html">{updates}</a>
+        <a href="playbooks.html">{playbooks}</a>
+        <a href="fcc-archive.html">{fcc archive}</a>
+        <a href="sandbox.html">{sandbox}</a>
+        <a href="projects.html" aria-current="page">{projects}</a>
+      </div>
+    </details>
     <a href="https://blogguerz.wordpress.com" target="_blank" rel="noopener noreferrer">{blogguerz}</a>
   </nav>
   <div class="marquee" aria-hidden="true">
@@ -292,6 +297,6 @@
   </div>
 </footer>
 
-<script src="theme.js"></script>
+<script src="theme.js?v=20261229a"></script>
 </body>
 </html>

@@ -38,3 +38,18 @@
     initTheme();
   }
 })();
+
+/* {lab} menu: closes on Escape or a click anywhere else (the <details> already opens and closes on its own) */
+(function () {                                     // wrapper, so these names don't leak onto the page
+  var lab = document.querySelector('.nav-lab');    // the {lab} menu, if this page has one
+  if (!lab) return;                                // no menu on this page: nothing to do
+  document.addEventListener('keydown', function (e) { // listen for key presses anywhere
+    if (e.key === 'Escape' && lab.open) {          // Escape while the menu is open...
+      lab.open = false;                            // ...closes it
+      lab.querySelector('summary').focus();        // and puts keyboard focus back on {lab}
+    }
+  });
+  document.addEventListener('click', function (e) { // listen for clicks anywhere
+    if (lab.open && !lab.contains(e.target)) lab.open = false; // a click outside the open menu closes it
+  });
+})();

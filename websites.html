@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://guerz.lol/og-banner.png"> <!-- shared-link picture -->
 <meta name="twitter:card" content="summary_large_image"> <!-- big picture preview on X/Bluesky -->
 <link rel="icon" id="favicon" type="image/png" href="favicon-peach.png"> <!-- tab icon; theme.js swaps it at night -->
-<link rel="stylesheet" href="styles.css?v=32"> <!-- bump when styles.css changes so browsers load the newest CSS -->
+<link rel="stylesheet" href="styles.css?v=33"> <!-- bump when styles.css changes so browsers load the newest CSS -->
 <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- open the font connection early -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- same, for the font files -->
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Eczar:wght@400;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet"> <!-- the site's three fonts -->
@@ -40,11 +40,16 @@
     <a href="index.html">{home}</a>
     <a href="websites.html" aria-current="page">{websites}</a>
     <a href="about.html">{about}</a>
-    <a href="updates.html">{updates}</a>
-    <a href="playbooks.html">{playbooks}</a>
-    <a href="fcc-archive.html">{fcc archive}</a>
-    <a href="sandbox.html">{sandbox}</a>
-    <a href="projects.html">{projects}</a>
+    <details class="nav-lab"> <!-- {lab}: the learning pages, tucked into one menu; data-here marks it when you're on one of them -->
+      <summary>{lab}</summary> <!-- the button that opens and closes the menu (works by keyboard with no JavaScript) -->
+      <div class="nav-lab-menu"> <!-- the links inside the menu -->
+        <a href="updates.html">{updates}</a>
+        <a href="playbooks.html">{playbooks}</a>
+        <a href="fcc-archive.html">{fcc archive}</a>
+        <a href="sandbox.html">{sandbox}</a>
+        <a href="projects.html">{projects}</a>
+      </div>
+    </details>
     <a href="https://blogguerz.wordpress.com" target="_blank" rel="noopener noreferrer">{blogguerz}</a>
   </nav>
   <div class="marquee" aria-hidden="true">
@@ -108,6 +113,7 @@
       <!-- the cards, as a list so screen readers announce how many there are -->
       <li class="ws-card">
         <!-- live client site: Dunne Records -->
+        <img class="ws-card-shot" src="assets/sites/dunnerecords.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h3 class="ws-card-name"><a href="https://www.dunnerecords.com/" target="_blank" rel="noopener noreferrer">Dunne Records</a></h3>
         <!-- client name; opens the live site in a new tab -->
         <p class="ws-card-meta"><span>Record label</span><span>Live</span></p>
@@ -126,6 +132,7 @@
       <!-- the cards, as a list so screen readers announce how many there are -->
       <li class="ws-card">
         <!-- client preview: Pearl River Parade -->
+        <img class="ws-card-shot" src="assets/sites/pearlriverparade.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h3 class="ws-card-name"><a href="https://pearlriverparade.guerz.lol/" target="_blank" rel="noopener noreferrer">Pearl River Parade</a></h3>
         <!-- client name; opens the staged preview in a new tab -->
         <p class="ws-card-meta"><span>Parade hub &amp; merch</span><span>Work in progress</span></p>
@@ -148,6 +155,7 @@
       <!-- the cards, as a list so screen readers announce how many there are -->
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/nellys.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://nellys.guerz.lol/" target="_blank" rel="noopener noreferrer">Nelly's Mofongo Restaurant and Bar</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Mofongo restaurant and bar</span><span>New Windsor</span></p>
@@ -157,6 +165,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/garam.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://garam.guerz.lol/" target="_blank" rel="noopener noreferrer">Garam Masala</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Indian restaurant</span><span>Newburgh</span></p>
@@ -166,6 +175,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/gh.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://gh.guerz.lol/" target="_blank" rel="noopener noreferrer">G&amp;H Deli</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Neighborhood deli</span><span>Newburgh</span></p>
@@ -175,6 +185,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/ivanas.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://ivanas.guerz.lol/" target="_blank" rel="noopener noreferrer">Ivana's Cucina</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Italian kitchen</span><span>New Windsor</span></p>
@@ -184,6 +195,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/diner.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://diner.guerz.lol/" target="_blank" rel="noopener noreferrer">New Windsor Family Restaurant</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Family diner</span><span>New Windsor</span></p>
@@ -193,6 +205,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/brickstreet.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://brickstreet.guerz.lol/" target="_blank" rel="noopener noreferrer">Brickstreet Delicatessen</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Deli and sandwich shop</span><span>Newburgh</span></p>
@@ -202,6 +215,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/angels.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://angels.guerz.lol/" target="_blank" rel="noopener noreferrer">Angel's Grocery &amp; Bakery</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Bakery and grocery</span><span>Newburgh</span></p>
@@ -211,6 +225,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/jf.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://jf.guerz.lol/" target="_blank" rel="noopener noreferrer">J&amp;F Pizzeria</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Pizzeria</span><span>Newburgh</span></p>
@@ -220,6 +235,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/amistad.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://amistad.guerz.lol/" target="_blank" rel="noopener noreferrer">La Amistad Bakery</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Bakery</span><span>Newburgh</span></p>
@@ -229,6 +245,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/georges.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://georges.guerz.lol/" target="_blank" rel="noopener noreferrer">George's Deli</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Deli</span><span>New Windsor</span></p>
@@ -247,6 +264,7 @@
       <!-- the cards, as a list so screen readers announce how many there are -->
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/beatriz.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://beatriz.guerz.lol/" target="_blank" rel="noopener noreferrer">Beatriz Unisex Salon</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Unisex hair salon</span><span>Newburgh</span></p>
@@ -256,6 +274,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/margarita.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://margarita.guerz.lol/" target="_blank" rel="noopener noreferrer">Simply Hair by Margarita</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Hair colorist</span><span>New Windsor</span></p>
@@ -265,6 +284,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/kingdom.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://kingdom.guerz.lol/" target="_blank" rel="noopener noreferrer">Hair Kingdom Feliche</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Hair salon</span><span>Newburgh</span></p>
@@ -274,6 +294,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/pich.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://pich.guerz.lol/" target="_blank" rel="noopener noreferrer">Nails By Pich</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Nail salon</span><span>New Windsor</span></p>
@@ -283,6 +304,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/sharp.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://sharp.guerz.lol/" target="_blank" rel="noopener noreferrer">Lookin' Sharp Men's Haircut Lounge</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Men's haircut lounge</span><span>New Windsor</span></p>
@@ -292,6 +314,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/antonios.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://antonios.guerz.lol/" target="_blank" rel="noopener noreferrer">Antonio's Barber Shop</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Barber shop</span><span>New Windsor</span></p>
@@ -301,6 +324,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/andres.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://andres.guerz.lol/" target="_blank" rel="noopener noreferrer">Andre's Dominican Barber Shop</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Dominican barber shop</span><span>New Windsor</span></p>
@@ -310,6 +334,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/beards.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://beards.guerz.lol/" target="_blank" rel="noopener noreferrer">Beards &amp; Shears Barber Shop</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Barber shop</span><span>Newburgh</span></p>
@@ -319,6 +344,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/skincity.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://skincity.guerz.lol/" target="_blank" rel="noopener noreferrer">Skin City Tattoos &amp; Piercing</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Tattoo and piercing studio</span><span>New Windsor</span></p>
@@ -328,6 +354,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/happyfeet.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://happyfeet.guerz.lol/" target="_blank" rel="noopener noreferrer">Happy Feet</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Massage spa</span><span>New Windsor</span></p>
@@ -337,6 +364,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/truiano.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://truiano.guerz.lol/" target="_blank" rel="noopener noreferrer">Matt Truiano</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Neotraditional tattoo artist</span><span>New York, NY</span></p>
@@ -355,6 +383,7 @@
       <!-- the cards, as a list so screen readers announce how many there are -->
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/riffs.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://riffs.guerz.lol/" target="_blank" rel="noopener noreferrer">Riff and Sons Auto Repair</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Auto repair</span><span>Newburgh</span></p>
@@ -364,6 +393,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/mikes.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://mikes.guerz.lol/" target="_blank" rel="noopener noreferrer">Mike's Automobile Repair</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Auto repair</span><span>Newburgh</span></p>
@@ -373,6 +403,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/jimmys.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://jimmys.guerz.lol/" target="_blank" rel="noopener noreferrer">Jimmy's Auto Care</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Auto repair and inspections</span><span>Newburgh</span></p>
@@ -382,6 +413,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/nwauto.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://nwauto.guerz.lol/" target="_blank" rel="noopener noreferrer">New Windsor Auto Repair Center</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Auto repair</span><span>New Windsor</span></p>
@@ -391,6 +423,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/rubins.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://rubins.guerz.lol/" target="_blank" rel="noopener noreferrer">Rubin's Auto Detailing</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Auto detailing</span><span>New Windsor</span></p>
@@ -409,6 +442,7 @@
       <!-- the cards, as a list so screen readers announce how many there are -->
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/apparition.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://apparition.guerz.lol/" target="_blank" rel="noopener noreferrer">Apparition Studios</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Custom printing &amp; fabrication</span><span>New York</span></p>
@@ -418,6 +452,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/rick.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://rick.guerz.lol/" target="_blank" rel="noopener noreferrer">Rick Casey</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Fine art photography &amp; prints</span><span>Hudson Valley</span></p>
@@ -427,6 +462,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
+        <img class="ws-card-shot" src="assets/sites/overdrive.jpg" width="640" height="400" alt="" loading="lazy" decoding="async"> <!-- screenshot of the site; alt is empty because the name below is the link text -->
         <h4 class="ws-card-name"><a href="https://overdrive.guerz.lol/" target="_blank" rel="noopener noreferrer">Overdrive Fitness</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Small group personal training</span><span>Orangeburg</span></p>
@@ -473,6 +509,6 @@
   </div>
 </footer>
 
-<script src="theme.js"></script> <!-- day/night toggle -->
+<script src="theme.js?v=20261229a"></script> <!-- day/night toggle -->
 </body>
 </html>
