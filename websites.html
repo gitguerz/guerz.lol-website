@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://guerz.lol/og-banner.png"> <!-- shared-link picture -->
 <meta name="twitter:card" content="summary_large_image"> <!-- big picture preview on X/Bluesky -->
 <link rel="icon" id="favicon" type="image/png" href="favicon-peach.png"> <!-- tab icon; theme.js swaps it at night -->
-<link rel="stylesheet" href="styles.css?v=28"> <!-- bump when styles.css changes so browsers load the newest CSS -->
+<link rel="stylesheet" href="styles.css?v=32"> <!-- bump when styles.css changes so browsers load the newest CSS -->
 <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- open the font connection early -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- same, for the font files -->
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Eczar:wght@400;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet"> <!-- the site's three fonts -->
@@ -101,21 +101,29 @@
     <p class="ws-contact">Want one? Call or text <a href="tel:+19295256695">(929) 525-6695</a>, or email <a href="mailto:nick@guerz.lol">nick@guerz.lol</a>.</p> <!-- how to reach me: the Google Voice number (taps to call on a phone) and email -->
   </section>
 
-  <section class="ws-group" aria-labelledby="ws-group-clients">
-    <!-- client sites currently staged here before launching on their own domains -->
-    <h2 class="ws-group-title" id="ws-group-clients">Client previews <span class="ws-count">(2)</span></h2>
-    <!-- group heading with how many client previews are staged -->
+  <section class="ws-section" aria-labelledby="ws-section-live">
+    <!-- client sites live on their own verified, approved domains -->
+    <h2 class="ws-section-title" id="ws-section-live">Live Client Sites <span class="ws-count">(1)</span></h2>
     <ul class="ws-grid">
       <!-- the cards, as a list so screen readers announce how many there are -->
       <li class="ws-card">
-        <!-- client preview: Dunne Records -->
-        <h3 class="ws-card-name"><a href="https://dunnerecords.guerz.lol/" target="_blank" rel="noopener noreferrer">Dunne Records</a></h3>
-        <!-- client name; opens the staged preview in a new tab -->
-        <p class="ws-card-meta"><span>Record label</span><span>Coming soon</span></p>
+        <!-- live client site: Dunne Records -->
+        <h3 class="ws-card-name"><a href="https://www.dunnerecords.com/" target="_blank" rel="noopener noreferrer">Dunne Records</a></h3>
+        <!-- client name; opens the live site in a new tab -->
+        <p class="ws-card-meta"><span>Record label</span><span>Live</span></p>
         <!-- what it is, and its current status -->
-        <p class="ws-card-url">dunnerecords.guerz.lol</p>
-        <!-- the staged address shown as text -->
+        <p class="ws-card-url">dunnerecords.com</p>
+        <!-- the domain shown as text -->
       </li>
+    </ul>
+  </section>
+
+  <section class="ws-section" aria-labelledby="ws-section-previews">
+    <!-- client sites currently staged here before launching on their own domains.
+         If a preview link stops working, remove the <a> tag (keep <h3 class="ws-card-name">Client Name</h3> and status in .ws-card-meta) so no broken link is shown. -->
+    <h2 class="ws-section-title" id="ws-section-previews">Client Previews <span class="ws-count">(1)</span></h2>
+    <ul class="ws-grid">
+      <!-- the cards, as a list so screen readers announce how many there are -->
       <li class="ws-card">
         <!-- client preview: Pearl River Parade -->
         <h3 class="ws-card-name"><a href="https://pearlriverparade.guerz.lol/" target="_blank" rel="noopener noreferrer">Pearl River Parade</a></h3>
@@ -128,18 +136,19 @@
     </ul>
   </section>
 
-  <!-- HONEST NOTE: these are concepts, not client sites -->
-  <p class="ws-note">These are concepts: I built each one on my own to show the business what's possible. They aren't the businesses' official websites, and each one says so at the top.</p>
+  <section class="ws-section" aria-labelledby="ws-section-concepts">
+    <h2 class="ws-section-title" id="ws-section-concepts">Concept Sites <span class="ws-count">(30)</span></h2>
+    <p class="ws-note">Independent concepts, not official business websites.</p>
 
-  <section class="ws-group" aria-labelledby="ws-group-1">
+    <section class="ws-group" aria-labelledby="ws-group-1">
     <!-- a group of concept sites by kind of business -->
-    <h2 class="ws-group-title" id="ws-group-1">Food &amp; drink <span class="ws-count">(10)</span></h2>
+    <h3 class="ws-group-title" id="ws-group-1">Food &amp; drink <span class="ws-count">(10)</span></h3>
     <!-- group heading with how many sites are in it -->
     <ul class="ws-grid">
       <!-- the cards, as a list so screen readers announce how many there are -->
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://nellys.guerz.lol/" target="_blank" rel="noopener noreferrer">Nelly's Mofongo Restaurant and Bar</a></h3>
+        <h4 class="ws-card-name"><a href="https://nellys.guerz.lol/" target="_blank" rel="noopener noreferrer">Nelly's Mofongo Restaurant and Bar</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Mofongo restaurant and bar</span><span>New Windsor</span></p>
         <!-- what the business is, and its town -->
@@ -148,7 +157,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://garam.guerz.lol/" target="_blank" rel="noopener noreferrer">Garam Masala</a></h3>
+        <h4 class="ws-card-name"><a href="https://garam.guerz.lol/" target="_blank" rel="noopener noreferrer">Garam Masala</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Indian restaurant</span><span>Newburgh</span></p>
         <!-- what the business is, and its town -->
@@ -157,7 +166,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://gh.guerz.lol/" target="_blank" rel="noopener noreferrer">G&amp;H Deli</a></h3>
+        <h4 class="ws-card-name"><a href="https://gh.guerz.lol/" target="_blank" rel="noopener noreferrer">G&amp;H Deli</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Neighborhood deli</span><span>Newburgh</span></p>
         <!-- what the business is, and its town -->
@@ -166,7 +175,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://ivanas.guerz.lol/" target="_blank" rel="noopener noreferrer">Ivana's Cucina</a></h3>
+        <h4 class="ws-card-name"><a href="https://ivanas.guerz.lol/" target="_blank" rel="noopener noreferrer">Ivana's Cucina</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Italian kitchen</span><span>New Windsor</span></p>
         <!-- what the business is, and its town -->
@@ -175,7 +184,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://diner.guerz.lol/" target="_blank" rel="noopener noreferrer">New Windsor Family Restaurant</a></h3>
+        <h4 class="ws-card-name"><a href="https://diner.guerz.lol/" target="_blank" rel="noopener noreferrer">New Windsor Family Restaurant</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Family diner</span><span>New Windsor</span></p>
         <!-- what the business is, and its town -->
@@ -184,7 +193,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://brickstreet.guerz.lol/" target="_blank" rel="noopener noreferrer">Brickstreet Delicatessen</a></h3>
+        <h4 class="ws-card-name"><a href="https://brickstreet.guerz.lol/" target="_blank" rel="noopener noreferrer">Brickstreet Delicatessen</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Deli and sandwich shop</span><span>Newburgh</span></p>
         <!-- what the business is, and its town -->
@@ -193,7 +202,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://angels.guerz.lol/" target="_blank" rel="noopener noreferrer">Angel's Grocery &amp; Bakery</a></h3>
+        <h4 class="ws-card-name"><a href="https://angels.guerz.lol/" target="_blank" rel="noopener noreferrer">Angel's Grocery &amp; Bakery</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Bakery and grocery</span><span>Newburgh</span></p>
         <!-- what the business is, and its town -->
@@ -202,7 +211,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://jf.guerz.lol/" target="_blank" rel="noopener noreferrer">J&amp;F Pizzeria</a></h3>
+        <h4 class="ws-card-name"><a href="https://jf.guerz.lol/" target="_blank" rel="noopener noreferrer">J&amp;F Pizzeria</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Pizzeria</span><span>Newburgh</span></p>
         <!-- what the business is, and its town -->
@@ -211,7 +220,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://amistad.guerz.lol/" target="_blank" rel="noopener noreferrer">La Amistad Bakery</a></h3>
+        <h4 class="ws-card-name"><a href="https://amistad.guerz.lol/" target="_blank" rel="noopener noreferrer">La Amistad Bakery</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Bakery</span><span>Newburgh</span></p>
         <!-- what the business is, and its town -->
@@ -220,7 +229,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://georges.guerz.lol/" target="_blank" rel="noopener noreferrer">George's Deli</a></h3>
+        <h4 class="ws-card-name"><a href="https://georges.guerz.lol/" target="_blank" rel="noopener noreferrer">George's Deli</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Deli</span><span>New Windsor</span></p>
         <!-- what the business is, and its town -->
@@ -232,13 +241,13 @@
 
   <section class="ws-group" aria-labelledby="ws-group-2">
     <!-- a group of concept sites by kind of business -->
-    <h2 class="ws-group-title" id="ws-group-2">Hair, beauty &amp; body <span class="ws-count">(11)</span></h2>
+    <h3 class="ws-group-title" id="ws-group-2">Hair, beauty &amp; body <span class="ws-count">(11)</span></h3>
     <!-- group heading with how many sites are in it -->
     <ul class="ws-grid">
       <!-- the cards, as a list so screen readers announce how many there are -->
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://beatriz.guerz.lol/" target="_blank" rel="noopener noreferrer">Beatriz Unisex Salon</a></h3>
+        <h4 class="ws-card-name"><a href="https://beatriz.guerz.lol/" target="_blank" rel="noopener noreferrer">Beatriz Unisex Salon</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Unisex hair salon</span><span>Newburgh</span></p>
         <!-- what the business is, and its town -->
@@ -247,7 +256,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://margarita.guerz.lol/" target="_blank" rel="noopener noreferrer">Simply Hair by Margarita</a></h3>
+        <h4 class="ws-card-name"><a href="https://margarita.guerz.lol/" target="_blank" rel="noopener noreferrer">Simply Hair by Margarita</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Hair colorist</span><span>New Windsor</span></p>
         <!-- what the business is, and its town -->
@@ -256,7 +265,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://kingdom.guerz.lol/" target="_blank" rel="noopener noreferrer">Hair Kingdom Feliche</a></h3>
+        <h4 class="ws-card-name"><a href="https://kingdom.guerz.lol/" target="_blank" rel="noopener noreferrer">Hair Kingdom Feliche</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Hair salon</span><span>Newburgh</span></p>
         <!-- what the business is, and its town -->
@@ -265,7 +274,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://pich.guerz.lol/" target="_blank" rel="noopener noreferrer">Nails By Pich</a></h3>
+        <h4 class="ws-card-name"><a href="https://pich.guerz.lol/" target="_blank" rel="noopener noreferrer">Nails By Pich</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Nail salon</span><span>New Windsor</span></p>
         <!-- what the business is, and its town -->
@@ -274,7 +283,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://sharp.guerz.lol/" target="_blank" rel="noopener noreferrer">Lookin' Sharp Men's Haircut Lounge</a></h3>
+        <h4 class="ws-card-name"><a href="https://sharp.guerz.lol/" target="_blank" rel="noopener noreferrer">Lookin' Sharp Men's Haircut Lounge</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Men's haircut lounge</span><span>New Windsor</span></p>
         <!-- what the business is, and its town -->
@@ -283,7 +292,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://antonios.guerz.lol/" target="_blank" rel="noopener noreferrer">Antonio's Barber Shop</a></h3>
+        <h4 class="ws-card-name"><a href="https://antonios.guerz.lol/" target="_blank" rel="noopener noreferrer">Antonio's Barber Shop</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Barber shop</span><span>New Windsor</span></p>
         <!-- what the business is, and its town -->
@@ -292,7 +301,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://andres.guerz.lol/" target="_blank" rel="noopener noreferrer">Andre's Dominican Barber Shop</a></h3>
+        <h4 class="ws-card-name"><a href="https://andres.guerz.lol/" target="_blank" rel="noopener noreferrer">Andre's Dominican Barber Shop</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Dominican barber shop</span><span>New Windsor</span></p>
         <!-- what the business is, and its town -->
@@ -301,7 +310,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://beards.guerz.lol/" target="_blank" rel="noopener noreferrer">Beards &amp; Shears Barber Shop</a></h3>
+        <h4 class="ws-card-name"><a href="https://beards.guerz.lol/" target="_blank" rel="noopener noreferrer">Beards &amp; Shears Barber Shop</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Barber shop</span><span>Newburgh</span></p>
         <!-- what the business is, and its town -->
@@ -310,7 +319,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://skincity.guerz.lol/" target="_blank" rel="noopener noreferrer">Skin City Tattoos &amp; Piercing</a></h3>
+        <h4 class="ws-card-name"><a href="https://skincity.guerz.lol/" target="_blank" rel="noopener noreferrer">Skin City Tattoos &amp; Piercing</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Tattoo and piercing studio</span><span>New Windsor</span></p>
         <!-- what the business is, and its town -->
@@ -319,7 +328,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://happyfeet.guerz.lol/" target="_blank" rel="noopener noreferrer">Happy Feet</a></h3>
+        <h4 class="ws-card-name"><a href="https://happyfeet.guerz.lol/" target="_blank" rel="noopener noreferrer">Happy Feet</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Massage spa</span><span>New Windsor</span></p>
         <!-- what the business is, and its town -->
@@ -328,7 +337,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://truiano.guerz.lol/" target="_blank" rel="noopener noreferrer">Matt Truiano</a></h3>
+        <h4 class="ws-card-name"><a href="https://truiano.guerz.lol/" target="_blank" rel="noopener noreferrer">Matt Truiano</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Neotraditional tattoo artist</span><span>New York, NY</span></p>
         <!-- what the business is, and its town -->
@@ -340,13 +349,13 @@
 
   <section class="ws-group" aria-labelledby="ws-group-3">
     <!-- a group of concept sites by kind of business -->
-    <h2 class="ws-group-title" id="ws-group-3">Auto <span class="ws-count">(6)</span></h2>
+    <h3 class="ws-group-title" id="ws-group-3">Auto <span class="ws-count">(6)</span></h3>
     <!-- group heading with how many sites are in it -->
     <ul class="ws-grid">
       <!-- the cards, as a list so screen readers announce how many there are -->
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://riffs.guerz.lol/" target="_blank" rel="noopener noreferrer">Riff and Sons Auto Repair</a></h3>
+        <h4 class="ws-card-name"><a href="https://riffs.guerz.lol/" target="_blank" rel="noopener noreferrer">Riff and Sons Auto Repair</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Auto repair</span><span>Newburgh</span></p>
         <!-- what the business is, and its town -->
@@ -355,7 +364,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://mikes.guerz.lol/" target="_blank" rel="noopener noreferrer">Mike's Automobile Repair</a></h3>
+        <h4 class="ws-card-name"><a href="https://mikes.guerz.lol/" target="_blank" rel="noopener noreferrer">Mike's Automobile Repair</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Auto repair</span><span>Newburgh</span></p>
         <!-- what the business is, and its town -->
@@ -364,7 +373,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://jimmys.guerz.lol/" target="_blank" rel="noopener noreferrer">Jimmy's Auto Care</a></h3>
+        <h4 class="ws-card-name"><a href="https://jimmys.guerz.lol/" target="_blank" rel="noopener noreferrer">Jimmy's Auto Care</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Auto repair and inspections</span><span>Newburgh</span></p>
         <!-- what the business is, and its town -->
@@ -373,7 +382,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://nwauto.guerz.lol/" target="_blank" rel="noopener noreferrer">New Windsor Auto Repair Center</a></h3>
+        <h4 class="ws-card-name"><a href="https://nwauto.guerz.lol/" target="_blank" rel="noopener noreferrer">New Windsor Auto Repair Center</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Auto repair</span><span>New Windsor</span></p>
         <!-- what the business is, and its town -->
@@ -382,7 +391,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://rubins.guerz.lol/" target="_blank" rel="noopener noreferrer">Rubin's Auto Detailing</a></h3>
+        <h4 class="ws-card-name"><a href="https://rubins.guerz.lol/" target="_blank" rel="noopener noreferrer">Rubin's Auto Detailing</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Auto detailing</span><span>New Windsor</span></p>
         <!-- what the business is, and its town -->
@@ -391,7 +400,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://roccos.guerz.lol/" target="_blank" rel="noopener noreferrer">Johnny Rocco's Auto Repair</a></h3>
+        <h4 class="ws-card-name"><a href="https://roccos.guerz.lol/" target="_blank" rel="noopener noreferrer">Johnny Rocco's Auto Repair</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Auto repair</span><span>Newburgh</span></p>
         <!-- what the business is, and its town -->
@@ -403,13 +412,13 @@
 
   <section class="ws-group" aria-labelledby="ws-group-4">
     <!-- a group of concept sites by kind of business -->
-    <h2 class="ws-group-title" id="ws-group-4">Studios, art &amp; fitness <span class="ws-count">(3)</span></h2>
+    <h3 class="ws-group-title" id="ws-group-4">Studios, art &amp; fitness <span class="ws-count">(3)</span></h3>
     <!-- group heading with how many sites are in it -->
     <ul class="ws-grid">
       <!-- the cards, as a list so screen readers announce how many there are -->
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://apparition.guerz.lol/" target="_blank" rel="noopener noreferrer">Apparition Studios</a></h3>
+        <h4 class="ws-card-name"><a href="https://apparition.guerz.lol/" target="_blank" rel="noopener noreferrer">Apparition Studios</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Custom printing &amp; fabrication</span><span>New York</span></p>
         <!-- what the business is, and its town -->
@@ -418,7 +427,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://rick.guerz.lol/" target="_blank" rel="noopener noreferrer">Rick Casey</a></h3>
+        <h4 class="ws-card-name"><a href="https://rick.guerz.lol/" target="_blank" rel="noopener noreferrer">Rick Casey</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Fine art photography &amp; prints</span><span>Hudson Valley</span></p>
         <!-- what the business is, and its town -->
@@ -427,7 +436,7 @@
       </li>
       <li class="ws-card">
         <!-- one concept site -->
-        <h3 class="ws-card-name"><a href="https://overdrive.guerz.lol/" target="_blank" rel="noopener noreferrer">Overdrive Fitness</a></h3>
+        <h4 class="ws-card-name"><a href="https://overdrive.guerz.lol/" target="_blank" rel="noopener noreferrer">Overdrive Fitness</a></h4>
         <!-- business name; the link opens the live concept in a new tab -->
         <p class="ws-card-meta"><span>Small group personal training</span><span>Orangeburg</span></p>
         <!-- what the business is, and its town -->
@@ -435,6 +444,7 @@
         <!-- the address shown as text, so it's readable when printed or screenshotted -->
       </li>
     </ul>
+    </section>
   </section>
 
 </main>

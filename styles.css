@@ -1308,8 +1308,13 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
 :where(.page-websites) .ws-terms li { margin: 0 0 4px; } /* small gap between points */
 :where(.page-websites) .ws-contact { margin: 12px 0 0; font-weight: 700; } /* the email line */
 
+/* portfolio sections: Live Client Sites, Client Previews, Concept Sites */
+:where(.page-websites) .ws-section { margin: 0 0 36px; } /* space between the three main portfolio sections */
+:where(.page-websites) .ws-section-title { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 2px solid var(--muted); font: 800 28px/1.1 'Big Shoulders Display', sans-serif; text-transform: uppercase; } /* top-level section heading */
+:where(.page-websites) .ws-section > .ws-group:last-child { margin-bottom: 0; } /* no double bottom gap at the end of Concept Sites */
+
 /* honest note */
-:where(.page-websites) .ws-note { margin: 0 0 28px; font: 13px/1.5 'IBM Plex Mono', monospace; color: var(--muted); max-width: 70ch; } /* small mono note under the pricing */
+:where(.page-websites) .ws-note { margin: 0 0 20px; font: 13px/1.5 'IBM Plex Mono', monospace; color: var(--muted); max-width: 70ch; } /* short mono note under section headings */
 
 /* groups of site cards */
 :where(.page-websites) .ws-group { margin: 0 0 32px; } /* space between groups */
@@ -1324,6 +1329,8 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
 :where(.page-websites) .ws-card-meta span + span { color: var(--muted); } /* the town in the softer color */
 :where(.page-websites) .ws-card-url { margin: auto 0 0; font: 500 11px 'IBM Plex Mono', monospace; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; } /* the subdomain, pinned to the bottom, underlined because the whole card is a link */
 :where(.page-websites) .ws-card { position: relative; cursor: pointer; } /* lets the name's link stretch over the whole card */
+:where(.page-websites) .ws-card:not(:has(a)), :where(.page-websites) .ws-card--nolink { cursor: default; } /* status-only card with no active link */
+:where(.page-websites) .ws-card:not(:has(a)) .ws-card-url, :where(.page-websites) .ws-card--nolink .ws-card-url { text-decoration: none; } /* no link underline when there is no clickable link */
 :where(.page-websites) .ws-card-name a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; } /* invisible layer: clicking anywhere on the card opens the site, still one link for keyboards and screen readers */
 :where(.page-websites) .ws-card:has(a:hover) .ws-card-url { color: var(--text); } /* the URL darkens with the hover, so it reads as part of the link */
 
