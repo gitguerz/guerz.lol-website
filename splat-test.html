@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day" class="has-splat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"> <!-- test page: keep it out of Google -->
+<title>Guerz — Websites for Local Shops in Newburgh &amp; New Windsor | guerz.lol</title>
+<meta name="description" content="I build simple, fast websites for local shops and small businesses in the Hudson Valley. $250 one time, and you approve it before it goes live.">
+<link rel="canonical" href="https://guerz.lol/"> <!-- points Google at the real homepage -->
+<meta property="og:title" content="Guerz — Websites for Local Shops in Newburgh &amp; New Windsor | guerz.lol">
+<meta property="og:description" content="I build simple, fast websites for local shops and small businesses in the Hudson Valley. $250 one time, and you approve it before it goes live.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://guerz.lol/">
+<meta property="og:image" content="https://guerz.lol/og-banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guerz — Websites for Local Shops in Newburgh &amp; New Windsor | guerz.lol">
+<meta name="twitter:description" content="I build simple, fast websites for local shops and small businesses in the Hudson Valley. $250 one time, and you approve it before it goes live.">
+<meta name="twitter:image" content="https://guerz.lol/og-banner.png">
+<link rel="icon" id="favicon" type="image/png" href="favicon-peach.png">
+<script src="theme-init.js"></script> <!-- runs before first paint so night visitors never see a day flash -->
+<link rel="stylesheet" href="styles.css?v=39"> <!-- v=25: logo hover underline; v=24: desktop nav becomes the sticky corner box; v=23: {HIRE} gets an ink border, shadow and raise; v=20: {hire} chip in the top bar; v=19: peach {Guerz} card + lavender tags; v=18: link-button--peach for the hire-me box; v=17: lavender nav shadows; v=16: card--snug, link-button (Full Sail orange buttons), centered nav; v=15: squircle corners + raised nav buttons; v=14: card--tight (narrow foundations card); v=13: cache-bust for the shop card classes (.shop-grid, .shop-tile*); v=12 was the guestbook classes, --ok/--err tokens and font import fix -->
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Nicholas Guerzon","alternateName":"Guerz","url":"https://guerz.lol","jobTitle":"Web Developer","sameAs":["https://github.com/gitguerz","https://blog.guerz.lol","https://www.instagram.com/guerz/","https://bsky.app/profile/guerz.bsky.social","https://kolektiva.social/@guerz","https://techhub.social/@Guerz","https://djs.social/@guerz"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"guerz.lol","url":"https://guerz.lol"}
+</script>
+</head>
+<body>
+<canvas class="splat-field" id="splat-field" aria-hidden="true"></canvas> <!-- the soft blobs or dots behind the top of the page -->
+<div class="splat-grid" aria-hidden="true"></div> <!-- the grid lines, held still over the field -->
+<canvas class="splat-burst" id="splat-burst" aria-hidden="true"></canvas> <!-- where the click confetti is drawn -->
+<div class="splat-switch" role="group" aria-label="splat test: pick a look"> <!-- test-only buttons to compare the two looks -->
+  <button type="button" data-splat-mode="blobs">Blobs</button>
+  <button type="button" data-splat-mode="particles">Particles</button>
+</div>
+
+<a class="skip-link" href="#main">skip to main content</a>
+
+<header class="header">
+  <div class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="index.html">{guerz.lol}</a>
+    </div>
+    <div class="topbar-right">
+      <a class="hire-chip" href="websites.html">{HIRE}</a> <!-- hire-chip: peach button on the lavender bar, left of DAY/NIGHT; goes to the Websites by Guerz page -->
+      <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false" aria-label="Pause motion"><span class="motion-icon" aria-hidden="true">&#10074;&#10074;</span><span class="motion-word" aria-hidden="true"> MOTION</span></button> <!-- pauses the drifting particles (WCAG 2.2.2); splat.js keeps the label and state in sync -->
+      <div class="toggle" role="group" aria-label="color theme">
+        <button type="button" data-theme-btn="day" class="is-active">☼ DAY</button>
+        <button type="button" data-theme-btn="night">☾ NIGHT</button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav" aria-label="primary">
+    <a href="index.html" aria-current="page">{home}</a>
+    <a href="websites.html">{websites}</a>
+    <a href="about.html">{about}</a>
+    <details class="nav-lab"> <!-- {lab}: the learning pages, tucked into one menu; data-here marks it when you're on one of them -->
+      <summary>{lab}</summary> <!-- the button that opens and closes the menu (works by keyboard with no JavaScript) -->
+      <div class="nav-lab-menu"> <!-- the links inside the menu -->
+        <a href="updates.html">{updates}</a>
+        <a href="playbooks.html">{playbooks}</a>
+        <a href="fcc-archive.html">{fcc archive}</a>
+        <a href="sandbox.html">{sandbox}</a>
+        <a href="projects.html">{projects}</a>
+      </div>
+    </details>
+    <a href="https://blogguerz.wordpress.com" target="_blank" rel="noopener noreferrer">{blogguerz}</a>
+  </nav>
+  <div class="marquee" aria-hidden="true">
+    <span>☀ welcome to guerz.lol ☾ learning full-stack in public ☀ soft launch era; hard study mode ☾ playbooks, build archive, sandbox, projects ☀ progress, not perfection ☾ view source is a love language ☀</span>
+  </div>
+</header>
+
+<main class="container" id="main" tabindex="-1">
+
+  <!-- userinfo-row stacks the hex on top, then the {Guerz} card under it, both centered, at every screen size -->
+  <div class="userinfo-row">
+    <!-- the hex comes BEFORE the card in the markup, so it sits above it -->
+    <!-- avatar-frame::after paints the sheen; theme.js swaps the img between the peach and lavender hex -->
+    <span class="avatar-frame"><img class="avatar" id="avatar-img" src="favicon-peach.png" alt="guerz avatar"></span>
+
+    <div class="userinfo userinfo--peach"> <!-- userinfo--peach: homepage only, peach card with a lavender shadow (about page keeps the lavender one) -->
+      <div class="userinfo-body">
+        <h1 class="userinfo-name">{Guerz}</h1>
+        <div class="userinfo-tags">
+          <div class="userinfo-tag-row">
+            <span class="userinfo-tag userinfo-tag--dark">I build websites for local shops</span> <!-- what I do, in one line -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== builder: a visitor types a shop name, picks a trade, and a mini website snaps together (builder.js) ===== -->
+  <section class="card card--peach card--bg-lavender card--slim builder" aria-labelledby="builder-title"> <!-- lavender box, peach shadow, right under the {Guerz} card so shop owners see it first -->
+    <h2 class="card-eyebrow card-eyebrow--ink" id="builder-title">your shop, online in 10 seconds</h2> <!-- the label; aria-labelledby points here -->
+    <form class="builder-form" id="builder-form"> <!-- the two choices and the button; builder.js stops it from reloading the page -->
+      <label class="builder-field"> <!-- label wraps the box, so clicking the words focuses it -->
+        <span>Your business name</span> <!-- visible label -->
+        <input type="text" id="builder-name" name="name" maxlength="40" autocomplete="organization" placeholder="Rosa's Bakery"> <!-- capped at 40 letters so the preview never overflows -->
+      </label>
+      <label class="builder-field"> <!-- the trade picker -->
+        <span>What kind of shop?</span> <!-- visible label -->
+        <select id="builder-trade" name="trade"> <!-- each choice gives the preview its own colors, fonts and lines -->
+          <option value="bakery">Bakery</option>
+          <option value="restaurant">Restaurant</option>
+          <option value="barber">Barber shop</option>
+          <option value="salon">Hair or nail salon</option>
+          <option value="auto">Auto repair</option>
+          <option value="tattoo">Tattoo studio</option>
+        </select>
+      </label>
+      <button type="submit" class="link-button link-button--peach builder-go">Build it</button> <!-- raised peach button -->
+    </form>
+    <div class="mini-site" id="mini-site" data-trade="bakery" aria-hidden="true"> <!-- the pretend website; hidden from screen readers because the status line below says what it built -->
+      <div class="mini-bar"><span></span><span></span><span></span><b class="mini-url" id="mini-url">rosasbakery.com</b></div> <!-- a browser bar: three dots and the address -->
+      <div class="mini-body"> <!-- the page inside the browser -->
+        <p class="mini-part mini-name" id="mini-name">Rosa's Bakery</p> <!-- the business name, big -->
+        <p class="mini-part mini-tag" id="mini-tag">Fresh out of the oven, every morning.</p> <!-- a line that fits the trade -->
+        <div class="mini-row"> <!-- hours and map side by side -->
+          <p class="mini-part mini-hours"><b>Open today</b><span id="mini-hours">7 AM – 6 PM</span></p> <!-- sample hours -->
+          <p class="mini-part mini-map"><b>Find us</b><span class="mini-pin"></span></p> <!-- a little map with a pin -->
+        </div>
+        <p class="mini-part mini-reviews"><b>&#9733;&#9733;&#9733;&#9733;&#9733;</b> Your Google reviews, right here</p> <!-- where real reviews would go -->
+        <p class="mini-part mini-call">Call now</p> <!-- the tap-to-call button every shop needs -->
+      </div>
+    </div>
+    <p class="builder-status" id="builder-status" role="status"></p> <!-- tells screen readers what got built, once each time -->
+    <p>That's the idea. The real one is built by hand for your shop: $250, one time, and you approve it before it goes live. Optional $25/mo upkeep if you want me to handle updates.</p> <!-- the pitch -->
+    <p>Call or text <a href="tel:+19295256695">(929) 525-6695</a> or email <a href="mailto:nick@guerz.lol">nick@guerz.lol</a>.</p> <!-- Google Voice number (taps to call on a phone) and email -->
+    <p><a class="link-button link-button--peach" href="websites.html">See 29 real examples →</a></p> <!-- raised button to the full Websites page -->
+  </section>
+
+  <section class="card card--lavender card--bg-peach card--slim"> <!-- peach box, lavender shadow: keeps the peach/lavender alternation going down the page -->
+    <h2 class="card-eyebrow card-eyebrow--ink">latest build</h2>
+    <p><a href="https://frontendmentor.guerz.lol/grid-landing-page/">Grid landing page →</a> My latest Frontend Mentor challenge, built with HTML and CSS.</p> <!-- update this link + name every time a new Frontend Mentor build ships -->
+  </section>
+
+  <!-- ===== latest drop: the Printify pop-up shop (sits under "latest build"; same slim column + same lavender look) ===== -->
+  <section class="card card--peach card--bg-lavender card--slim" aria-labelledby="latest-drop-title"> <!-- section + aria-labelledby: screen readers can jump to it as a named region; lavender box under the peach "latest build" card, so the colors alternate -->
+    <h2 class="card-eyebrow card-eyebrow--ink" id="latest-drop-title">latest drop</h2> <!-- the label; the id is what aria-labelledby points at -->
+    <p><a href="https://shop.guerz.lol" target="_blank" rel="noopener noreferrer">Guerz Shop →</a> Merch for music heads and late-night coders, shipped across the US. New pieces just landed.</p> <!-- same "link → one-line blurb" pattern as latest build; opens in a new tab since it leaves the site -->
+    <ul class="shop-grid"> <!-- a real list of three products (screen readers announce "list, 3 items"); CSS lays it out as a row on wide screens and stacks it on phones -->
+      <li> <!-- product 1 -->
+        <a class="shop-tile" href="https://shop.guerz.lol/product/35298205" target="_blank" rel="noopener noreferrer"> <!-- the whole tile is one link straight to the product page -->
+          <img src="assets/shop/jeepney-sun-floral-tee.jpg" width="600" height="600" alt="" decoding="async"> <!-- alt is empty on purpose: the name below says what it is, so the link isn't read twice; width/height reserve the space so nothing jumps while it loads -->
+          <span class="shop-tile-name">Jeepney Sun Floral Collage <span class="shop-nowrap">T-Shirt</span></span> <!-- visible product name, copied from the shop; the inner span stops "T-Shirt" breaking at its hyphen on narrow screens -->
+        </a>
+      </li>
+      <li> <!-- product 2 -->
+        <a class="shop-tile" href="https://shop.guerz.lol/product/35415247" target="_blank" rel="noopener noreferrer">
+          <img src="assets/shop/jeffran-coding-penguin-crewneck.jpg" width="600" height="600" alt="" decoding="async">
+          <span class="shop-tile-name">Jeffran the Coding Penguin Crewneck Sweatshirt</span>
+        </a>
+      </li>
+      <li> <!-- product 3 -->
+        <a class="shop-tile" href="https://shop.guerz.lol/product/35304248" target="_blank" rel="noopener noreferrer">
+          <img src="assets/shop/sector-g-00-lavender-tee.jpg" width="600" height="600" alt="" decoding="async">
+          <span class="shop-tile-name">Sector G 00 Lavender Graphic <span class="shop-nowrap">T-Shirt</span></span> <!-- same hyphen guard -->
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===== the poem — peach, lavender border (its own box now) ===== -->
+  <div class="card card--lavender card--bg-peach card--hero card--slim card--snug"> <!-- card--slim: shares the 900px centered column; card--snug: shrinks the box to hug the poem -->
+    <!-- the poem, two lines; the <br> starts the second line -->
+    <div class="title-wrap title-wrap--center"><p class="card-title card-title--poem">soft launch era;
+      <br>hard study mode</p></div> <!-- card-title--poem sets the poem size without affecting other titles -->
+  </div> <!-- end of the poem box -->
+
+  <!-- ===== Full Sail + weekly info — lavender, peach border ===== -->
+  <div class="card card--peach card--bg-lavender card--hero card--slim card--snug"> <!-- same 900px centered column; card--snug: shrinks the box to hug its lines -->
+
+      <!-- the Full Sail bar: <br> puts "Month 3 of 27" on its own line; &nbsp; = a space that never breaks, so "Class 3" and "Month 3 of 27" each stay in one piece -->
+    <!-- the two Full Sail links are raised buttons now: link-button = the button look, link-button--fs = the Full Sail burnt orange (styles.css); the old .fs-bar wrapper is gone because each button carries the orange itself -->
+    <h2 class="dayone-head"><a class="link-button link-button--fs" href="https://www.fullsail.edu/" target="_blank" rel="noopener noreferrer">Full Sail University</a>
+      <br><a class="link-button link-button--fs" href="https://www.fullsail.edu/degrees/web-development-bachelor" target="_blank" rel="noopener noreferrer">Web Development B.S.</a></h2>
+    <!-- update weekly -->
+    <!-- the weekly subject; update it weekly along with the bar and dates; same degree-line look, no new CSS -->
+    <!-- degree-line--compact: the smaller 1.7rem version (styles.css); plain .degree-line stays 2rem for updates.html -->
+    <!-- class name and Class/Month lines removed for Xmas Break; put them back when classes resume -->
+    <p class="degree-line degree-line--compact">Xmas Break</p> <!-- PHY week number; update weekly with the dates below (Xmas Break while classes are out) -->
+    <p class="degree-line degree-line--compact">December 21st — January 3rd</p>
+    <!-- removed the empty <p><strong> </strong> line and its leftover &#8288; comment -->
+
+  </div>
+
+  
+  <!-- ===== card two: the welcome blurb + current phase/lane ===== -->
+  <div class="card card--lavender card--bg-peach card--slim"> <!-- peach box, lavender border/shadow; card--slim: shares the 900px centered column -->
+    <div class="card-body">
+      <h2>welcome to <b>GUERZ's</b> corner of the world wide web!</h2>
+      <hr>
+      <p>this is my cyber gravity blanket fort, dedicated to learning in public, and sharing my journey with the world, flaws and all. this is where i log and document my progress towards becoming a <strong>Full-Stack Web Developer</strong>.</p>
+
+      <p>i also build websites for local shops and small businesses. <a href="websites.html">see what i've built →</a></p> <!-- the business side, in the welcome blurb, with a link to the full list -->
+
+      <p>follow along as i navigate both of my self-designed <a href="playbooks.html">Playbooks</a> focused on:</p> 
+      <!-- closed here: an <ol> can't live inside a <p>, and the browser would have split it anyway, leaving an empty <p> below -->
+        <ol>
+          <li><a href="https://freecodecamp.org">freeCodeCamp</a>'s Certified Full-Stack Developer Curriculum, having already attained the <a href="https://www.freecodecamp.org/learn/responsive-web-design-v9/">Responsive Web Design V9 Cert.</a>, and now currently working through the JavaScript section of the <a href="https://www.freecodecamp.org/learn/html-css-javascript/">Web Design with HTML, CSS, and JavaScript Curriculum</a></li> <!-- RWD v9 is now a legacy cert; fCC folded JavaScript into the new combined curriculum -->
+          <li><a href="https://www.fullsail.edu/degrees/web-development-bachelor">Full Sail University Web Development B.S.</a>, all-online classes at an accelerated pace</li>
+        </ol>
+      <hr>
+      <p>what you see throughout this site is mostly representative of what i have accomplished as well as where i am at in my studies and adjacent endeavors.</p>
+      
+      <p>all webpages self-constructed with some assistance by Bonnabelle (name i call Claude), especially to get the <a href="#guerzbook">GuerzBook</a> operable and adding in the builds to <a href="fcc-archive.html">FCC Build Archive</a>, <a href="sandbox.html">Sandbox</a>, & <a href="projects.html">Projects</a>, and also to run WCAG and a11y checks site-wide.</p>
+    </div>
+
+    <div class="row row--lanes"> <!-- one lane now; the row keeps its spacing under the paragraphs -->
+      <div class="lane lane--lavender"> <!-- lavender stripe, so it shows on the peach box -->
+        <div class="card-eyebrow card-eyebrow--ink">current phase</div>
+        <div class="card-body">
+          <ul>
+            <li>Full Sail University: <a href="https://www.fullsail.edu/degrees/web-development-bachelor" target="_blank" rel="noopener noreferrer">Web Development B.S.</a> — Class 3; Month 3 of 27</li> <!-- update weekly with the hero box -->
+            <li>JavaScript section of <a href="https://www.freecodecamp.org/learn/html-css-javascript/">Web Design with HTML, CSS, and JavaScript Curriculum</a></li> <!-- fCC's new combined curriculum -->
+            <li><strong>Support Lanes:</strong> <a href="https://mimo.org/">Mimo</a>, <a href="https://coddy.tech/">Coddy</a>, &amp; <a href="https://learnencode.com/">Encode</a></li> <!-- moved here from the old "current lane" box; fixed the "Coddy." period and the unclosed <ul>/<li> -->
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== timeline: GitHub-style boxes (one square per day, shaded by commits) + the milestone list ===== -->
+  <div class="card card--peach card--slim card--timeline"> <!-- card--slim: shares the 900px centered column; card--timeline scopes the colors below -->
+    <h2 class="card-eyebrow">timeline</h2>
+    <!-- the grid is decorative (aria-hidden); the list under it carries the same story as real text -->
+    <div class="tl-graph" aria-hidden="true">
+      <div class="tl-months">
+      <span class="tl-month tl-month--c1">May</span>
+      <span class="tl-month tl-month--c5">Jun</span>
+      <span class="tl-month tl-month--c9">Jul</span>
+      <span class="tl-month tl-month--c13">Aug</span>
+      <span class="tl-month tl-month--c18">Sep</span>
+      <span class="tl-month tl-month--c22">Oct</span>
+      <span class="tl-month tl-month--c27">Nov</span>
+      </div>
+      <div class="tl-grid">
+      <span class="tl-day tl-day--off"></span>
+      <span class="tl-day tl-day--off"></span>
+      <span class="tl-day tl-day--off"></span>
+      <span class="tl-day tl-day--mark" title="2026-05-06 · milestone"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--mark" title="2026-05-11 · milestone"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l3 tl-day--mark" title="2026-06-10 · 7 commits · milestone"></span>
+      <span class="tl-day tl-day--l2" title="2026-06-11 · 4 commits"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l2" title="2026-07-01 · 5 commits"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l1" title="2026-07-04 · 1 commit"></span>
+      <span class="tl-day tl-day--l2" title="2026-07-05 · 5 commits"></span>
+      <span class="tl-day tl-day--l1" title="2026-07-06 · 1 commit"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l3" title="2026-07-20 · 8 commits"></span>
+      <span class="tl-day tl-day--l1" title="2026-07-21 · 2 commits"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--mark" title="2026-07-25 · milestone"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l2 tl-day--mark" title="2026-07-27 · 3 commits · milestone"></span>
+      <span class="tl-day tl-day--l1" title="2026-07-28 · 2 commits"></span>
+      <span class="tl-day tl-day--l2" title="2026-07-29 · 3 commits"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l1" title="2026-07-31 · 2 commits"></span>
+      <span class="tl-day tl-day--l2" title="2026-08-01 · 3 commits"></span>
+      <span class="tl-day tl-day--l2" title="2026-08-02 · 3 commits"></span>
+      <span class="tl-day tl-day--l1" title="2026-08-03 · 2 commits"></span>
+      <span class="tl-day tl-day--l2 tl-day--mark" title="2026-08-04 · 4 commits · milestone"></span>
+      <span class="tl-day tl-day--l3" title="2026-08-05 · 8 commits"></span>
+      <span class="tl-day tl-day--l4" title="2026-08-06 · 14 commits"></span>
+      <span class="tl-day tl-day--l2" title="2026-08-07 · 3 commits"></span>
+      <span class="tl-day tl-day--l1" title="2026-08-08 · 2 commits"></span>
+      <span class="tl-day tl-day--l1" title="2026-08-09 · 2 commits"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l1" title="2026-08-11 · 1 commit"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l1" title="2026-08-16 · 1 commit"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l1" title="2026-08-19 · 1 commit"></span>
+      <span class="tl-day tl-day--l1" title="2026-08-20 · 2 commits"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l1" title="2026-08-23 · 1 commit"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l1" title="2026-08-29 · 1 commit"></span>
+      <span class="tl-day tl-day--l2" title="2026-08-30 · 5 commits"></span>
+      <span class="tl-day tl-day--l1" title="2026-08-31 · 2 commits"></span>
+      <span class="tl-day tl-day--l1" title="2026-09-01 · 2 commits"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l1" title="2026-09-03 · 1 commit"></span>
+      <span class="tl-day tl-day--l2" title="2026-09-04 · 3 commits"></span>
+      <span class="tl-day tl-day--l2" title="2026-09-05 · 5 commits"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l2" title="2026-09-12 · 4 commits"></span>
+      <span class="tl-day tl-day--l2" title="2026-09-13 · 3 commits"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l1" title="2026-09-16 · 1 commit"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l1" title="2026-09-18 · 2 commits"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--mark" title="2026-09-28 · milestone"></span>
+      <span class="tl-day tl-day--mark" title="2026-09-29 · milestone"></span>
+      <span class="tl-day tl-day--l2" title="2026-09-30 · 3 commits"></span>
+      <span class="tl-day tl-day--l1" title="2026-10-01 · 1 commit"></span>
+      <span class="tl-day tl-day--l2" title="2026-10-02 · 3 commits"></span>
+      <span class="tl-day tl-day--l4" title="2026-10-03 · 19 commits"></span>
+      <span class="tl-day tl-day--l1" title="2026-10-04 · 1 commit"></span>
+      <span class="tl-day tl-day--l1" title="2026-10-05 · 2 commits"></span>
+      <span class="tl-day tl-day--l1" title="2026-10-06 · 2 commits"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l1" title="2026-10-08 · 1 commit"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l2" title="2026-10-11 · 5 commits"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l1" title="2026-10-18 · 1 commit"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l2" title="2026-10-21 · 3 commits"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l1" title="2026-10-23 · 1 commit"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l1 tl-day--mark" title="2026-10-25 · 2 commits · milestone"></span>
+      <span class="tl-day tl-day--l1" title="2026-10-26 · 1 commit"></span>
+      <span class="tl-day tl-day--l1" title="2026-10-27 · 2 commits"></span>
+      <span class="tl-day tl-day--l1 tl-day--mark" title="2026-10-28 · 2 commits · milestone"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l3 tl-day--mark" title="2026-10-30 · 7 commits · milestone"></span>
+      <span class="tl-day tl-day--l2" title="2026-10-31 · 3 commits"></span>
+      <span class="tl-day tl-day--l3" title="2026-11-01 · 7 commits"></span>
+      <span class="tl-day tl-day--l3" title="2026-11-02 · 7 commits"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l3 tl-day--mark" title="2026-11-04 · 6 commits · milestone"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l1" title="2026-11-09 · 1 commit"></span>
+      <span class="tl-day tl-day--l1" title="2026-11-10 · 1 commit"></span>
+      <span class="tl-day tl-day--l1" title="2026-11-11 · 1 commit"></span>
+      <span class="tl-day tl-day--l1" title="2026-11-12 · 1 commit"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l2 tl-day--mark" title="2026-11-15 · 3 commits · milestone"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day"></span>
+      <span class="tl-day tl-day--l1" title="2026-11-22 · 2 commits"></span>
+      <span class="tl-day tl-day--mark" title="2026-11-23 · milestone"></span>
+      </div>
+    </div>
+    <!-- legend: same classes as the real cells, so the swatches can never drift from the grid -->
+    <div class="tl-legend" aria-hidden="true">
+      <span>less</span>
+      <span class="tl-day"></span><span class="tl-day tl-day--l1"></span><span class="tl-day tl-day--l2"></span><span class="tl-day tl-day--l3"></span><span class="tl-day tl-day--l4"></span>
+      <span>more</span>
+      <span class="tl-day tl-day--mark"></span>
+      <span>milestone</span>
+    </div>
+    <p class="tl-note">one box per day, 2026-05-06 to 2026-11-23, shaded by commits to guerz.lol and the builds repo (207 so far).</p>
+    <ol class="tl-list">
+    <li class="tl-item"><time datetime="2026-05-06">2026-05-06</time><span>Started freeCodeCamp.</span></li>
+    <li class="tl-item"><time datetime="2026-05-11">2026-05-11</time><span>First blogguerz post.</span></li>
+    <li class="tl-item"><time datetime="2026-06-10">2026-06-10</time><span>First commit on guerz.lol.</span></li>
+    <li class="tl-item tl-item--cert"><time datetime="2026-07-25">2026-07-25</time><span>Earned the Legacy Responsive Web Design (V8) certification, from its certification projects. <a href="https://www.freecodecamp.org/certification/freecodeguerz/responsive-web-design" target="_blank" rel="noopener noreferrer">verify</a></span></li>
+    <li class="tl-item"><time datetime="2026-07-27">2026-07-27</time><span>First commit to the builds repo.</span></li>
+    <li class="tl-item"><time datetime="2026-08-04">2026-08-04</time><span>Finished the entire freeCodeCamp Responsive Web Design v9 curriculum (first pass).</span></li>
+    <li class="tl-item"><time datetime="2026-09-28">2026-09-28</time><span>Started Full Sail University: <a href="https://www.fullsail.edu/degrees/web-development-bachelor" target="_blank" rel="noopener noreferrer">Web Development B.S.</a></span></li>
+    <li class="tl-item"><time datetime="2026-09-29">2026-09-29</time><span>Accepted to the GitHub Developers Program.</span></li>
+    <li class="tl-item"><time datetime="2026-10-25">2026-10-25</time><span>Received a 99.71 in my first Full Sail class, Creative Presentation.</span></li>
+    <li class="tl-item tl-item--cert"><time datetime="2026-10-28">2026-10-28</time><span>Passed the freeCodeCamp Responsive Web Design v9 certification exam with a 96%. <a href="https://www.freecodecamp.org/certification/freecodeguerz/responsive-web-design-v9" target="_blank" rel="noopener noreferrer">verify</a></span></li>
+    <li class="tl-item"><time datetime="2026-10-30">2026-10-30</time><span>Finished all 20 <a href="fcc-archive.html#legacy-rwd-v8">Legacy V8 builds</a> in the fCC Build Archive.</span></li>
+    <li class="tl-item"><time datetime="2026-11-04">2026-11-04</time><span>Finished all 68 <a href="fcc-archive.html#rwd-archive">Responsive Web Design v9 builds</a> in the fCC Build Archive.</span></li>
+    <li class="tl-item tl-item--cert"><time datetime="2026-11-15">2026-11-15</time><span>Received OpenAI certificates for completing “AI Foundations” and “AI for College Students.”</span></li>
+    <li class="tl-item"><time datetime="2026-11-23">2026-11-23</time><span>Started Physical Science (PHY) at Full Sail, my third class.</span></li>
+    <li class="tl-item"><time datetime="2026-11-28">2026-11-28</time><span>Completed my first <a href="https://frontendmentor.guerz.lol/">Frontend Mentor build</a>.</span></li>
+    <li class="tl-item"><time datetime="2026-11-30">2026-11-30</time><span>Received a 96.52% in my second Full Sail class, Technology in the Entertainment and Media Industries - Online.</span></li>
+    <li class="tl-item"><time datetime="2026-12-22">2026-12-22</time><span>Received a 98.8% in my third Full Sail class, Physical Science.</span></li> <!-- milestone: Physical Science final grade -->
+    <li class="tl-item"><time datetime="2026-12-29">2026-12-29</time><span>Published the website for my first customer: <a href="https://www.dunnerecords.com/" target="_blank" rel="noopener noreferrer">dunnerecords.com</a>.</span></li> <!-- milestone: first paying client site goes live -->
+    </ol>
+  </div>
+
+  <!-- foundations: now a single slim card (the vibes box was cut) -->
+  <!-- card--foundations: lets its line list stretch to fill the card; card--slim: shares the 900px centered column -->
+  <div class="card card--lavender card--bg-peach card--foundations card--hero card--slim card--tight"> <!-- card--hero: the existing "center every line in this card" class (text-align: center), so the title and all three lines center with no new CSS -->
+    <h2 class="card-eyebrow card-eyebrow--ink">foundations</h2>
+    <div class="foundations-list">
+      <p><b>STAY THE COURSE</b> | believe what you put forth.</p>
+      <p><b>SHIP WHAT COUNTS</b> | projects with purpose.</p>
+      <p><strong>LEARN IN PUBLIC</strong> | the pride of process.</p>
+    </div>
+  </div>
+
+  <div class="card card--wine card--slim" id="guerzbook"> <!-- card--slim: shares the 900px centered column -->
+    <h2 class="card-eyebrow">guerzbook</h2>
+    <div class="guestbook-text guestbook-intro">leave a note in the guestbo- errr... guerzbook! ^_^</div>
+    <div id="guerzbook-entries">
+      <div class="guestbook-entry">
+        <div class="guestbook-user">get-up-kid88</div>
+        <div class="guestbook-text">rooting for you, ship the ugly version!!</div>
+        <div class="guestbook-reply">
+          <div class="guestbook-reply-user">↳ guerz</div>
+          <div class="guestbook-reply-text">that's the plan lol, ugly &gt; invisible</div>
+        </div>
+      </div>
+    </div>
+    <form class="guestbook-form guestbook-form--wrap" id="guerzbook-form">
+      <div class="field field--name">
+        <label class="field-label" for="gb-name">name (required)</label>
+        <input class="input" id="gb-name" name="name" required autocomplete="name">
+      </div>
+      <div class="field field--email">
+        <label class="field-label" for="gb-email">email (required · never shown)</label>
+        <input class="input" id="gb-email" name="email" type="email" required autocomplete="email">
+      </div>
+      <div class="field field--message">
+        <label class="field-label" for="gb-message">your note (required)</label>
+        <input class="input" id="gb-message" name="message" required>
+      </div>
+      <button class="button" type="submit">sign</button>
+    </form>
+    <div class="form-status" id="gb-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <div class="footer-copy">© guerz.lol<br>no cookies, just cache</div>
+      <ul class="footer-social" aria-label="social">
+        <li><a href="https://github.com/gitguerz" target="_blank" rel="noopener noreferrer">gitguerz</a></li>
+        <li><a href="https://twitch.tv/guerz" target="_blank" rel="noopener noreferrer">ttv/guerz</a></li>
+      </ul>
+    </div>
+    <nav class="footer-nav" aria-label="footer">
+      <a href="index.html">{home}</a>
+      <a href="websites.html">{websites}</a>
+      <a href="about.html">{about}</a>
+      <a href="updates.html">{updates}</a>
+      <a href="playbooks.html">{playbooks}</a>
+      <a href="fcc-archive.html">{fcc archive}</a>
+      <a href="sandbox.html">{sandbox}</a>
+      <a href="projects.html">{projects}</a>
+      <a href="https://blogguerz.wordpress.com" target="_blank" rel="noopener noreferrer">{blogguerz}</a>
+    </nav>
+    <div class="footer-note">best viewed at<br>any resolution</div>
+  </div>
+  <!-- penguin sign-off: centered under the footer row (styles.css → FOOTER PENGUIN) -->
+  <div class="footer-mascot">
+    <!-- fixed-height box, so the tagline doesn't jump when the penguins swap -->
+    <div class="footer-penguin-box">
+      <!-- day penguin; styles.css hides it in night mode, and display:none also hides it from screen readers -->
+      <img class="footer-penguin footer-penguin--day" src="assets/brand/guerz-penguin-light.svg" width="30" height="45" alt="Pixel-art penguin">
+      <!-- night penguin with the gray outline; hidden in day mode the same way, so only one is ever announced -->
+      <img class="footer-penguin footer-penguin--night" src="assets/brand/guerz-penguin-darksafe.svg" width="54" height="54" alt="Pixel-art penguin">
+    </div>
+    <!-- tagline is real text, not part of the image, so it flips color with the theme and can be read aloud -->
+    <p class="footer-tagline">it's pronounced: “guerz”</p>
+  </div>
+</footer>
+
+<script src="theme.js?v=20261229a"></script>
+<script src="builder.js?v=20261229a"></script>
+<script src="splat.js?v=20261229e"></script> <!-- the field and the click burst --> <!-- the "your shop, online in 10 seconds" preview -->
+<script src="guerzbook.js"></script>
+</body>
+</html>

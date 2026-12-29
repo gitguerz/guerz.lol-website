@@ -1560,8 +1560,8 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
   transition: transform .12s ease, box-shadow .12s ease; /* same raise motion (reduced motion shortens it) */
 }
 .nav-lab > summary::-webkit-details-marker { display: none; } /* hides the default triangle (Safari and Chrome) */
-.nav-lab > summary::after { content: " \25BE"; }   /* a small down arrow says it opens */
-.nav-lab[open] > summary::after { content: " \25B4"; } /* the arrow flips up while it's open */
+.nav-lab > summary::after { content: " \25B8"; }   /* a small right arrow while closed: "there's more this way" */
+.nav-lab[open] > summary::after { content: " \25BE"; } /* points down while open, like most menus */
 .nav-lab > summary:hover,                          /* mouse over... */
 .nav-lab > summary:focus-visible {                 /* ...or keyboard focus */
   transform: translate(-2px, -2px);                /* lifts like the other buttons */
@@ -1664,3 +1664,53 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
 .mini-bar span:nth-child(3), .mini-url { background: #fdf0e4; } /* cream dot and cream address pill */
 .mini-url { color: #3a2b22; }                      /* dark address text */
 .mini-site { border-color: #3a2b22; box-shadow: 6px 6px 0 #3a2b22; } /* border and shadow stay dark brown */
+
+/* ===== SPLAT TEST (Dec 29 2026, splat-test.html only): soft field behind the top, still grid on top, click burst =====
+   Negative z-index puts both layers above the page background but under every card, with no changes to the cards. */
+.has-splat { background-image: none; }             /* the page's own grid steps aside so the still grid can sit over the field */
+.splat-field {                                     /* the canvas the blobs or dots are drawn on */
+  position: fixed; inset: 0;                       /* pinned to the screen: the particles stay put and keep playing while the page scrolls */
+  width: 100%; height: 100%;                       /* the whole screen */
+  z-index: -2;                                     /* under the grid and every card */
+  pointer-events: none;                            /* clicks go straight through it */
+}
+.splat-grid {                                      /* the grid lines, held still while the page scrolls */
+  position: fixed; inset: 0;                       /* covers the whole screen and never moves */
+  z-index: -1;                                     /* over the field, under the cards */
+  pointer-events: none;                            /* clicks pass through */
+  background-image:                                /* the same two layers of lines as the site's normal grid */
+    linear-gradient(var(--grid-line) 2px, transparent 2px),
+    linear-gradient(90deg, var(--grid-line) 2px, transparent 2px);
+  background-size: 40px 40px;                      /* same 40px squares */
+}
+.splat-burst {                                     /* the canvas the click confetti is drawn on */
+  position: fixed; inset: 0;                       /* the whole screen, wherever you've scrolled */
+  width: 100%; height: 100%;                       /* fills it */
+  z-index: 60;                                     /* over the cards, so the pieces show on top */
+  pointer-events: none;                            /* never blocks a click */
+}
+.splat-switch {                                    /* the Blobs / Particles test buttons */
+  position: fixed; right: 16px; bottom: 16px;      /* bottom-right corner, clear of the corner nav */
+  z-index: 50;                                     /* above the cards */
+  display: flex; gap: 8px;                         /* side by side */
+  padding: 8px; background: var(--lavender);       /* a small lavender box */
+  border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--peach); /* the site's border and shadow */
+}
+.splat-switch button {                             /* one test button */
+  min-height: 36px; padding: 4px 12px;             /* easy to tap */
+  font: 700 14px 'IBM Plex Mono', monospace;       /* the site's mono */
+  color: var(--ink); background: #fdf0e4;          /* dark text on cream, both themes */
+  border: 2px solid var(--ink); cursor: pointer;   /* bordered, clickable */
+}
+.splat-switch button[aria-pressed="true"] { background: var(--peach); } /* the look that's on is peach */
+
+.motion-toggle {                                   /* the Pause motion button, left of DAY/NIGHT */
+  padding: 4px 8px; min-height: 24px;              /* same size as the DAY/NIGHT buttons */
+  font: 700 11px 'IBM Plex Mono', monospace;       /* same small mono */
+  color: var(--ink); background: #fdf0e4;          /* dark text on cream in both themes */
+  border: 2px solid var(--ink); cursor: pointer;   /* bordered, clickable */
+  margin-right: 8px;                               /* a little room before DAY/NIGHT */
+}
+.motion-toggle[aria-pressed="true"] { background: var(--peach); } /* peach while paused, so the state is obvious */
+@media (max-width: 480px) { .motion-word { display: none; } } /* small phones: just the pause icon, so the logo keeps its room (the button's aria-label still says "Pause motion") */
+@media (max-width: 380px) { .motion-toggle { margin-right: 4px; padding: 4px 6px; } .topbar-left { padding-left: 12px; padding-right: 6px; } .brand { font-size: 15px; letter-spacing: .02em; } } /* 360px Androids: trims the pause button and the logo bar edge and shrinks the logo a touch so {GUERZ.LOL} fits */
