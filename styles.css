@@ -2,7 +2,59 @@
    LiveJournal-inspired system: peach (#F4AD7D) + lavender (#b3a8cc)
    Fonts: Recursive (display/titles/eyebrows), Space Grotesk (body), IBM Plex Mono (labels/mono) */
 
-/* fonts now load from a <link> in each page's <head> (faster: no waiting for this file first). Big Shoulders Display + Eczar load only on websites.html and projects.html, the two pages that use them */
+/* ===== FONTS: self-hosted in /fonts (all SIL Open Font License, licenses sit next to the files) =====
+   Served from guerz.lol itself, so there's no extra trip to Google before text can show.
+   A font only downloads when something on the page uses it: Big Shoulders Display and Eczar
+   stay on /websites, /projects and the builder's restaurant/auto looks, and Platypi only loads where the {Guerz} name or a Platypi heading shows. Latin letters only. */
+@font-face {                                                   /* Recursive: logo, headings, nav */
+  font-family: 'Recursive';                                    /* the name the rest of this file asks for */
+  src: url('fonts/recursive.woff2') format('woff2');           /* one variable file covers every weight */
+  font-weight: 300 1000;                                       /* the weights that file can draw */
+  font-style: normal;                                          /* upright only */
+  font-display: swap;                                          /* show text in a fallback font at once, swap when it arrives */
+}
+@font-face {                                                   /* Space Grotesk: body text, links, buttons */
+  font-family: 'Space Grotesk';
+  src: url('fonts/space-grotesk.woff2') format('woff2');       /* variable file */
+  font-weight: 300 700;                                        /* its full range */
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {                                                   /* IBM Plex Mono medium: labels, tags, footer */
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/ibm-plex-mono-500.woff2') format('woff2');   /* Plex Mono isn't variable: one file per weight */
+  font-weight: 400 500;                                        /* regular text and 500 both use the medium file */
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {                                                   /* IBM Plex Mono bold */
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/ibm-plex-mono-700.woff2') format('woff2');
+  font-weight: 600 900;                                        /* anything bold uses the 700 file */
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {                                                   /* Platypi: the {Guerz} name, playbook card names, the builder's bakery + salon looks */
+  font-family: 'Platypi';
+  src: url('fonts/platypi.woff2') format('woff2');             /* variable file, upright only */
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {                                                   /* Big Shoulders Display: /websites + /projects titles */
+  font-family: 'Big Shoulders Display';
+  src: url('fonts/big-shoulders-display.woff2') format('woff2'); /* variable file */
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {                                                   /* Eczar: /websites + /projects body text */
+  font-family: 'Eczar';
+  src: url('fonts/eczar.woff2') format('woff2');               /* variable file */
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --peach: #F4AD7D;
@@ -294,12 +346,12 @@ img { max-width: 100%; display: block; }
   align-items: center; text-align: center; /* was unset/left before — this is what actually centers "Guerz" and the badges, on every screen size, not just an artifact of the flanking hexes */
 }
 .userinfo-name {
-  font-family: 'Platypi', serif; font-weight: 800; line-height: 1.08;
+  font-family: 'Platypi', serif; font-weight: 800; line-height: 1.08; /* Platypi on purpose: it pairs with the {g} hex favicon right above it */
   /* clamp(MIN, PREFERRED, MAX) — the old value was clamp(84px, 80vw, 69px),
      where min (84px) was larger than max (69px), so it could only ever resolve
      to 84px at every screen size. now it actually scales down on narrow phones. */
   font-size: clamp(56px, 16vw, 128px); /* the biggest text on index + about: 56px floor on tiny phones, grows with the screen, caps at 128px (hero titles cap at 72px) */
-  margin-top: -15px;
+  margin-top: -15px;               /* cancels Platypi's tall built-in top space so the name sits snug in the card */
   margin-bottom: 8px; /* was `margin-bottom:` with no value — a parse error the browser dropped */
 }
 .userinfo-tags { display: flex; flex-direction: column; gap: 8px; align-items: center; }
@@ -422,6 +474,7 @@ img { max-width: 100%; display: block; }
 .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .badge { font: 700 11px 'IBM Plex Mono', monospace; padding: 3px 8px; color: var(--ink); }
 .badge--peach { background: var(--peach); }
+.badge--cream { background: #fdf0e4; } /* cream chip for badges sitting on a peach card (playbook roadmaps); fixed color so ink text keeps its contrast at night */
 .badge--lavender { background: var(--lavender); }
 
 .phase-header { border: none; padding: 12px 16px; }
@@ -466,7 +519,7 @@ img { max-width: 100%; display: block; }
   text-transform: uppercase; letter-spacing: -.02em; color: var(--ink);
   min-width: 0; overflow-wrap: anywhere;
 }
-.section-count { margin-left: auto; font: 700 11.5px 'IBM Plex Mono', monospace; color: var(--ink); opacity: .75; white-space: normal; text-align: right; }
+.section-count { margin-left: auto; font: 700 11.5px 'IBM Plex Mono', monospace; color: var(--ink); white-space: normal; text-align: right; } /* full-strength ink: the old opacity .75 dropped it below 4.5:1 contrast */
 .section-body { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
 
 .project-box {
@@ -561,7 +614,7 @@ img { max-width: 100%; display: block; }
   font: 900 17px 'Recursive', sans-serif; text-transform: uppercase; letter-spacing: -.01em; color: var(--ink);
 }
 .module-count {
-  margin-left: auto; font: 700 9px 'IBM Plex Mono', monospace; color: var(--ink); opacity: .7;
+  margin-left: auto; font: 700 9px 'IBM Plex Mono', monospace; color: var(--ink); /* full-strength ink: the old opacity .7 failed contrast on peach */
   text-transform: uppercase; letter-spacing: .06em;
 }
 .archive-row {
@@ -1381,7 +1434,7 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
   margin: 0;                                       /* figures come with a default margin; drop it */
   aspect-ratio: 4 / 3;                             /* screen-ish shape */
   min-height: 300px;                               /* tall enough for all 8 links */
-  background: var(--paper2);                       /* cream, a stand-in for the page background */
+  background: #fdf0e4;                             /* fixed cream: this is a picture of a day page, so it stays day at night (the ink links need it for contrast) */
   box-shadow: 6px 6px 0 var(--peach);              /* matches the site's offset shadows */
   border: 2px solid var(--ink);                    /* outlines the mini screen so the cream reads as a screen */
 }
@@ -1541,7 +1594,7 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
 }
 .fs-hex { width: 120px; height: auto; display: block; } /* the peach hex */
 .fs-name { margin: 0; font: 800 clamp(48px, 8vw, 88px)/1 'Platypi', serif; color: var(--ink); } /* big {Guerz} */
-.fs-tag { margin: 0; padding: 6px 14px; background: var(--soft-black); color: var(--paper2); font: 500 16px 'Space Grotesk', sans-serif; } /* dark chip, like the homepage tag */
+.fs-tag { margin: 0; padding: 6px 14px; background: var(--soft-black); color: #fdf0e4; /* fixed cream text: --paper2 turns dark at night */ font: 500 16px 'Space Grotesk', sans-serif; } /* dark chip, like the homepage tag */
 @media (prefers-reduced-motion: reduce) { .fs-shape { animation: none; } } /* motion off: every shape holds still */
 
 /* ===== {lab} MENU (Dec 29 2026): updates, playbooks, fcc archive, sandbox and projects live in one menu =====
