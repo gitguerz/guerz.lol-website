@@ -17,7 +17,10 @@
 <meta name="twitter:image" content="https://guerz.lol/og-banner.png?v=20261229">
 <link rel="icon" id="favicon" type="image/png" href="favicon-peach.png">
 <script src="theme-init.js"></script> <!-- runs before first paint so night visitors never see a day flash -->
-<link rel="stylesheet" href="styles.css?v=43"> <!-- v=25: logo hover underline; v=24: desktop nav becomes the sticky corner box; v=23: {HIRE} gets an ink border, shadow and raise; v=20: {hire} chip in the top bar; v=19: peach {Guerz} card + lavender tags; v=18: link-button--peach for the hire-me box; v=17: lavender nav shadows; v=16: card--snug, link-button (Full Sail orange buttons), centered nav; v=15: squircle corners + raised nav buttons; v=14: card--tight (narrow foundations card); v=13: cache-bust for the shop card classes (.shop-grid, .shop-tile*); v=12 was the guestbook classes, --ok/--err tokens and font import fix -->
+<link rel="preconnect" href="https://fonts.googleapis.com"> <!-- open the Google Fonts connection early, before the CSS asks for it -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- same, for the server the font files themselves come from -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Recursive:wght@300..1000&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;700&family=Platypi:ital,wght@0,300..800;1,300..800&display=swap"> <!-- the site's four fonts, loaded straight from the page (was an @import inside styles.css, which made the browser wait for styles.css first) -->
+<link rel="stylesheet" href="styles.css?v=44"> <!-- v=25: logo hover underline; v=24: desktop nav becomes the sticky corner box; v=23: {HIRE} gets an ink border, shadow and raise; v=20: {hire} chip in the top bar; v=19: peach {Guerz} card + lavender tags; v=18: link-button--peach for the hire-me box; v=17: lavender nav shadows; v=16: card--snug, link-button (Full Sail orange buttons), centered nav; v=15: squircle corners + raised nav buttons; v=14: card--tight (narrow foundations card); v=13: cache-bust for the shop card classes (.shop-grid, .shop-tile*); v=12 was the guestbook classes, --ok/--err tokens and font import fix -->
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Nicholas Guerzon","alternateName":"Guerz","url":"https://guerz.lol","jobTitle":"Web Developer","sameAs":["https://github.com/gitguerz","https://blog.guerz.lol","https://www.instagram.com/guerz/","https://bsky.app/profile/guerz.bsky.social","https://kolektiva.social/@guerz","https://techhub.social/@Guerz","https://djs.social/@guerz"]}
@@ -558,7 +561,7 @@
 </footer>
 
 <script src="theme.js?v=20261229a"></script>
-<script src="splat.js?v=20261229f"></script> <!-- the particle field and the click burst -->
+<script src="splat.js?v=20261229g"></script> <!-- the particle field and the click burst -->
 <script src="builder.js?v=20261229a"></script> <!-- the "your shop, online in 10 seconds" preview -->
 <script src="guerzbook.js"></script>
 </body>

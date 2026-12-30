@@ -2,7 +2,7 @@
    LiveJournal-inspired system: peach (#F4AD7D) + lavender (#b3a8cc)
    Fonts: Recursive (display/titles/eyebrows), Space Grotesk (body), IBM Plex Mono (labels/mono) */
 
-@import url('https://fonts.googleapis.com/css2?family=Recursive:wght@300..1000&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;700&family=Platypi:ital,wght@0,300..800;1,300..800&family=Big+Shoulders+Display:wght@800&family=Eczar:wght@400..800&display=swap'); /* only families the CSS uses; Big Shoulders Display + Eczar were used but never loaded */
+/* fonts now load from a <link> in each page's <head> (faster: no waiting for this file first). Big Shoulders Display + Eczar load only on websites.html and projects.html, the two pages that use them */
 
 :root {
   --peach: #F4AD7D;

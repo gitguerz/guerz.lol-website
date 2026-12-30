@@ -16,7 +16,10 @@
 <meta name="twitter:description" content="27 months, 120 credit hours, six Project &amp; Portfolio checkpoints.">
 <meta name="twitter:image" content="https://guerz.lol/og-banner.png?v=20261229">
 <link rel="icon" id="favicon" type="image/png" href="../favicon-peach.png">
-<link rel="stylesheet" href="../styles.css?v=43"> <!-- v=25 matches the homepage, so browsers load the newest CSS (logo hover, corner nav, {HIRE}) -->
+<link rel="preconnect" href="https://fonts.googleapis.com"> <!-- open the Google Fonts connection early, before the CSS asks for it -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- same, for the server the font files themselves come from -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Recursive:wght@300..1000&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;700&family=Platypi:ital,wght@0,300..800;1,300..800&display=swap"> <!-- the site's four fonts, loaded straight from the page (was an @import inside styles.css, which made the browser wait for styles.css first) -->
+<link rel="stylesheet" href="../styles.css?v=44"> <!-- v=25 matches the homepage, so browsers load the newest CSS (logo hover, corner nav, {HIRE}) -->
 <!-- Breadcrumb page URLs use the same clean addresses as the canonical and sitemap. -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://guerz.lol/"},{"@type":"ListItem","position":2,"name":"Full Sail Playbook","item":"https://guerz.lol/playbooks/fullsail-playbook"}]}
@@ -434,6 +437,6 @@
 </footer>
 
 <script src="../theme.js?v=20261229a"></script>
-<script src="../splat.js?v=20261229f"></script> <!-- the particle field and the click burst -->
+<script src="../splat.js?v=20261229g"></script> <!-- the particle field and the click burst -->
 </body>
 </html>

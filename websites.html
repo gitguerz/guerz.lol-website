@@ -13,10 +13,10 @@
 <meta property="og:image" content="https://guerz.lol/og-banner.png?v=20261229"> <!-- shared-link picture -->
 <meta name="twitter:card" content="summary_large_image"> <!-- big picture preview on X/Bluesky -->
 <link rel="icon" id="favicon" type="image/png" href="favicon-peach.png"> <!-- tab icon; theme.js swaps it at night -->
-<link rel="stylesheet" href="styles.css?v=43"> <!-- bump when styles.css changes so browsers load the newest CSS -->
-<link rel="preconnect" href="https://fonts.googleapis.com"> <!-- open the font connection early -->
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- same, for the font files -->
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Eczar:wght@400;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet"> <!-- the site's three fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com"> <!-- open the Google Fonts connection early, before the CSS asks for it -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- same, for the server the font files themselves come from -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Recursive:wght@300..1000&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500;700&family=Platypi:ital,wght@0,300..800;1,300..800&family=Big+Shoulders+Display:wght@700;800&family=Eczar:wght@400;600;700&display=swap"> <!-- the site's four fonts plus this page's Big Shoulders Display and Eczar, in one request, loaded straight from the page (was an @import inside styles.css, which made the browser wait for styles.css first) -->
+<link rel="stylesheet" href="styles.css?v=44"> <!-- bump when styles.css changes so browsers load the newest CSS -->
 </head>
 <!-- page-websites scopes this page's rules in styles.css (PAGE: websites.html) so they never touch other pages -->
 <body class="page-websites">
@@ -541,6 +541,6 @@
 </footer>
 
 <script src="theme.js?v=20261229a"></script>
-<script src="splat.js?v=20261229f"></script> <!-- the particle field and the click burst --> <!-- day/night toggle -->
+<script src="splat.js?v=20261229g"></script> <!-- the particle field and the click burst --> <!-- day/night toggle -->
 </body>
 </html>
