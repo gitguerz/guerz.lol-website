@@ -1665,7 +1665,7 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
 .mini-url { color: #3a2b22; }                      /* dark address text */
 .mini-site { border-color: #3a2b22; box-shadow: 6px 6px 0 #3a2b22; } /* border and shadow stay dark brown */
 
-/* ===== SPLAT TEST (Dec 29 2026, splat-test.html only): soft field behind the top, still grid on top, click burst =====
+/* ===== PARTICLE FIELD (Dec 29 2026, every page): drifting particles pinned to the screen, still grid on top, click burst =====
    Negative z-index puts both layers above the page background but under every card, with no changes to the cards. */
 .has-splat { background-image: none; }             /* the page's own grid steps aside so the still grid can sit over the field */
 .splat-field {                                     /* the canvas the blobs or dots are drawn on */
@@ -1689,20 +1689,6 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
   z-index: 60;                                     /* over the cards, so the pieces show on top */
   pointer-events: none;                            /* never blocks a click */
 }
-.splat-switch {                                    /* the Blobs / Particles test buttons */
-  position: fixed; right: 16px; bottom: 16px;      /* bottom-right corner, clear of the corner nav */
-  z-index: 50;                                     /* above the cards */
-  display: flex; gap: 8px;                         /* side by side */
-  padding: 8px; background: var(--lavender);       /* a small lavender box */
-  border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--peach); /* the site's border and shadow */
-}
-.splat-switch button {                             /* one test button */
-  min-height: 36px; padding: 4px 12px;             /* easy to tap */
-  font: 700 14px 'IBM Plex Mono', monospace;       /* the site's mono */
-  color: var(--ink); background: #fdf0e4;          /* dark text on cream, both themes */
-  border: 2px solid var(--ink); cursor: pointer;   /* bordered, clickable */
-}
-.splat-switch button[aria-pressed="true"] { background: var(--peach); } /* the look that's on is peach */
 
 .motion-toggle {                                   /* the Pause motion button, left of DAY/NIGHT */
   padding: 4px 8px; min-height: 24px;              /* same size as the DAY/NIGHT buttons */

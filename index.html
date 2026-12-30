@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="day">
+<html lang="en" data-theme="day" class="has-splat"> <!-- has-splat: hands the grid to the still grid layer over the particles -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://guerz.lol/og-banner.png">
 <link rel="icon" id="favicon" type="image/png" href="favicon-peach.png">
 <script src="theme-init.js"></script> <!-- runs before first paint so night visitors never see a day flash -->
-<link rel="stylesheet" href="styles.css?v=39"> <!-- v=25: logo hover underline; v=24: desktop nav becomes the sticky corner box; v=23: {HIRE} gets an ink border, shadow and raise; v=20: {hire} chip in the top bar; v=19: peach {Guerz} card + lavender tags; v=18: link-button--peach for the hire-me box; v=17: lavender nav shadows; v=16: card--snug, link-button (Full Sail orange buttons), centered nav; v=15: squircle corners + raised nav buttons; v=14: card--tight (narrow foundations card); v=13: cache-bust for the shop card classes (.shop-grid, .shop-tile*); v=12 was the guestbook classes, --ok/--err tokens and font import fix -->
+<link rel="stylesheet" href="styles.css?v=40"> <!-- v=25: logo hover underline; v=24: desktop nav becomes the sticky corner box; v=23: {HIRE} gets an ink border, shadow and raise; v=20: {hire} chip in the top bar; v=19: peach {Guerz} card + lavender tags; v=18: link-button--peach for the hire-me box; v=17: lavender nav shadows; v=16: card--snug, link-button (Full Sail orange buttons), centered nav; v=15: squircle corners + raised nav buttons; v=14: card--tight (narrow foundations card); v=13: cache-bust for the shop card classes (.shop-grid, .shop-tile*); v=12 was the guestbook classes, --ok/--err tokens and font import fix -->
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Nicholas Guerzon","alternateName":"Guerz","url":"https://guerz.lol","jobTitle":"Web Developer","sameAs":["https://github.com/gitguerz","https://blog.guerz.lol","https://www.instagram.com/guerz/","https://bsky.app/profile/guerz.bsky.social","https://kolektiva.social/@guerz","https://techhub.social/@Guerz","https://djs.social/@guerz"]}
@@ -27,6 +27,9 @@
 </script>
 </head>
 <body>
+<canvas class="splat-field" id="splat-field" aria-hidden="true"></canvas> <!-- the drifting particles, pinned to the screen (splat.js) -->
+<div class="splat-grid" aria-hidden="true"></div> <!-- the grid lines, held still over the particles -->
+<canvas class="splat-burst" id="splat-burst" aria-hidden="true"></canvas> <!-- where the click bursts are drawn -->
 
 <a class="skip-link" href="#main">skip to main content</a>
 
@@ -37,6 +40,7 @@
     </div>
     <div class="topbar-right">
       <a class="hire-chip" href="websites.html">{HIRE}</a> <!-- hire-chip: peach button on the lavender bar, left of DAY/NIGHT; goes to the Websites by Guerz page -->
+      <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false" aria-label="Pause motion"><span class="motion-icon" aria-hidden="true">&#10074;&#10074;</span><span class="motion-word" aria-hidden="true"> MOTION</span></button> <!-- pauses the particles (WCAG 2.2.2); splat.js keeps its state -->
       <div class="toggle" role="group" aria-label="color theme">
         <button type="button" data-theme-btn="day" class="is-active">☼ DAY</button>
         <button type="button" data-theme-btn="night">☾ NIGHT</button>
@@ -550,6 +554,7 @@
 </footer>
 
 <script src="theme.js?v=20261229a"></script>
+<script src="splat.js?v=20261229f"></script> <!-- the particle field and the click burst -->
 <script src="builder.js?v=20261229a"></script> <!-- the "your shop, online in 10 seconds" preview -->
 <script src="guerzbook.js"></script>
 </body>

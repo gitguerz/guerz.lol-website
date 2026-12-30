@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="day">
+<html lang="en" data-theme="day" class="has-splat"> <!-- has-splat: hands the grid to the still grid layer over the particles -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,13 +16,16 @@
 <meta name="twitter:description" content="A web developer in training: Full Sail University Web Development B.S. student, working through all six freeCodeCamp certifications in public.">
 <meta name="twitter:image" content="https://guerz.lol/og-banner.png">
 <link rel="icon" id="favicon" type="image/png" href="favicon-peach.png">
-<link rel="stylesheet" href="styles.css?v=39"> <!-- v=25 matches the homepage, so browsers load the newest CSS (logo hover, corner nav, {HIRE}) -->
+<link rel="stylesheet" href="styles.css?v=40"> <!-- v=25 matches the homepage, so browsers load the newest CSS (logo hover, corner nav, {HIRE}) -->
 <!-- Breadcrumb page URLs use the same clean addresses as the canonical and sitemap. -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://guerz.lol/"},{"@type":"ListItem","position":2,"name":"About","item":"https://guerz.lol/about"}]}
 </script>
 </head>
 <body>
+<canvas class="splat-field" id="splat-field" aria-hidden="true"></canvas> <!-- the drifting particles, pinned to the screen (splat.js) -->
+<div class="splat-grid" aria-hidden="true"></div> <!-- the grid lines, held still over the particles -->
+<canvas class="splat-burst" id="splat-burst" aria-hidden="true"></canvas> <!-- where the click bursts are drawn -->
 
 <a class="skip-link" href="#main">skip to main content</a>
 
@@ -33,6 +36,7 @@
     </div>
     <div class="topbar-right">
       <a class="hire-chip" href="websites.html">{HIRE}</a> <!-- hire-chip: raised peach button, left of DAY/NIGHT; goes to the Websites by Guerz page -->
+      <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false" aria-label="Pause motion"><span class="motion-icon" aria-hidden="true">&#10074;&#10074;</span><span class="motion-word" aria-hidden="true"> MOTION</span></button> <!-- pauses the particles (WCAG 2.2.2); splat.js keeps its state -->
       <div class="toggle" role="group" aria-label="color theme">
         <button type="button" data-theme-btn="day" class="is-active">☼ DAY</button>
         <button type="button" data-theme-btn="night">☾ NIGHT</button>
@@ -198,5 +202,6 @@
 </footer>
 
 <script src="theme.js?v=20261229a"></script>
+<script src="splat.js?v=20261229f"></script> <!-- the particle field and the click burst -->
 </body>
 </html>
