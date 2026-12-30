@@ -352,7 +352,7 @@ img { max-width: 100%; display: block; }
      to 84px at every screen size. now it actually scales down on narrow phones. */
   font-size: clamp(56px, 16vw, 128px); /* the biggest text on index + about: 56px floor on tiny phones, grows with the screen, caps at 128px (hero titles cap at 72px) */
   margin-top: -15px;               /* cancels Platypi's tall built-in top space so the name sits snug in the card */
-  margin-bottom: 8px; /* was `margin-bottom:` with no value — a parse error the browser dropped */
+  margin-bottom: clamp(20px, 2.6vw, 36px); /* breathing room between the name and the tag chips (was 8px): 20px on phones, grows with the name, caps at 36px */
 }
 .userinfo-tags { display: flex; flex-direction: column; gap: 8px; align-items: center; }
 .userinfo-tag-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; padding: 0 7px 4px;  }
