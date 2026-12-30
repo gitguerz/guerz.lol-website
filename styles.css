@@ -1795,6 +1795,8 @@ html[data-theme="night"] .marquee span { color: #6a5d94; } /* the marquee bar st
 .page-playbook .pb-bg-peach { background: var(--peach); } /* peach fill */
 .page-playbook .pb-bg-dark { background: var(--soft-black); } /* soft-black fill */
 .page-playbook .pb-text-day { color: var(--bg-day); } /* day-cream text */
+.page-playbook .phase-header--red { background: #6b1e2e; color: #ffe6d5; } /* module bars: GuerzBook red with cream text (9.5:1), same in day and night */
+.page-playbook .phase-header--red .card-eyebrow { color: #ffe6d5; } /* the bar's heading stays cream in both modes */
 .page-playbook .pb-shadow-lav { box-shadow: 4px 4px 0 var(--lavender); } /* small lavender offset shadow */
 .page-playbook .pb-shadow-peach { box-shadow: 4px 4px 0 var(--peach); } /* small peach offset shadow */
 .page-playbook .pb-noshadow { box-shadow: none; } /* no shadow */
