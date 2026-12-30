@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://guerz.lol/og-banner.png?v=20261229"> <!-- shared-link picture -->
 <meta name="twitter:card" content="summary_large_image"> <!-- big picture preview on X/Bluesky -->
 <link rel="icon" id="favicon" type="image/png" href="favicon-peach.png"> <!-- tab icon; theme.js swaps it at night -->
-<link rel="stylesheet" href="styles.css?v=40"> <!-- bump when styles.css changes so browsers load the newest CSS -->
+<link rel="stylesheet" href="styles.css?v=43"> <!-- bump when styles.css changes so browsers load the newest CSS -->
 <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- open the font connection early -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- same, for the font files -->
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Eczar:wght@400;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet"> <!-- the site's three fonts -->
@@ -70,6 +70,29 @@
     <div class="title-wrap"><h1 class="card-title">websites</h1></div> <!-- the page title (shows uppercase via .card-title) -->
     <div class="card-body">Simple, fast websites for local businesses. Below are 29 concept sites I built for shops, studios, and creators around the Hudson Valley and NYC, so you can see what yours could look like.</div> <!-- intro line -->
   </div>
+
+  <!-- HOW IT WORKS: the four steps from first look to live site, in order -->
+  <section class="ws-how" aria-labelledby="ws-how-title">
+    <h2 class="ws-how-title" id="ws-how-title">How it works</h2> <!-- section heading -->
+    <ol class="ws-steps"> <!-- a real sequence, so a numbered list (screen readers announce "list, 4 items") -->
+      <li class="ws-step"> <!-- step 1 -->
+        <h3 class="ws-step-name">Free concept</h3> <!-- the step, in two words -->
+        <p>I build a preview of your site, like the 29 below. It costs you nothing to look.</p> <!-- what happens -->
+      </li>
+      <li class="ws-step ws-step--lav"> <!-- step 2, lavender to alternate -->
+        <h3 class="ws-step-name">You say yes</h3>
+        <p>Like it? $250, one time, and we start making it yours.</p>
+      </li>
+      <li class="ws-step"> <!-- step 3 -->
+        <h3 class="ws-step-name">You approve it</h3>
+        <p>Nothing goes live until you sign off on every word, photo and price.</p>
+      </li>
+      <li class="ws-step ws-step--lav"> <!-- step 4 -->
+        <h3 class="ws-step-name">It's live</h3>
+        <p>Your .com, your hours, your map and a call button. Yours to keep.</p>
+      </li>
+    </ol>
+  </section>
 
   <!-- PRICING: the three prices up front, then what's included and how payment works -->
   <section class="ws-price" aria-labelledby="ws-price-title">
