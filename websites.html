@@ -17,7 +17,7 @@
 <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin> <!-- same for the body font -->
 <link rel="preload" href="fonts/eczar.woff2" as="font" type="font/woff2" crossorigin> <!-- this page's body text font -->
 <link rel="preload" href="fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin> <!-- this page's title font -->
-<link rel="stylesheet" href="styles.css?v=48"> <!-- bump when styles.css changes so browsers load the newest CSS -->
+<link rel="stylesheet" href="styles.css?v=49"> <!-- bump when styles.css changes so browsers load the newest CSS -->
 </head>
 <!-- page-websites scopes this page's rules in styles.css (PAGE: websites.html) so they never touch other pages -->
 <body class="page-websites">
@@ -71,6 +71,38 @@
     <div class="title-wrap"><h1 class="card-title">websites</h1></div> <!-- the page title (shows uppercase via .card-title) -->
     <div class="card-body">Simple, fast websites for local businesses. Below are 29 concept sites I built for shops, studios, and creators around the Hudson Valley and NYC, so you can see what yours could look like.</div> <!-- intro line -->
   </div>
+
+  <!-- ON A PHONE: four sites shown the way most customers see them, inside drawn phones (styles.css → WEBSITES: phone frames) -->
+  <section class="ws-phones" aria-labelledby="ws-phones-title">
+    <h2 class="ws-phones-title" id="ws-phones-title">Made for phones first</h2> <!-- section heading -->
+    <p class="ws-phones-lede">Most of your customers will find you on a phone, so every site starts there.</p> <!-- why it matters, one line -->
+    <ul class="ws-phone-row"> <!-- a set of examples, so a list -->
+      <li class="ws-phone-item">
+        <a class="ws-phone" href="https://www.dunnerecords.com/"> <!-- the whole phone is the link -->
+          <img src="assets/phones/dunnerecords-220.webp" srcset="assets/phones/dunnerecords-220.webp 220w, assets/phones/dunnerecords-440.webp 440w" sizes="200px" width="220" height="476" alt="" loading="lazy" decoding="async"> <!-- the site's phone screen; alt empty because the caption names it -->
+          <span class="ws-phone-cap"><span class="ws-phone-name">Dunne Records</span> <span class="ws-phone-kind">record label · live client</span></span> <!-- caption under the phone -->
+        </a>
+      </li>
+      <li class="ws-phone-item">
+        <a class="ws-phone" href="https://amistad.guerz.lol/">
+          <img src="assets/phones/amistad-220.webp" srcset="assets/phones/amistad-220.webp 220w, assets/phones/amistad-440.webp 440w" sizes="200px" width="220" height="476" alt="" loading="lazy" decoding="async">
+          <span class="ws-phone-cap"><span class="ws-phone-name">La Amistad</span> <span class="ws-phone-kind">bakery</span></span>
+        </a>
+      </li>
+      <li class="ws-phone-item">
+        <a class="ws-phone" href="https://jimmys.guerz.lol/">
+          <img src="assets/phones/jimmys-220.webp" srcset="assets/phones/jimmys-220.webp 220w, assets/phones/jimmys-440.webp 440w" sizes="200px" width="220" height="476" alt="" loading="lazy" decoding="async">
+          <span class="ws-phone-cap"><span class="ws-phone-name">Jimmy's Auto Care</span> <span class="ws-phone-kind">auto repair</span></span>
+        </a>
+      </li>
+      <li class="ws-phone-item">
+        <a class="ws-phone" href="https://kingdom.guerz.lol/">
+          <img src="assets/phones/kingdom-220.webp" srcset="assets/phones/kingdom-220.webp 220w, assets/phones/kingdom-440.webp 440w" sizes="200px" width="220" height="476" alt="" loading="lazy" decoding="async">
+          <span class="ws-phone-cap"><span class="ws-phone-name">Hair Kingdom</span> <span class="ws-phone-kind">barbershop + salon</span></span>
+        </a>
+      </li>
+    </ul>
+  </section>
 
   <!-- HOW IT WORKS: the four steps from first look to live site, in order -->
   <section class="ws-how" aria-labelledby="ws-how-title">

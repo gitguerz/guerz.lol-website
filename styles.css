@@ -1849,3 +1849,27 @@ html[data-theme="night"] .marquee span { color: #6a5d94; } /* the marquee bar st
 
   /* small breathing room under an opened module */
   .fs-module[open] > .row { margin-top: 10px; }
+
+/* ===== WEBSITES: phone frames (websites.html only — .ws-phones exists nowhere else) ===== */
+:where(.page-websites) .ws-phones { margin: 0 0 28px; }                       /* space before How it works */
+:where(.page-websites) .ws-phones-title { margin: 0 0 6px; font: 800 26px 'Big Shoulders Display', sans-serif; text-transform: uppercase; } /* same look as the other section headings */
+:where(.page-websites) .ws-phones-lede { margin: 0 0 18px; max-width: 60ch; } /* the one-line why */
+:where(.page-websites) .ws-phone-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } /* four phones in a row */
+@media (max-width: 860px) { :where(.page-websites) .ws-phone-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } } /* two by two on tablets and phones */
+:where(.page-websites) .ws-phone { display: flex; flex-direction: column; align-items: center; gap: 12px; color: inherit; text-decoration: none; } /* phone above its caption; the whole thing is one link */
+:where(.page-websites) .ws-phone img {                /* the screen, with the phone drawn around it */
+  display: block; width: 100%; max-width: 200px; height: auto; /* scales down on small screens, tops out at 200px */
+  border: 9px solid #1c1a20;                          /* the phone's black bezel */
+  border-radius: 30px;                                /* rounded phone corners */
+  box-shadow: 6px 6px 0 var(--peach);                 /* the site's offset shadow */
+  background: #1c1a20;                                /* bezel color behind the screen while it loads */
+  transition: transform .18s ease, box-shadow .18s ease; /* smooth lift on hover */
+}
+:where(.page-websites) .ws-phone-item:nth-child(even) .ws-phone img { box-shadow: 6px 6px 0 var(--lavender); } /* alternate peach and lavender shadows */
+:where(.page-websites) .ws-phone:hover img, :where(.page-websites) .ws-phone:focus-visible img { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--peach); } /* lifts on hover or keyboard focus */
+:where(.page-websites) .ws-phone-item:nth-child(even) .ws-phone:hover img, :where(.page-websites) .ws-phone-item:nth-child(even) .ws-phone:focus-visible img { box-shadow: 9px 9px 0 var(--lavender); } /* same lift, lavender ones */
+:where(.page-websites) .ws-phone-cap { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; } /* name over trade, centered */
+:where(.page-websites) .ws-phone-name { font: 800 17px/1.15 'Big Shoulders Display', sans-serif; text-transform: uppercase; } /* the site's name */
+:where(.page-websites) .ws-phone-kind { font: 700 11.5px 'IBM Plex Mono', monospace; color: var(--muted); } /* what kind of shop */
+:where(.page-websites) .ws-phone:hover .ws-phone-name, :where(.page-websites) .ws-phone:focus-visible .ws-phone-name { text-decoration: underline; text-underline-offset: 3px; } /* the name underlines too, so it reads as a link */
+@media (prefers-reduced-motion: reduce) { :where(.page-websites) .ws-phone img { transition: none; } } /* no animated lift when motion is off */
