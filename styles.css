@@ -16,7 +16,7 @@
 @font-face {                                                   /* Space Grotesk: body text, links, buttons */
   font-family: 'Space Grotesk';
   src: url('fonts/space-grotesk.woff2') format('woff2');       /* variable file */
-  font-weight: 300 700;                                        /* its full range */
+  font-weight: 500 700;                                        /* 500 is the lightest it draws: regular (400) text uses 500, the weight it had when it came from Google; the true 300-400 looked too skinny */
   font-style: normal;
   font-display: swap;
 }
@@ -570,6 +570,7 @@ img { max-width: 100%; display: block; }
   letter-spacing: .12em; color: var(--ink);
 }
 .meta-val { font: 600 15px 'Recursive', sans-serif; color: var(--text); }
+html[data-theme="night"] .meta-key { color: var(--text); } /* night: the box behind the labels goes dark, so the labels switch from ink to the light text color (was 1.2:1) */
 .view-tabs { display: flex; width: fit-content; border: none; overflow: hidden; }
 .view-tab {
   background: var(--paper); color: var(--muted); border: none; border-right: none;
@@ -678,7 +679,7 @@ img { max-width: 100%; display: block; }
 .code .tok-val { color: #e8cd6f; }
 .code .tok-func { color: #c99bf0; }
 .code .tok-num { color: #f2909a; }
-.code .tok-punct { color: #746b91; }
+.code .tok-punct { color: #8a81a8; } /* brackets, semicolons, < >: 5.0:1 on the dark code background (was #746b91 at 3.7:1); still dimmer than comments */
 .code::-webkit-scrollbar { height: 9px; }
 .code::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid #17131f; }
 
@@ -1795,8 +1796,7 @@ html[data-theme="night"] .marquee span { color: #6a5d94; } /* the marquee bar st
 .page-playbook .pb-shadow-peach { box-shadow: 4px 4px 0 var(--peach); } /* small peach offset shadow */
 .page-playbook .pb-noshadow { box-shadow: none; } /* no shadow */
 .page-playbook .pb-noborder { border: none; } /* no border */
-.page-playbook .pb-p0 { padding: 0; } /* no padding */
-.page-playbook .pb-p3 { padding: 3px; } /* 3px padding */
+.page-playbook .pb-lane-pad { padding: 8px 12px; } /* breathing room inside each Support System box, so text never touches the border (replaced pb-p0 / pb-p3) */
 .page-playbook .pb-gap6 { gap: 6px; } /* 6px gap */
 .page-playbook .pb-gap5 { gap: 5px; } /* 5px gap */
 .page-playbook .pb-gap4 { gap: 4px; } /* 4px gap */
