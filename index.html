@@ -85,8 +85,10 @@
       <div class="userinfo-body">
         <h1 class="userinfo-name">{Guerz}</h1>
         <div class="userinfo-tags">
-          <div class="userinfo-tag-row">
-            <span class="userinfo-tag userinfo-tag--dark">I build websites for local shops</span> <!-- what I do, in one line -->
+          <div class="userinfo-tag-row userinfo-tag-row--pair"> <!-- --pair: the two tags + the plus; stacks on phones (styles.css) -->
+            <span class="userinfo-tag userinfo-tag--dark">websites for local shops</span> <!-- the business half -->
+            <span class="userinfo-tag-plus">+</span> <!-- plain-text joiner, not a chip; screen readers say "plus" -->
+            <span class="userinfo-tag userinfo-tag--dark">dev log and learning</span> <!-- the learning-in-public half -->
           </div>
         </div>
       </div>

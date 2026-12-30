@@ -358,6 +358,8 @@ img { max-width: 100%; display: block; }
 .userinfo-tag-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; padding: 0 7px 4px;  }
 .userinfo-tag { display: inline-block; padding: 5px 16px; width: fit-content;  }
 .userinfo-tag--dark { background: #1c1a20; color: var(--peach);font-size: 16.2px; }
+.userinfo-tag-plus { align-self: center; font: 800 22px/1 'Recursive', sans-serif; color: var(--ink); } /* the + between the two homepage tags: big ink plus, same face as the logo, centered on the chips */
+@media (max-width: 600px) { .userinfo-tag-row--pair { flex-direction: column; align-items: center; gap: 2px; } } /* phones: tag, +, tag stacked, so the + never dangles at the end of a wrapped line */
 .userinfo-tag--peach { background: var(--peach); color: var(--ink); font-size: 15px;}
 .userinfo-role { font: 700 12px 'IBM Plex Mono', monospace; color: var(--muted); }
 
