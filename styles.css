@@ -720,7 +720,7 @@ img { max-width: 100%; display: block; }
 :is(.card--bg-peach, .card--bg-lavender, .callout, .userinfo, .support-lane, .module,
     .section > summary, .phase-header--peach, .phase-header--lavender, .title-card,
     .nav, .topbar-left,  /* the nav bar stays cream and the brand box stays peach at night, so they need the ink ring too */
-    [style*="background:var(--peach)"], [style*="background:var(--lavender)"]) {
+    .pb-bg-peach, .pb-bg-lav) { /* .pb-bg-* replaced the old [style*="background:..."] matches when the playbook inline styles became classes */
   --focus-ring: var(--ink); /* ink #3a2b22 on peach/lavender is high contrast in both themes */
   --link: #0b27b5;          /* these surfaces stay peach/lavender at night, so links keep the DAY colors here in both themes */
   --link-visited: #5b1a7a;  /* day visited */
@@ -1432,7 +1432,7 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
 .xp-screen {                                       /* one mini screen */
   position: relative;                              /* lets the toggle, label and nav pin to its corners */
   margin: 0;                                       /* figures come with a default margin; drop it */
-  aspect-ratio: 4 / 3;                             /* screen-ish shape */
+                                                   /* no aspect-ratio: 4/3 plus the 300px min-height forced each screen to 400px wide and the page scrolled sideways on phones and tablets */
   min-height: 300px;                               /* tall enough for all 8 links */
   background: #fdf0e4;                             /* fixed cream: this is a picture of a day page, so it stays day at night (the ink links need it for contrast) */
   box-shadow: 6px 6px 0 var(--peach);              /* matches the site's offset shadows */
@@ -1440,6 +1440,7 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
 }
 .xp-label {                                        /* "A · underlined" tag */
   position: absolute; top: 12px; left: 14px;       /* top-left corner */
+  right: 84px;                                     /* stops before the mini toggle, so long labels wrap instead of running under it */
   font: 700 11px 'IBM Plex Mono', monospace; color: var(--ink); /* small mono label */
 }
 .xp-toggle {                                       /* icons-only theme toggle */
@@ -1753,6 +1754,7 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
 .motion-toggle[aria-pressed="true"] { background: var(--peach); } /* peach while paused, so the state is obvious */
 @media (max-width: 480px) { .motion-word { display: none; } } /* small phones: just the pause icon, so the logo keeps its room (the button's aria-label still says "Pause motion") */
 @media (max-width: 380px) { .motion-toggle { margin-right: 4px; padding: 4px 6px; } .topbar-left { padding-left: 12px; padding-right: 6px; } .brand { font-size: 15px; letter-spacing: .02em; } } /* 360px Androids: trims the pause button and the logo bar edge and shrinks the logo a touch so {GUERZ.LOL} fits */
+@media (max-width: 340px) { .brand { font-size: 13px; letter-spacing: 0; } .topbar-left { padding-left: 10px; padding-right: 4px; } .topbar-right { padding-left: 6px; padding-right: 8px; gap: 5px; } } /* 320px phones (iPhone SE 1st gen, small Androids): one more notch so the logo isn't cut off */
 
 /* ===== HOW IT WORKS (websites page, Dec 29 2026): four numbered steps above the pricing ===== */
 :where(.page-websites) .ws-how { margin: 0 0 28px; }  /* space before the pricing card */
@@ -1779,3 +1781,69 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
 @media (max-width: 1000px) { :where(.page-websites) .ws-steps { grid-template-columns: repeat(2, 1fr); } } /* tablets and small laptops: two by two, never three plus one */
 @media (max-width: 560px) { :where(.page-websites) .ws-steps { grid-template-columns: 1fr; } } /* phones: one step per row */
 html[data-theme="night"] .marquee span { color: #6a5d94; } /* the marquee bar stays cream at night, so its text keeps the day purple (5:1) instead of flipping to lavender (1.9:1) */
+
+/* ===== PLAYBOOKS: helper classes (web-dev-playbook.html + fullsail-playbook.html only — .page-playbook is on their <body>) =====
+   These replaced 175 inline style="" attributes one-for-one. ".page-playbook" in front gives them enough weight to win the way the inline styles did. */
+.page-playbook .pb-ink { color: var(--ink); } /* ink text */
+.page-playbook .pb-bg-lav { background: var(--lavender); } /* lavender fill */
+.page-playbook .pb-bg-peach { background: var(--peach); } /* peach fill */
+.page-playbook .pb-bg-dark { background: var(--soft-black); } /* soft-black fill */
+.page-playbook .pb-text-day { color: var(--bg-day); } /* day-cream text */
+.page-playbook .pb-shadow-lav { box-shadow: 4px 4px 0 var(--lavender); } /* small lavender offset shadow */
+.page-playbook .pb-shadow-peach { box-shadow: 4px 4px 0 var(--peach); } /* small peach offset shadow */
+.page-playbook .pb-noshadow { box-shadow: none; } /* no shadow */
+.page-playbook .pb-noborder { border: none; } /* no border */
+.page-playbook .pb-p0 { padding: 0; } /* no padding */
+.page-playbook .pb-p3 { padding: 3px; } /* 3px padding */
+.page-playbook .pb-gap6 { gap: 6px; } /* 6px gap */
+.page-playbook .pb-gap5 { gap: 5px; } /* 5px gap */
+.page-playbook .pb-gap4 { gap: 4px; } /* 4px gap */
+.page-playbook .pb-gap3 { gap: 3px; } /* 3px gap */
+.page-playbook .pb-flex2 { flex: 2; } /* takes twice the row space */
+.page-playbook .pb-col { flex-direction: column; } /* stacks children top to bottom */
+.page-playbook .pb-flex { display: flex; } /* flex layout */
+.page-playbook .pb-text-14 { font: 14px/1.55 'Space Grotesk', sans-serif; } /* 14px body text, 1.55 line height */
+.page-playbook .pb-text-14-loose { font: 14px/1.6 'Space Grotesk', sans-serif; } /* 14px body text, 1.6 line height */
+.page-playbook .pb-text-135 { font: 13.5px/1.6 'Space Grotesk', sans-serif; } /* 13.5px body text */
+.page-playbook .pb-mono-13 { font: 13px/1.7 'IBM Plex Mono', monospace; } /* 13px mono text */
+.page-playbook .pb-fs18 { font-size: 18px; } /* 18px text */
+.page-playbook .pb-mb6 { margin-bottom: 6px; } /* 6px space below */
+.page-playbook .pb-mt4 { margin-top: 4px; } /* 4px space above */
+.page-playbook .pb-pt10 { padding-top: 10px; } /* 10px padding on top */
+.page-playbook .pb-bt-peach { border-top: 2px solid var(--peach); } /* peach rule along the top */
+.page-playbook .pb-pointer { cursor: pointer; } /* hand cursor: it's clickable */
+.page-playbook .pb-nolist { list-style: none; } /* hides the default disclosure marker */
+
+/* ===== FULL SAIL PLAYBOOK: collapsing modules (moved here from a <style> block in fullsail-playbook.html; .fs-module/.fs-sub/.fs-caret exist nowhere else) ===== */
+  /* the <details> wrapper around each module */
+  .fs-module { margin: 0 0 14px; }
+
+  /* the clickable header bar — reuses .phase-header's look, adds pointer + caret room */
+  .fs-module > summary {
+    list-style: none;              /* kill the default disclosure triangle */
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  /* safari's version of the same default triangle */
+  .fs-module > summary::-webkit-details-marker { display: none; }
+
+  /* the ▸ that rotates when the module is open */
+  .fs-caret {
+    font: 800 13px 'IBM Plex Mono', monospace;
+    transition: transform .18s ease;
+    flex: none;
+  }
+  .fs-module[open] > summary .fs-caret { transform: rotate(90deg); }
+  .fs-sub > summary::-webkit-details-marker { display: none; }
+  .fs-sub[open] > summary .fs-caret { transform: rotate(90deg); }
+
+  /* respect users who've asked their OS to reduce animation */
+  @media (prefers-reduced-motion: reduce) {
+    .fs-caret { transition: none; }
+  }
+
+  /* small breathing room under an opened module */
+  .fs-module[open] > .row { margin-top: 10px; }
