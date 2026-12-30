@@ -43,6 +43,8 @@
 (function () {                                     // wrapper, so these names don't leak onto the page
   var lab = document.querySelector('.nav-lab');    // the {lab} menu, if this page has one
   if (!lab) return;                                // no menu on this page: nothing to do
+  var wide = window.matchMedia('(min-width: 1200px)'); // true when the nav is the bottom-left corner box (same breakpoint as styles.css)
+  if (lab.hasAttribute('data-here') && wide.matches) lab.open = true; // on a {lab} page with the corner box: start with the menu open
   document.addEventListener('keydown', function (e) { // listen for key presses anywhere
     if (e.key === 'Escape' && lab.open) {          // Escape while the menu is open...
       lab.open = false;                            // ...closes it
@@ -50,6 +52,6 @@
     }
   });
   document.addEventListener('click', function (e) { // listen for clicks anywhere
-    if (lab.open && !lab.contains(e.target)) lab.open = false; // a click outside the open menu closes it
+    if (lab.open && !lab.contains(e.target) && !wide.matches) lab.open = false; // a click outside closes the dropdown (the corner box stays open)
   });
 })();

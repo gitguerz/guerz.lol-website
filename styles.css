@@ -1236,7 +1236,8 @@ html[data-theme="night"] .card--timeline {         /* night mode re-tints the sa
 }
 .card, .banner, .userinfo, .callout, .support-lane, .week, .section, /* the big boxes... */
 .project-box, .project-meta, .preview-frame, .module, .code-block,   /* ...more of them... */
-.rm-credit, .shop-tile, .pb-card, .rm-card, .fcc-archive-section {   /* ...and the page-specific cards */
+.rm-credit, .shop-tile, .pb-card, .rm-card, .fcc-archive-section, /* ...the page-specific cards... */
+.phase-header, .nav-lab-menu {                     /* ...the playbook module/side-quest bars and the {lab} dropdown box */
   border-radius: var(--radius);                    /* round the corners... */
   corner-shape: squircle;                          /* ...as a squircle, and the border + hard shadow follow that shape */
 }
@@ -1503,6 +1504,8 @@ html[data-theme="night"] .page-websites {         /* night-mode tokens, still th
     background: var(--lavender);                   /* lavender face (stays lavender at night too) */
     border: 2px solid var(--ink);                  /* the site's 2px border */
     box-shadow: 5px 5px 0 var(--peach);            /* peach offset shadow */
+    border-radius: var(--radius);                  /* rounded like the other big boxes... */
+    corner-shape: squircle;                        /* ...as a squircle */
     font: 700 16px/1.35 'IBM Plex Mono', monospace; /* substantially larger mono so it reads immediately as site nav */
     text-transform: none;                          /* lowercase, as written in the HTML */
     letter-spacing: 0;                             /* drops the top bar's wide letter spacing */
